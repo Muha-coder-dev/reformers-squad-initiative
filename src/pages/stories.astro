@@ -1,0 +1,92 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/PageHero.astro';
+import SectionHeading from '@/components/SectionHeading.astro';
+import { SITE } from '@/data/site';
+import { PUBLISHED_STORIES, STORY_CATEGORIES } from '@/data/stories';
+---
+
+<BaseLayout
+  title="Stories"
+  description="Authentic, permission-verified stories and reflections from RSI students, parents, tutors, speakers, and mentors."
+>
+  <PageHero
+    eyebrow="Stories & Testimonials"
+    title="Real Voices from the RSI Community"
+    description="Every story published here reflects genuine experiences from beneficiaries, parents, tutors, speakers, and mentors—verified with appropriate consent."
+  />
+
+  <section class="border-b border-border bg-surface py-16 sm:py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <SectionHeading
+        eyebrow="Supported Voices"
+        title="Five Perspectives That Shape RSI"
+        description="Our story structure is built to highlight authentic voices across the community."
+      />
+
+      <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {
+          STORY_CATEGORIES.map((cat) => (
+            <article class="rounded-2xl border border-border bg-surface-alt p-6">
+              <span class="inline-flex rounded-full bg-royal-50 px-3 py-1 text-xs font-bold text-royal-700">
+                {cat.voice}
+              </span>
+              <p class="mt-3 text-sm leading-relaxed text-ink-muted">{cat.summary}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Published Stories or Honest Pending Collection State -->
+  <section class="bg-surface-alt py-16 sm:py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      {
+        PUBLISHED_STORIES.length > 0 ? (
+          <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {PUBLISHED_STORIES.map((story) => (
+              <blockquote class="rounded-2xl border border-border bg-white p-6 shadow-xs">
+                <p class="text-sm leading-relaxed text-ink">“{story.quote}”</p>
+                <footer class="mt-4 border-t border-border pt-3 text-xs">
+                  <strong class="block text-navy-950">{story.authorName}</strong>
+                  <span class="text-royal-600">
+                    {story.voice} · {story.programmeOrEvent}
+                  </span>
+                </footer>
+              </blockquote>
+            ))}
+          </div>
+        ) : (
+          <div class="rounded-3xl border border-royal-200 bg-white p-8 shadow-xs sm:p-10">
+            <div class="max-w-3xl">
+              <span class="inline-flex rounded-full bg-amber-50 px-3 py-1 text-xs font-bold text-amber-800">
+                Consent Verification in Progress
+              </span>
+              <h2 class="mt-4 font-display text-2xl font-extrabold text-navy-950 sm:text-3xl">
+                Approved Beneficiary &amp; Mentor Stories Coming Soon
+              </h2>
+              <p class="mt-3 text-sm leading-relaxed text-ink-muted sm:text-base">
+                RSI works with young students, including minors. We strictly verify written permission—and parent or guardian consent where applicable—before publishing personal stories or photographs, and we never publish placeholder quotes as real testimonials.
+              </p>
+              <div class="mt-6 flex flex-wrap gap-3">
+                <a
+                  href={`mailto:${SITE.contact.email}?subject=${encodeURIComponent('RSI Story / Testimonial Submission')}`}
+                  class="rounded-full bg-royal-600 px-5 py-3 text-xs font-bold text-white hover:bg-royal-700"
+                >
+                  Submit a Story via Email
+                </a>
+                <a
+                  href="/privacy/"
+                  class="rounded-full border border-border bg-surface-alt px-5 py-3 text-xs font-bold text-navy-900 hover:border-royal-500"
+                >
+                  Read Our Safeguarding Standard
+                </a>
+              </div>
+            </div>
+          </div>
+        )
+      }
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,26 @@
+---
+interface Props {
+  label?: string;
+  tone?: 'info' | 'pending';
+}
+
+const { label = 'Pending Confirmation', tone = 'pending' } = Astro.props;
+---
+
+<span
+  class:list={[
+    'inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11px] font-semibold',
+    tone === 'pending'
+      ? 'border-amber-200 bg-amber-50 text-amber-800'
+      : 'border-royal-200 bg-royal-50 text-royal-700',
+  ]}
+>
+  <span
+    class:list={[
+      'h-1.5 w-1.5 rounded-full',
+      tone === 'pending' ? 'bg-amber-500' : 'bg-royal-500',
+    ]}
+    aria-hidden="true"
+  ></span>
+  {label}
+</span>

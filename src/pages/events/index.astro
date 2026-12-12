@@ -1,0 +1,115 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import EventCard from '@/components/EventCard.astro';
+import PageHero from '@/components/PageHero.astro';
+import { EVENTS } from '@/data/events';
+
+const upcomingEvents = EVENTS.filter((e) => e.status === 'upcoming');
+const pastEvents = EVENTS.filter((e) => e.status === 'past');
+---
+
+<BaseLayout
+  title="Events"
+  description="RSI Events & Programme Archives: RSI 8th Edition Seminar 2026, WAEC Sensitisation 1.0 & 2.0, and the inaugural 2018 JSS3 Tutorial."
+>
+  <PageHero
+    eyebrow="Events & Archives"
+    title="Flagship Seminars, Virtual Outreach & Historical Editions"
+    description="Every documented RSI event is preserved with verified dates, delivery format, speakers, and attendance records."
+  />
+
+  <section class="bg-surface-alt py-14 sm:py-18">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <!-- Upcoming Events Slot -->
+      <div class="mb-12 rounded-2xl border border-royal-200 bg-white p-6 shadow-xs sm:p-8">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <span class="rounded-full bg-royal-50 px-3 py-1 text-xs font-bold text-royal-700 uppercase">
+              Upcoming Schedule
+            </span>
+            <h2 class="mt-2 font-display text-xl font-bold text-navy-950">
+              {upcomingEvents.length > 0 ? 'Upcoming RSI Events' : 'Next Upcoming Event Announcement Pending'}
+            </h2>
+            <p class="mt-1 text-sm text-ink-muted">
+              {
+                upcomingEvents.length > 0
+                  ? 'Explore scheduled upcoming sessions below.'
+                  : 'Following the RSI 8th Edition Seminar in August 2026, upcoming event dates will be published here once confirmed by RSI leadership.'
+              }
+            </p>
+          </div>
+          <a
+            href="/contact/"
+            class="rounded-full bg-navy-900 px-5 py-2.5 text-xs font-bold text-white hover:bg-navy-800"
+          >
+            Enquire About Next Edition
+          </a>
+        </div>
+      </div>
+
+      <!-- Filter Bar -->
+      <div class="mb-8 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex flex-wrap gap-2" role="group" aria-label="Filter events">
+          <button
+            type="button"
+            data-event-filter="All"
+            class="rounded-full bg-navy-900 px-4 py-1.5 text-xs font-bold text-white"
+          >
+            All ({EVENTS.length})
+          </button>
+          <button
+            type="button"
+            data-event-filter="Physical"
+            class="rounded-full border border-border bg-white px-4 py-1.5 text-xs font-bold text-navy-900 hover:border-royal-500"
+          >
+            Physical
+          </button>
+          <button
+            type="button"
+            data-event-filter="Virtual"
+            class="rounded-full border border-border bg-white px-4 py-1.5 text-xs font-bold text-navy-900 hover:border-royal-500"
+          >
+            Virtual
+          </button>
+        </div>
+
+        <p class="text-xs text-ink-muted">
+          Showing {pastEvents.length} documented archive editions
+        </p>
+      </div>
+
+      <div class="grid gap-6 md:grid-cols-2">
+        {EVENTS.map((event) => <EventCard event={event} />)}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script is:inline>
+  (() => {
+    const buttons = Array.from(document.querySelectorAll('[data-event-filter]'));
+    const cards = Array.from(document.querySelectorAll('[data-event-card]'));
+    if (buttons.length === 0 || cards.length === 0) return;
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.getAttribute('data-event-filter');
+        buttons.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('bg-navy-900', active);
+          b.classList.toggle('text-white', active);
+          b.classList.toggle('border', !active);
+          b.classList.toggle('border-border', !active);
+          b.classList.toggle('bg-white', !active);
+          b.classList.toggle('text-navy-900', !active);
+        });
+
+        cards.forEach((card) => {
+          const fmt = card.getAttribute('data-event-format');
+          const visible = filter === 'All' || fmt === filter;
+          card.classList.toggle('hidden', !visible);
+        });
+      });
+    });
+  })();
+</script>

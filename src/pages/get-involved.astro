@@ -1,0 +1,152 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import EnquiryForm from '@/components/EnquiryForm.astro';
+import PageHero from '@/components/PageHero.astro';
+import { SITE } from '@/data/site';
+---
+
+<BaseLayout
+  title="Get Involved"
+  description="Volunteer as a tutor or mentor, support RSI student programmes, or explore prospective collaboration and partnership opportunities."
+>
+  <PageHero
+    eyebrow="Get Involved"
+    title="Volunteer, Support, or Collaborate With RSI"
+    description="Help extend academic excellence, mentorship, and youth leadership from Oshodi, Lagos to more young students."
+  />
+
+  <!-- Three Engagement Cards -->
+  <section class="border-b border-border bg-surface py-14 sm:py-18">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid gap-6 lg:grid-cols-3">
+        <article id="volunteer" class="rounded-2xl border border-border bg-surface-alt p-6">
+          <span class="rounded-full bg-royal-600 px-3 py-1 text-[11px] font-bold text-white uppercase">
+            01 · Volunteer
+          </span>
+          <h2 class="mt-4 font-display text-xl font-bold text-navy-950">Become a Tutor or Mentor</h2>
+          <p class="mt-2 text-sm leading-relaxed text-ink-muted">
+            Support JSS3 tutorials, BECE/WAEC preparation, career guidance talks, or seminar logistics.
+          </p>
+        </article>
+
+        <article id="support" class="rounded-2xl border border-border bg-surface-alt p-6">
+          <span class="rounded-full bg-navy-900 px-3 py-1 text-[11px] font-bold text-white uppercase">
+            02 · Support RSI
+          </span>
+          <h2 class="mt-4 font-display text-xl font-bold text-navy-950">Back Youth Programmes</h2>
+          <p class="mt-2 text-sm leading-relaxed text-ink-muted">
+            Support learning materials, seminar logistics, or student outreach initiatives through transparent official channels.
+          </p>
+        </article>
+
+        <article id="partner" class="rounded-2xl border border-border bg-surface-alt p-6">
+          <span class="rounded-full bg-royal-50 px-3 py-1 text-[11px] font-bold text-royal-700 uppercase">
+            03 · Collaborate
+          </span>
+          <h2 class="mt-4 font-display text-xl font-bold text-navy-950">Explore Partnerships</h2>
+          <p class="mt-2 text-sm leading-relaxed text-ink-muted">
+            {SITE.partnershipsNote}
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Pathway Switcher + Forms -->
+  <section class="bg-surface-alt py-14 sm:py-18">
+    <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+      <div class="mb-6 flex flex-wrap gap-2" role="tablist" aria-label="Select engagement pathway">
+        <button
+          type="button"
+          role="tab"
+          aria-selected="true"
+          data-involve-tab="volunteer"
+          class="rounded-full bg-royal-600 px-5 py-2.5 text-xs font-bold text-white"
+        >
+          Volunteer Pathway
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected="false"
+          data-involve-tab="support"
+          class="rounded-full border border-border bg-white px-5 py-2.5 text-xs font-bold text-navy-900 hover:border-royal-500"
+        >
+          Support RSI Pathway
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected="false"
+          data-involve-tab="partnership"
+          class="rounded-full border border-border bg-white px-5 py-2.5 text-xs font-bold text-navy-900 hover:border-royal-500"
+        >
+          Partnership Enquiry
+        </button>
+      </div>
+
+      <div data-involve-panel="volunteer">
+        <EnquiryForm
+          mode="volunteer"
+          formId="rsi-volunteer-form"
+          heading="Volunteer With Reformers Squad Initiative"
+          subtitle="Tell us how you would like to contribute as a tutor, mentor, facilitator, or event volunteer."
+        />
+      </div>
+
+      <div data-involve-panel="support" class="hidden">
+        <EnquiryForm
+          mode="support"
+          formId="rsi-support-form"
+          heading="Support RSI Programmes"
+          subtitle="Connect directly with RSI leadership regarding sponsorships, educational resources, or programme support."
+        />
+      </div>
+
+      <div data-involve-panel="partnership" class="hidden">
+        <EnquiryForm
+          mode="partnership"
+          formId="rsi-partnership-form"
+          heading="Prospective Collaboration & Partnership Enquiry"
+          subtitle="RSI currently lists no formal institutional partners and welcomes conversations with schools and community organisations."
+        />
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script is:inline>
+  (() => {
+    const tabs = Array.from(document.querySelectorAll('[data-involve-tab]'));
+    const panels = Array.from(document.querySelectorAll('[data-involve-panel]'));
+    if (tabs.length === 0 || panels.length === 0) return;
+
+    const activate = (target) => {
+      tabs.forEach((tab) => {
+        const active = tab.getAttribute('data-involve-tab') === target;
+        tab.setAttribute('aria-selected', active ? 'true' : 'false');
+        tab.classList.toggle('bg-royal-600', active);
+        tab.classList.toggle('text-white', active);
+        tab.classList.toggle('border', !active);
+        tab.classList.toggle('border-border', !active);
+        tab.classList.toggle('bg-white', !active);
+        tab.classList.toggle('text-navy-900', !active);
+      });
+      panels.forEach((panel) => {
+        const active = panel.getAttribute('data-involve-panel') === target;
+        panel.classList.toggle('hidden', !active);
+      });
+    };
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const target = tab.getAttribute('data-involve-tab');
+        if (target) activate(target);
+      });
+    });
+
+    const hash = window.location.hash.replace('#', '');
+    if (hash === 'support') activate('support');
+    if (hash === 'partner') activate('partnership');
+  })();
+</script>

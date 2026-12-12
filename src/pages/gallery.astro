@@ -1,0 +1,297 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/PageHero.astro';
+import { GALLERY_ITEMS } from '@/data/gallery';
+
+const categories = ['All', 'Seminars', 'Virtual Outreach', 'Tutorials', 'Excursions'];
+const years = ['All Years', ...Array.from(new Set(GALLERY_ITEMS.map((i) => i.year)))];
+---
+
+<BaseLayout
+  title="Gallery"
+  description="Curated media archive for Reformers Squad Initiative (RSI), organised by programme, event, and year with safeguarding consent controls."
+>
+  <PageHero
+    eyebrow="Media Archive"
+    title="Programmes, Flyers & Event Gallery"
+    description="Structured to showcase approved photographs, flyers, and archive collections by year and event—never exposing private folders or unapproved student photos."
+    badgeText="Google Drive Archive Integration Pending"
+  />
+
+  <section class="bg-surface-alt py-14 sm:py-18">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <!-- Filter Bar -->
+      <div class="mb-8 flex flex-col gap-4 rounded-2xl border border-border bg-white p-5 lg:flex-row lg:items-center lg:justify-between">
+        <div class="flex flex-wrap gap-2" role="group" aria-label="Filter gallery by category">
+          {
+            categories.map((cat, idx) => (
+              <button
+                type="button"
+                data-gal-cat={cat}
+                class:list={[
+                  'rounded-full px-4 py-1.5 text-xs font-bold transition-colors',
+                  idx === 0
+                    ? 'bg-navy-900 text-white'
+                    : 'border border-border bg-surface-alt text-navy-900 hover:border-royal-500',
+                ]}
+              >
+                {cat}
+              </button>
+            ))
+          }
+        </div>
+
+        <div class="flex items-center gap-2">
+          <label for="gallery-year-select" class="text-xs font-bold text-navy-900">Year:</label>
+          <select
+            id="gallery-year-select"
+            class="rounded-lg border border-border bg-surface-alt px-3 py-1.5 text-xs font-semibold text-navy-900"
+          >
+            {years.map((yr) => <option value={yr}>{yr}</option>)}
+          </select>
+        </div>
+      </div>
+
+      <!-- Gallery Grid -->
+      <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3" id="gallery-grid" data-gallery-items={JSON.stringify(GALLERY_ITEMS)}>
+        {
+          GALLERY_ITEMS.map((item, idx) => (
+            <article
+              class="flex flex-col overflow-hidden rounded-2xl border border-border bg-white shadow-xs transition-all hover:-translate-y-0.5 hover:border-royal-200 hover:shadow-md"
+              data-gal-card
+              data-gal-item-cat={item.category}
+              data-gal-item-year={item.year}
+            >
+              <div class="relative aspect-[16/10] w-full overflow-hidden bg-gradient-to-br from-navy-950 via-navy-800 to-royal-700 p-6 text-white">
+                {
+                  item.imageUrl ? (
+                    <img
+                      src={item.imageUrl}
+                      alt={item.imageAlt || item.title}
+                      loading="lazy"
+                      decoding="async"
+                      class="h-full w-full object-cover"
+                    />
+                  ) : (
+                    <div class="flex h-full flex-col justify-between">
+                      <div class="flex items-center justify-between">
+                        <span class="rounded-full bg-royal-600/30 px-2.5 py-0.5 text-[11px] font-bold text-royal-200">
+                          {item.mediaType}
+                        </span>
+                        <span class="text-xs font-bold text-slate-300">{item.year}</span>
+                      </div>
+                      <div>
+                        <p class="font-display text-lg font-extrabold text-white">{item.category}</p>
+                        <p class="mt-1 text-xs text-royal-200">Curated media upload pending</p>
+                      </div>
+                    </div>
+                  )
+                }
+              </div>
+
+              <div class="flex flex-1 flex-col p-5">
+                <h2 class="font-display text-base font-bold text-navy-950">{item.title}</h2>
+                <p class="mt-2 flex-1 text-xs leading-relaxed text-ink-muted">{item.caption}</p>
+                <p class="mt-3 text-[11px] font-medium text-amber-800">{item.consentNote}</p>
+
+                <div class="mt-4 flex items-center justify-between border-t border-border pt-3">
+                  <a href={item.linkedHref} class="text-xs font-bold text-royal-600 hover:underline">
+                    {item.linkedLabel} →
+                  </a>
+                  <button
+                    type="button"
+                    data-lightbox-open={idx}
+                    class="rounded-lg bg-surface-alt px-3 py-1.5 text-xs font-bold text-navy-900 hover:bg-royal-50 hover:text-royal-700"
+                  >
+                    Inspect
+                  </button>
+                </div>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+
+      <p id="gallery-empty-msg" class="mt-8 hidden rounded-2xl border border-border bg-white p-8 text-center text-sm text-ink-muted">
+        No archive collections match that category and year filter. Try resetting to All.
+      </p>
+    </div>
+  </section>
+
+  <!-- Accessible Lightbox Modal -->
+  <div
+    id="rsi-lightbox"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-navy-950/80 p-4 backdrop-blur-xs"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="rsi-lb-title"
+  >
+    <div class="w-full max-w-2xl overflow-hidden rounded-2xl border border-navy-700 bg-white shadow-2xl">
+      <div class="flex items-center justify-between bg-navy-950 px-6 py-4 text-white">
+        <div>
+          <span id="rsi-lb-meta" class="text-[11px] font-bold tracking-wider text-royal-400 uppercase"></span>
+          <h3 id="rsi-lb-title" class="font-display text-lg font-bold"></h3>
+        </div>
+        <button
+          id="rsi-lb-close"
+          type="button"
+          class="rounded-lg border border-navy-700 p-2 text-slate-300 hover:bg-navy-800 hover:text-white"
+          aria-label="Close archive preview"
+        >
+          ✕
+        </button>
+      </div>
+
+      <div class="p-6">
+        <div
+          id="rsi-lb-media"
+          class="flex aspect-[16/9] items-center justify-center rounded-xl bg-gradient-to-br from-navy-900 to-royal-700 p-8 text-center text-white"
+        >
+        </div>
+        <p id="rsi-lb-caption" class="mt-4 text-sm leading-relaxed text-ink-muted"></p>
+        <p id="rsi-lb-consent" class="mt-2 text-xs font-semibold text-amber-800"></p>
+
+        <div class="mt-6 flex items-center justify-between border-t border-border pt-4">
+          <div class="flex gap-2">
+            <button id="rsi-lb-prev" type="button" class="rounded-lg border border-border px-3 py-1.5 text-xs font-bold text-navy-900 hover:border-royal-500">
+              ← Previous
+            </button>
+            <button id="rsi-lb-next" type="button" class="rounded-lg border border-border px-3 py-1.5 text-xs font-bold text-navy-900 hover:border-royal-500">
+              Next →
+            </button>
+          </div>
+          <a id="rsi-lb-link" href="/events/" class="text-xs font-bold text-royal-600 hover:underline">
+            Open Record →
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+
+<script is:inline>
+  (() => {
+    const gridEl = document.getElementById('gallery-grid');
+    let items = [];
+    try {
+      items = JSON.parse(gridEl?.getAttribute('data-gallery-items') || '[]');
+    } catch {
+      items = [];
+    }
+    const catBtns = Array.from(document.querySelectorAll('[data-gal-cat]'));
+    const yearSelect = document.getElementById('gallery-year-select');
+    const cards = Array.from(document.querySelectorAll('[data-gal-card]'));
+    const emptyMsg = document.getElementById('gallery-empty-msg');
+
+    let currentCat = 'All';
+    let currentYear = 'All Years';
+
+    const applyFilters = () => {
+      let visibleCount = 0;
+      cards.forEach((card) => {
+        const c = card.getAttribute('data-gal-item-cat');
+        const y = card.getAttribute('data-gal-item-year');
+        const show = (currentCat === 'All' || c === currentCat) && (currentYear === 'All Years' || y === currentYear);
+        card.classList.toggle('hidden', !show);
+        if (show) visibleCount += 1;
+      });
+      if (emptyMsg) {
+        emptyMsg.classList.toggle('hidden', visibleCount > 0);
+      }
+    };
+
+    catBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        currentCat = btn.getAttribute('data-gal-cat') || 'All';
+        catBtns.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('bg-navy-900', active);
+          b.classList.toggle('text-white', active);
+          b.classList.toggle('border', !active);
+          b.classList.toggle('border-border', !active);
+          b.classList.toggle('bg-surface-alt', !active);
+          b.classList.toggle('text-navy-900', !active);
+        });
+        applyFilters();
+      });
+    });
+
+    if (yearSelect) {
+      yearSelect.addEventListener('change', () => {
+        currentYear = yearSelect.value || 'All Years';
+        applyFilters();
+      });
+    }
+
+    // Lightbox logic
+    const lb = document.getElementById('rsi-lightbox');
+    const lbClose = document.getElementById('rsi-lb-close');
+    const lbMeta = document.getElementById('rsi-lb-meta');
+    const lbTitle = document.getElementById('rsi-lb-title');
+    const lbMedia = document.getElementById('rsi-lb-media');
+    const lbCaption = document.getElementById('rsi-lb-caption');
+    const lbConsent = document.getElementById('rsi-lb-consent');
+    const lbLink = document.getElementById('rsi-lb-link');
+    const lbPrev = document.getElementById('rsi-lb-prev');
+    const lbNext = document.getElementById('rsi-lb-next');
+    let activeIdx = 0;
+
+    const renderLightbox = (idx) => {
+      activeIdx = (idx + items.length) % items.length;
+      const item = items[activeIdx];
+      if (!item) return;
+      if (lbMeta) lbMeta.textContent = `${item.category} · ${item.year} · ${item.mediaType}`;
+      if (lbTitle) lbTitle.textContent = item.title;
+      if (lbCaption) lbCaption.textContent = item.caption;
+      if (lbConsent) lbConsent.textContent = item.consentNote;
+      if (lbLink) {
+        lbLink.setAttribute('href', item.linkedHref);
+        lbLink.textContent = `${item.linkedLabel} →`;
+      }
+      if (lbMedia) {
+        lbMedia.innerHTML = '';
+        if (item.imageUrl) {
+          const img = document.createElement('img');
+          img.src = item.imageUrl;
+          img.alt = item.imageAlt || item.title;
+          img.className = 'max-h-full max-w-full rounded-lg object-contain';
+          lbMedia.appendChild(img);
+        } else {
+          const box = document.createElement('div');
+          box.innerHTML = `<p class="text-xs font-bold uppercase tracking-wider text-royal-200">${item.mediaType}</p><p class="mt-2 font-display text-xl font-bold">${item.title}</p><p class="mt-2 text-xs text-slate-200">Selected and optimised photos/flyers will be displayed here once curated from RSI’s archive.</p>`;
+          lbMedia.appendChild(box);
+        }
+      }
+    };
+
+    const closeLb = () => {
+      if (!lb) return;
+      lb.classList.add('hidden');
+      lb.classList.remove('flex');
+      document.body.style.overflow = '';
+    };
+
+    document.querySelectorAll('[data-lightbox-open]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.getAttribute('data-lightbox-open') || '0');
+        renderLightbox(idx);
+        if (lb) {
+          lb.classList.remove('hidden');
+          lb.classList.add('flex');
+          document.body.style.overflow = 'hidden';
+          lbClose?.focus();
+        }
+      });
+    });
+
+    lbClose?.addEventListener('click', closeLb);
+    lbPrev?.addEventListener('click', () => renderLightbox(activeIdx - 1));
+    lbNext?.addEventListener('click', () => renderLightbox(activeIdx + 1));
+    lb?.addEventListener('click', (e) => {
+      if (e.target === lb) closeLb();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && lb && !lb.classList.contains('hidden')) closeLb();
+    });
+  })();
+</script>

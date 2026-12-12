@@ -1,0 +1,90 @@
+---
+import { SITE } from '@/data/site';
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalPath?: string;
+  ogImage?: string;
+  noindex?: boolean;
+  extraJsonLd?: Record<string, unknown> | Record<string, unknown>[];
+}
+
+const {
+  title,
+  description,
+  canonicalPath = Astro.url.pathname,
+  ogImage = '/images/brand/rsi-logo-navy.jpg',
+  noindex = false,
+  extraJsonLd,
+} = Astro.props;
+
+const siteBase = Astro.site ?? new URL('https://reformerssquadinitiative.org');
+const canonicalUrl = new URL(canonicalPath, siteBase).toString();
+const ogImageUrl = new URL(ogImage, siteBase).toString();
+const fullTitle =
+  title === SITE.publicName
+    ? `${SITE.publicName} (${SITE.shortName}) — ${SITE.tagline}`
+    : `${title} | ${SITE.publicName} (${SITE.shortName})`;
+
+const organizationJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: SITE.publicName,
+  alternateName: SITE.shortName,
+  legalName: SITE.legalName,
+  description: SITE.shortIntro,
+  foundingDate: '2018-03-28',
+  url: siteBase.toString(),
+  email: SITE.contact.email,
+  telephone: SITE.contact.phoneDisplay,
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Lagos',
+    addressCountry: 'NG',
+  },
+  sameAs: SITE.socials.map((s) => s.href),
+};
+
+const jsonLdPayload = extraJsonLd
+  ? Array.isArray(extraJsonLd)
+    ? [organizationJsonLd, ...extraJsonLd]
+    : [organizationJsonLd, extraJsonLd]
+  : [organizationJsonLd];
+---
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="generator" content={Astro.generator} />
+<title>{fullTitle}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonicalUrl} />
+{noindex && <meta name="robots" content="noindex, nofollow" />}
+
+<link rel="icon" type="image/jpeg" href="/images/brand/rsi-emblem-shield.jpg" />
+<link rel="apple-touch-icon" href="/images/brand/rsi-emblem-shield.jpg" />
+<meta name="theme-color" content="#0B1F42" />
+
+<!-- Open Graph -->
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content={`${SITE.publicName} (${SITE.shortName})`} />
+<meta property="og:title" content={fullTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonicalUrl} />
+<meta property="og:image" content={ogImageUrl} />
+
+<!-- Twitter / X -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={fullTitle} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={ogImageUrl} />
+
+<!-- Typography -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+  rel="stylesheet"
+/>
+
+<script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLdPayload)} />

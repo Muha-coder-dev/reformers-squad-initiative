@@ -1,0 +1,235 @@
+---
+import PersonCard from '@/components/PersonCard.astro';
+import type { Person } from '@/data/people';
+
+interface Props {
+  people: Person[];
+  carouselId?: string;
+  label?: string;
+}
+
+const {
+  people,
+  carouselId = 'our-people-carousel',
+  label = 'Founders, Pioneers, Patrons and Mentors',
+} = Astro.props;
+---
+
+<div
+  class="relative"
+  data-rsi-carousel={carouselId}
+  role="region"
+  aria-roledescription="carousel"
+  aria-label={label}
+  tabindex="0"
+>
+  <!-- Top Controls & Status -->
+  <div class="mb-5 flex flex-wrap items-center justify-between gap-4">
+    <p class="text-xs font-medium text-ink-muted" data-carousel-status aria-live="polite">
+      Showing {people.length} confirmed profiles · Swipe, click arrows, or use Left/Right keys
+    </p>
+
+    <div class="flex items-center gap-2">
+      <button
+        type="button"
+        data-carousel-prev
+        aria-label="Previous profiles"
+        class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border bg-white text-navy-900 shadow-xs transition-colors hover:border-royal-500 hover:bg-royal-50 hover:text-royal-700 disabled:cursor-not-allowed disabled:opacity-40"
+      >
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+        </svg>
+      </button>
+      <button
+        type="button"
+        data-carousel-next
+        aria-label="Next profiles"
+        class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border bg-white text-navy-900 shadow-xs transition-colors hover:border-royal-500 hover:bg-royal-50 hover:text-royal-700 disabled:cursor-not-allowed disabled:opacity-40"
+      >
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Scroll-Snap Track -->
+  <div
+    data-carousel-track
+    class="no-scrollbar flex cursor-grab snap-x snap-mandatory gap-5 overflow-x-auto pb-2 select-none active:cursor-grabbing"
+  >
+    {
+      people.map((person) => (
+        <div
+          data-carousel-slide
+          class="w-[86%] shrink-0 snap-start sm:w-[48%] lg:w-[31.8%]"
+        >
+          <PersonCard person={person} isCarouselItem={true} />
+        </div>
+      ))
+    }
+  </div>
+
+  <!-- Pagination Dots -->
+  {
+    people.length > 1 && (
+      <div class="mt-6 flex items-center justify-center gap-2" data-carousel-dots role="tablist" aria-label="Carousel slide indicators">
+        {
+          people.map((person, idx) => (
+            <button
+              type="button"
+              role="tab"
+              aria-label={`Jump to ${person.name}`}
+              aria-selected={idx === 0 ? 'true' : 'false'}
+              data-carousel-dot={idx}
+              class:list={[
+                'h-2.5 rounded-full transition-all duration-200',
+                idx === 0 ? 'w-7 bg-royal-600' : 'w-2.5 bg-slate-300 hover:bg-royal-400',
+              ]}
+            />
+          ))
+        }
+      </div>
+    )
+  }
+</div>
+
+<script is:inline>
+  (() => {
+    const carousels = document.querySelectorAll('[data-rsi-carousel]');
+    carousels.forEach((root) => {
+      if (root.getAttribute('data-initialized') === 'true') return;
+      root.setAttribute('data-initialized', 'true');
+
+      const track = root.querySelector('[data-carousel-track]');
+      const slides = Array.from(root.querySelectorAll('[data-carousel-slide]'));
+      const prevBtn = root.querySelector('[data-carousel-prev]');
+      const nextBtn = root.querySelector('[data-carousel-next]');
+      const dots = Array.from(root.querySelectorAll('[data-carousel-dot]'));
+      const statusEl = root.querySelector('[data-carousel-status]');
+
+      if (!track || slides.length === 0) return;
+
+      let activeIndex = 0;
+
+      const getStepWidth = () => {
+        const first = slides[0];
+        if (!first) return 320;
+        const styles = window.getComputedStyle(track);
+        const gap = parseFloat(styles.columnGap || styles.gap || '20') || 20;
+        return first.getBoundingClientRect().width + gap;
+      };
+
+      const updateUI = () => {
+        const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+        const step = getStepWidth();
+        activeIndex = Math.min(
+          slides.length - 1,
+          Math.max(0, Math.round(track.scrollLeft / step))
+        );
+
+        const fitsAll = maxScroll <= 8;
+        if (prevBtn) prevBtn.disabled = fitsAll || track.scrollLeft <= 6;
+        if (nextBtn) nextBtn.disabled = fitsAll || track.scrollLeft >= maxScroll - 6;
+
+        dots.forEach((dot, idx) => {
+          const isCurrent = idx === activeIndex;
+          dot.setAttribute('aria-selected', isCurrent ? 'true' : 'false');
+          dot.classList.toggle('w-7', isCurrent);
+          dot.classList.toggle('bg-royal-600', isCurrent);
+          dot.classList.toggle('w-2.5', !isCurrent);
+          dot.classList.toggle('bg-slate-300', !isCurrent);
+        });
+
+        if (statusEl) {
+          statusEl.textContent = `Profile ${activeIndex + 1} of ${slides.length} · Swipe, click arrows, or use Left/Right keys`;
+        }
+      };
+
+      const scrollToIndex = (index) => {
+        const clamped = Math.max(0, Math.min(slides.length - 1, index));
+        const step = getStepWidth();
+        track.scrollTo({
+          left: clamped * step,
+          behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+        });
+      };
+
+      if (prevBtn) {
+        prevBtn.addEventListener('click', () => scrollToIndex(activeIndex - 1));
+      }
+      if (nextBtn) {
+        nextBtn.addEventListener('click', () => scrollToIndex(activeIndex + 1));
+      }
+
+      dots.forEach((dot) => {
+        dot.addEventListener('click', () => {
+          const idx = Number(dot.getAttribute('data-carousel-dot') || '0');
+          scrollToIndex(idx);
+        });
+      });
+
+      root.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          scrollToIndex(activeIndex + 1);
+        } else if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          scrollToIndex(activeIndex - 1);
+        } else if (e.key === 'Home') {
+          e.preventDefault();
+          scrollToIndex(0);
+        } else if (e.key === 'End') {
+          e.preventDefault();
+          scrollToIndex(slides.length - 1);
+        }
+      });
+
+      // Mouse drag support for desktop pointer users (touch swipe works natively via overflow-x-auto)
+      let isDragging = false;
+      let startX = 0;
+      let startScrollLeft = 0;
+      let moved = false;
+
+      track.addEventListener('pointerdown', (e) => {
+        if (e.pointerType !== 'mouse' || e.button !== 0) return;
+        isDragging = true;
+        moved = false;
+        startX = e.clientX;
+        startScrollLeft = track.scrollLeft;
+      });
+
+      window.addEventListener('pointermove', (e) => {
+        if (!isDragging) return;
+        const dx = e.clientX - startX;
+        if (Math.abs(dx) > 5) moved = true;
+        track.scrollLeft = startScrollLeft - dx;
+      });
+
+      window.addEventListener('pointerup', () => {
+        isDragging = false;
+      });
+
+      track.addEventListener(
+        'click',
+        (e) => {
+          if (moved) {
+            e.preventDefault();
+            e.stopPropagation();
+            moved = false;
+          }
+        },
+        true
+      );
+
+      let scrollTick;
+      track.addEventListener('scroll', () => {
+        window.clearTimeout(scrollTick);
+        scrollTick = window.setTimeout(updateUI, 40);
+      });
+
+      window.addEventListener('resize', updateUI);
+      updateUI();
+    });
+  })();
+</script>

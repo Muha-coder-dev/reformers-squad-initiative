@@ -1,0 +1,35 @@
+---
+interface Props {
+  eyebrow: string;
+  title: string;
+  description: string;
+  badgeText?: string;
+}
+
+const { eyebrow, title, description, badgeText } = Astro.props;
+---
+
+<section class="hero-grid-pattern relative overflow-hidden bg-navy-950 py-14 text-white sm:py-20">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="max-w-3xl">
+      <div class="flex flex-wrap items-center gap-3">
+        <span class="inline-flex items-center rounded-full border border-royal-500/40 bg-royal-600/20 px-3.5 py-1 text-xs font-bold tracking-wider text-royal-200 uppercase">
+          {eyebrow}
+        </span>
+        {
+          badgeText && (
+            <span class="inline-flex items-center rounded-full border border-navy-700 bg-navy-900 px-3 py-1 text-xs font-medium text-slate-300">
+              {badgeText}
+            </span>
+          )
+        }
+      </div>
+      <h1 class="mt-4 font-display text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
+        {title}
+      </h1>
+      <p class="mt-4 text-base leading-relaxed text-slate-300 sm:text-lg">
+        {description}
+      </p>
+    </div>
+  </div>
+</section>

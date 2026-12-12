@@ -1,0 +1,138 @@
+---
+import BrandMark from '@/components/BrandMark.astro';
+import { SITE } from '@/data/site';
+
+const primaryLinks = SITE.navigation.slice(0, 5);
+const communityLinks = SITE.navigation.slice(5);
+const currentYear = new Date().getFullYear();
+---
+
+<footer class="border-t border-navy-800 bg-navy-950 text-slate-200">
+  <div class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+    <div class="grid gap-10 md:grid-cols-2 lg:grid-cols-12">
+      <!-- Brand Column -->
+      <div class="lg:col-span-4">
+        <a href="/" class="inline-flex items-center gap-3.5">
+          <BrandMark size={84} variant="stacked" />
+          <div>
+            <span class="block font-display text-base font-extrabold text-white">
+              {SITE.publicName} ({SITE.shortName})
+            </span>
+            <span class="block text-xs font-semibold tracking-wider text-royal-400 uppercase">
+              {SITE.tagline}
+            </span>
+          </div>
+        </a>
+        <p class="mt-4 max-w-sm text-sm leading-relaxed text-slate-300">
+          {SITE.mission}
+        </p>
+        <p class="mt-4 text-xs text-slate-400">
+          Founded {SITE.foundedDate} · {SITE.locationDisplay} ({SITE.rootsNote})
+        </p>
+      </div>
+
+      <!-- Navigation Columns -->
+      <div class="lg:col-span-2">
+        <h2 class="font-display text-xs font-bold tracking-wider text-royal-400 uppercase">
+          Explore
+        </h2>
+        <ul class="mt-4 space-y-2.5 text-sm">
+          {
+            primaryLinks.map((item) => (
+              <li>
+                <a href={item.href} class="text-slate-300 transition-colors hover:text-white">
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div class="lg:col-span-2">
+        <h2 class="font-display text-xs font-bold tracking-wider text-royal-400 uppercase">
+          Community
+        </h2>
+        <ul class="mt-4 space-y-2.5 text-sm">
+          {
+            communityLinks.map((item) => (
+              <li>
+                <a href={item.href} class="text-slate-300 transition-colors hover:text-white">
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+          <li>
+            <a href="/privacy/" class="text-slate-300 transition-colors hover:text-white">
+              Privacy &amp; Safeguarding
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Contact & Channels -->
+      <div class="lg:col-span-4">
+        <h2 class="font-display text-xs font-bold tracking-wider text-royal-400 uppercase">
+          Official Channels
+        </h2>
+        <ul class="mt-4 space-y-3 text-sm">
+          <li>
+            <span class="block text-xs text-slate-400">Location</span>
+            <span class="text-white">{SITE.locationDisplay} (with roots in Oshodi)</span>
+          </li>
+          <li>
+            <span class="block text-xs text-slate-400">Phone &amp; WhatsApp</span>
+            <div class="mt-0.5 flex flex-wrap items-center gap-3">
+              <a href={SITE.contact.phoneHref} class="font-medium text-white hover:text-royal-400">
+                {SITE.contact.phoneDisplay}
+              </a>
+              <a
+                href={SITE.contact.whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="rounded-full bg-navy-800 px-2.5 py-0.5 text-xs font-semibold text-royal-400 transition-colors hover:bg-royal-600 hover:text-white"
+              >
+                WhatsApp
+              </a>
+            </div>
+          </li>
+          <li>
+            <span class="block text-xs text-slate-400">Email</span>
+            <a href={SITE.contact.emailHref} class="break-all text-white hover:text-royal-400">
+              {SITE.contact.email}
+            </a>
+          </li>
+          <li>
+            <span class="block text-xs text-slate-400">Social Media</span>
+            <div class="mt-1.5 flex flex-wrap gap-2">
+              {
+                SITE.socials.map((social) => (
+                  <a
+                    href={social.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="rounded-lg border border-navy-700 bg-navy-900 px-3 py-1.5 text-xs font-semibold text-slate-200 transition-colors hover:border-royal-500 hover:text-white"
+                  >
+                    {social.name}
+                  </a>
+                ))
+              }
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Governance & Copyright Bar -->
+    <div class="mt-12 flex flex-col gap-3 border-t border-navy-800 pt-8 text-xs text-slate-400 sm:flex-row sm:items-center sm:justify-between">
+      <p>
+        &copy; {currentYear} {SITE.publicName} ({SITE.shortName}). {SITE.registrationDisclosure}
+      </p>
+      <div class="flex flex-wrap items-center gap-4">
+        <a href="/privacy/" class="hover:text-white">Privacy &amp; Content Governance</a>
+        <a href="/contact/" class="hover:text-white">Report or Update Information</a>
+      </div>
+    </div>
+  </div>
+</footer>

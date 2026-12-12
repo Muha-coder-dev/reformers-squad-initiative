@@ -1,0 +1,40 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import BrandMark from '@/components/BrandMark.astro';
+---
+
+<BaseLayout
+  title="Page Not Found (404)"
+  description="The page you requested could not be found on the Reformers Squad Initiative (RSI) website."
+  noindex={true}
+>
+  <section class="hero-grid-pattern bg-navy-950 py-24 text-white">
+    <div class="mx-auto max-w-2xl px-4 text-center sm:px-6">
+      <div class="mx-auto inline-flex">
+        <BrandMark size={72} variant="emblem" />
+      </div>
+      <p class="mt-6 text-xs font-bold tracking-widest text-royal-400 uppercase">Error 404</p>
+      <h1 class="mt-2 font-display text-4xl font-extrabold sm:text-5xl">Page Not Found</h1>
+      <p class="mt-4 text-base text-slate-300">
+        The link you followed may have moved or is not available yet. Explore RSI’s main sections below.
+      </p>
+      <div class="mt-8 flex flex-wrap justify-center gap-3">
+        <a href="/" class="rounded-full bg-royal-600 px-6 py-3 text-sm font-bold text-white hover:bg-royal-500">
+          Return Home
+        </a>
+        <a
+          href="/programmes/"
+          class="rounded-full border border-navy-700 bg-navy-900 px-6 py-3 text-sm font-bold text-white hover:border-royal-400"
+        >
+          View Programmes
+        </a>
+        <a
+          href="/contact/"
+          class="rounded-full border border-navy-700 bg-navy-900 px-6 py-3 text-sm font-bold text-white hover:border-royal-400"
+        >
+          Contact RSI
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

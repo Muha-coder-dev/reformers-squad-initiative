@@ -1,0 +1,376 @@
+---
+import { SITE } from '@/data/site';
+
+interface Props {
+  mode: 'general' | 'volunteer' | 'support' | 'partnership';
+  formId: string;
+  heading: string;
+  subtitle: string;
+}
+
+const { mode, formId, heading, subtitle } = Astro.props;
+
+const roleOptionsByMode: Record<Props['mode'], { label: string; options: string[] }> = {
+  general: {
+    label: 'Enquiry Topic',
+    options: [
+      'General Information about RSI',
+      'Student / Parent Programme Enquiry',
+      'Media / Archive Contribution',
+      'Content Correction or Removal Request',
+    ],
+  },
+  volunteer: {
+    label: 'Area of Interest',
+    options: [
+      'Academic Tutor (JSS3 / BECE / WAEC)',
+      'Youth Mentor or Career Speaker',
+      'Event Coordination & Logistics',
+      'Media, Design & Documentation',
+    ],
+  },
+  support: {
+    label: 'How You Would Like to Support',
+    options: [
+      'Sponsor Student Tutorials or Learning Materials',
+      'Support Annual Seminar or Examination Outreach',
+      'Provide Venue, Equipment, or Educational Resources',
+      'General Financial or In-Kind Support Enquiry',
+    ],
+  },
+  partnership: {
+    label: 'Collaboration Type',
+    options: [
+      'School or Educational Collaboration',
+      'Community / Youth Organisation Collaboration',
+      'Professional Speaker or Workshop Facilitation',
+      'Prospective Institutional Support Discussion',
+    ],
+  },
+};
+
+const topicConfig = roleOptionsByMode[mode];
+---
+
+<div
+  class="rounded-2xl border border-border bg-white p-6 shadow-xs sm:p-8"
+  data-rsi-form-wrap
+  data-form-mode={mode}
+  data-endpoint={SITE.formEndpoint}
+  data-email={SITE.contact.email}
+  data-whatsapp="2348127822799"
+>
+  <h3 class="font-display text-xl font-bold text-navy-950">{heading}</h3>
+  <p class="mt-1.5 text-sm text-ink-muted">{subtitle}</p>
+
+  <form id={formId} class="mt-6 space-y-4" novalidate data-rsi-form>
+    <!-- Honeypot anti-spam field -->
+    <div class="sr-only" aria-hidden="true">
+      <label for={`${formId}-company-hp`}>Leave this field blank</label>
+      <input id={`${formId}-company-hp`} type="text" name="website_hp" tabindex="-1" autocomplete="off" />
+    </div>
+
+    <div class="grid gap-4 sm:grid-cols-2">
+      <div>
+        <label for={`${formId}-name`} class="block text-xs font-bold tracking-wide text-navy-900 uppercase">
+          Full Name <span class="text-red-600">*</span>
+        </label>
+        <input
+          id={`${formId}-name`}
+          name="fullName"
+          type="text"
+          required
+          placeholder="Your full name"
+          class="mt-1.5 w-full rounded-xl border border-border bg-surface-alt px-3.5 py-2.5 text-sm text-ink placeholder:text-slate-400 focus:border-royal-500 focus:bg-white focus:outline-none"
+        />
+      </div>
+
+      <div>
+        <label for={`${formId}-email`} class="block text-xs font-bold tracking-wide text-navy-900 uppercase">
+          Email Address <span class="text-red-600">*</span>
+        </label>
+        <input
+          id={`${formId}-email`}
+          name="email"
+          type="email"
+          required
+          placeholder="you@example.com"
+          class="mt-1.5 w-full rounded-xl border border-border bg-surface-alt px-3.5 py-2.5 text-sm text-ink placeholder:text-slate-400 focus:border-royal-500 focus:bg-white focus:outline-none"
+        />
+      </div>
+    </div>
+
+    <div class="grid gap-4 sm:grid-cols-2">
+      <div>
+        <label for={`${formId}-phone`} class="block text-xs font-bold tracking-wide text-navy-900 uppercase">
+          Phone / WhatsApp (Optional)
+        </label>
+        <input
+          id={`${formId}-phone`}
+          name="phone"
+          type="tel"
+          placeholder="+234 ..."
+          class="mt-1.5 w-full rounded-xl border border-border bg-surface-alt px-3.5 py-2.5 text-sm text-ink placeholder:text-slate-400 focus:border-royal-500 focus:bg-white focus:outline-none"
+        />
+      </div>
+
+      <div>
+        <label for={`${formId}-topic`} class="block text-xs font-bold tracking-wide text-navy-900 uppercase">
+          {topicConfig.label} <span class="text-red-600">*</span>
+        </label>
+        <select
+          id={`${formId}-topic`}
+          name="topic"
+          required
+          class="mt-1.5 w-full rounded-xl border border-border bg-surface-alt px-3.5 py-2.5 text-sm text-ink focus:border-royal-500 focus:bg-white focus:outline-none"
+        >
+          {topicConfig.options.map((opt) => <option value={opt}>{opt}</option>)}
+        </select>
+      </div>
+    </div>
+
+    {
+      mode === 'partnership' && (
+        <div>
+          <label for={`${formId}-org`} class="block text-xs font-bold tracking-wide text-navy-900 uppercase">
+            Organisation / School Name
+          </label>
+          <input
+            id={`${formId}-org`}
+            name="organisation"
+            type="text"
+            placeholder="Optional organisation or institution"
+            class="mt-1.5 w-full rounded-xl border border-border bg-surface-alt px-3.5 py-2.5 text-sm text-ink placeholder:text-slate-400 focus:border-royal-500 focus:bg-white focus:outline-none"
+          />
+        </div>
+      )
+    }
+
+    <div>
+      <label for={`${formId}-message`} class="block text-xs font-bold tracking-wide text-navy-900 uppercase">
+        Message <span class="text-red-600">*</span>
+      </label>
+      <textarea
+        id={`${formId}-message`}
+        name="message"
+        rows="4"
+        required
+        placeholder="Share how you would like to connect with Reformers Squad Initiative..."
+        class="mt-1.5 w-full rounded-xl border border-border bg-surface-alt px-3.5 py-2.5 text-sm text-ink placeholder:text-slate-400 focus:border-royal-500 focus:bg-white focus:outline-none"
+      ></textarea>
+    </div>
+
+    <div class="rounded-xl border border-border bg-surface-alt p-3.5">
+      <label class="flex items-start gap-2.5 text-xs leading-relaxed text-ink-muted">
+        <input
+          id={`${formId}-consent`}
+          name="consent"
+          type="checkbox"
+          required
+          class="mt-0.5 h-4 w-4 rounded border-slate-300 text-royal-600 focus:ring-royal-500"
+        />
+        <span>
+          I understand RSI collects only the information needed to respond to my enquiry in line with its{' '}
+          <a href="/privacy/" class="font-semibold text-royal-600 underline hover:text-royal-700">
+            Privacy &amp; Safeguarding Notice
+          </a>
+          .
+        </span>
+      </label>
+    </div>
+
+    <p class="hidden rounded-lg border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs font-medium text-red-700" data-form-error role="alert"></p>
+
+    <div class="flex flex-wrap items-center gap-3 pt-1">
+      <button
+        type="submit"
+        class="inline-flex items-center justify-center gap-2 rounded-xl bg-royal-600 px-5 py-3 text-sm font-bold text-white shadow-xs transition-colors hover:bg-royal-700"
+      >
+        <span>Prepare &amp; Send Enquiry</span>
+        <span aria-hidden="true">→</span>
+      </button>
+      <span class="text-xs text-slate-500">
+        Direct channels: Email or WhatsApp ({SITE.contact.phoneDisplay})
+      </span>
+    </div>
+  </form>
+
+  <!-- Confirmation / Direct Dispatch Panel -->
+  <div class="mt-6 hidden rounded-2xl border border-royal-200 bg-royal-50 p-5" data-form-success role="status" aria-live="polite">
+    <p class="font-display text-base font-bold text-navy-950" data-success-title>
+      Your enquiry is formatted and ready to send
+    </p>
+    <p class="mt-1 text-xs leading-relaxed text-ink-muted" data-success-desc>
+      Choose your preferred official RSI channel below to send immediately, or copy the formatted message.
+    </p>
+
+    <div class="mt-4 flex flex-wrap gap-2.5">
+      <a
+        href="#"
+        data-send-email
+        class="inline-flex items-center gap-1.5 rounded-xl bg-navy-900 px-4 py-2.5 text-xs font-bold text-white hover:bg-navy-800"
+      >
+        Send via Email App
+      </a>
+      <a
+        href="#"
+        target="_blank"
+        rel="noopener noreferrer"
+        data-send-whatsapp
+        class="inline-flex items-center gap-1.5 rounded-xl bg-royal-600 px-4 py-2.5 text-xs font-bold text-white hover:bg-royal-700"
+      >
+        Send via WhatsApp
+      </a>
+      <button
+        type="button"
+        data-copy-message
+        class="inline-flex items-center gap-1.5 rounded-xl border border-border bg-white px-4 py-2.5 text-xs font-bold text-navy-900 hover:border-royal-500"
+      >
+        Copy Message
+      </button>
+    </div>
+
+    <button type="button" data-reset-form class="mt-4 text-xs font-semibold text-royal-700 underline">
+      Edit or submit another enquiry
+    </button>
+  </div>
+</div>
+
+<script is:inline>
+  (() => {
+    const wrappers = document.querySelectorAll('[data-rsi-form-wrap]');
+    wrappers.forEach((wrap) => {
+      if (wrap.getAttribute('data-initialized') === 'true') return;
+      wrap.setAttribute('data-initialized', 'true');
+
+      const form = wrap.querySelector('[data-rsi-form]');
+      const errorEl = wrap.querySelector('[data-form-error]');
+      const successEl = wrap.querySelector('[data-form-success]');
+      const emailBtn = wrap.querySelector('[data-send-email]');
+      const whatsappBtn = wrap.querySelector('[data-send-whatsapp]');
+      const copyBtn = wrap.querySelector('[data-copy-message]');
+      const resetBtn = wrap.querySelector('[data-reset-form]');
+      const successTitle = wrap.querySelector('[data-success-title]');
+      const successDesc = wrap.querySelector('[data-success-desc]');
+
+      const mode = wrap.getAttribute('data-form-mode') || 'general';
+      const endpoint = (wrap.getAttribute('data-endpoint') || '').trim();
+      const targetEmail = wrap.getAttribute('data-email') || 'thereformerssquadinitiative@gmail.com';
+      const targetWa = wrap.getAttribute('data-whatsapp') || '2348127822799';
+
+      if (!form || !errorEl || !successEl) return;
+
+      let formattedBody = '';
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        errorEl.classList.add('hidden');
+        errorEl.textContent = '';
+
+        const data = new FormData(form);
+        if (String(data.get('website_hp') || '').trim() !== '') {
+          // Silently ignore automated spam submissions
+          return;
+        }
+
+        const fullName = String(data.get('fullName') || '').trim();
+        const email = String(data.get('email') || '').trim();
+        const phone = String(data.get('phone') || '').trim();
+        const topic = String(data.get('topic') || '').trim();
+        const org = String(data.get('organisation') || '').trim();
+        const message = String(data.get('message') || '').trim();
+        const consent = data.get('consent');
+
+        if (!fullName || !email || !message) {
+          errorEl.textContent = 'Please complete your name, email address, and message before continuing.';
+          errorEl.classList.remove('hidden');
+          return;
+        }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          errorEl.textContent = 'Please enter a valid email address.';
+          errorEl.classList.remove('hidden');
+          return;
+        }
+        if (!consent) {
+          errorEl.textContent = 'Please acknowledge the Privacy & Safeguarding Notice to proceed.';
+          errorEl.classList.remove('hidden');
+          return;
+        }
+
+        const modeTitles = {
+          general: 'Website Enquiry',
+          volunteer: 'Volunteer Application / Interest',
+          support: 'Support RSI Enquiry',
+          partnership: 'Collaboration / Partnership Enquiry',
+        };
+        const subject = `[RSI ${modeTitles[mode] || 'Enquiry'}] ${topic} — ${fullName}`;
+        formattedBody = [
+          `Category: ${modeTitles[mode] || mode}`,
+          `Topic: ${topic}`,
+          `Name: ${fullName}`,
+          `Email: ${email}`,
+          phone ? `Phone / WhatsApp: ${phone}` : '',
+          org ? `Organisation: ${org}` : '',
+          '',
+          'Message:',
+          message,
+        ]
+          .filter(Boolean)
+          .join('\n');
+
+        if (endpoint) {
+          try {
+            const res = await fetch(endpoint, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+              body: JSON.stringify({ subject, fullName, email, phone, topic, org, message }),
+            });
+            if (res.ok && successTitle && successDesc) {
+              successTitle.textContent = 'Thank you — your enquiry has been submitted!';
+              successDesc.textContent = 'The RSI team will review your message and respond via your preferred contact channel.';
+            }
+          } catch {
+            // Fall back cleanly to direct dispatch links
+          }
+        }
+
+        if (emailBtn) {
+          emailBtn.setAttribute(
+            'href',
+            `mailto:${targetEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(formattedBody)}`
+          );
+        }
+        if (whatsappBtn) {
+          whatsappBtn.setAttribute(
+            'href',
+            `https://wa.me/${targetWa}?text=${encodeURIComponent(`${subject}\n\n${formattedBody}`)}`
+          );
+        }
+
+        form.classList.add('hidden');
+        successEl.classList.remove('hidden');
+      });
+
+      if (copyBtn) {
+        copyBtn.addEventListener('click', async () => {
+          try {
+            await navigator.clipboard.writeText(formattedBody);
+            copyBtn.textContent = 'Copied!';
+            setTimeout(() => {
+              copyBtn.textContent = 'Copy Message';
+            }, 2200);
+          } catch {
+            copyBtn.textContent = 'Copy failed';
+          }
+        });
+      }
+
+      if (resetBtn) {
+        resetBtn.addEventListener('click', () => {
+          successEl.classList.add('hidden');
+          form.classList.remove('hidden');
+        });
+      }
+    });
+  })();
+</script>

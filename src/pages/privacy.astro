@@ -1,0 +1,63 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/PageHero.astro';
+import { SITE } from '@/data/site';
+---
+
+<BaseLayout
+  title="Privacy & Safeguarding"
+  description="Essential privacy, youth safeguarding, consent, and content governance principles for Reformers Squad Initiative (RSI)."
+>
+  <PageHero
+    eyebrow="Governance & Safeguarding"
+    title="Privacy, Youth Consent & Content Governance"
+    description="Essential safeguards protecting young beneficiaries, parents, volunteers, and visitors on the RSI website."
+  />
+
+  <section class="bg-surface py-14 sm:py-18">
+    <div class="mx-auto max-w-4xl space-y-8 px-4 sm:px-6 lg:px-8">
+      <div class="rounded-2xl border border-border bg-surface-alt p-6 sm:p-8">
+        <h2 class="font-display text-xl font-bold text-navy-950">1. Youth &amp; Minors Safeguarding</h2>
+        <p class="mt-3 text-sm leading-relaxed text-ink-muted">
+          Because Reformers Squad Initiative (RSI) works with secondary school students—including minors—we obtain appropriate consent before publishing identifiable student photographs or personal stories. Sensitive personal details and private residential addresses are never published.
+        </p>
+      </div>
+
+      <div class="rounded-2xl border border-border bg-surface-alt p-6 sm:p-8">
+        <h2 class="font-display text-xl font-bold text-navy-950">2. Minimal Form Data Collection</h2>
+        <p class="mt-3 text-sm leading-relaxed text-ink-muted">
+          Our enquiry, volunteer, support, and partnership forms collect only the contact details and message information necessary to respond to your request.
+        </p>
+      </div>
+
+      <div class="rounded-2xl border border-border bg-surface-alt p-6 sm:p-8">
+        <h2 class="font-display text-xl font-bold text-navy-950">3. Protection of Internal Records</h2>
+        <p class="mt-3 text-sm leading-relaxed text-ink-muted">
+          Internal Google Drive folders, attendance registers, and unpublished administrative records are kept private. Only curated, approved materials are published on this website.
+        </p>
+      </div>
+
+      <div class="rounded-2xl border border-border bg-surface-alt p-6 sm:p-8">
+        <h2 class="font-display text-xl font-bold text-navy-950">4. Organisational Transparency</h2>
+        <p class="mt-3 text-sm leading-relaxed text-ink-muted">
+          {SITE.registrationDisclosure}
+        </p>
+      </div>
+
+      <div class="rounded-2xl border border-royal-200 bg-royal-50 p-6 sm:p-8">
+        <h2 class="font-display text-xl font-bold text-navy-950">5. Corrections or Removal Requests</h2>
+        <p class="mt-3 text-sm leading-relaxed text-ink-muted">
+          If you or your parent/guardian wish to request a correction, biography update, or removal of any published photograph, name, or story, please contact RSI immediately via{' '}
+          <a href={SITE.contact.emailHref} class="font-bold text-royal-700 underline">
+            {SITE.contact.email}
+          </a>{' '}
+          or WhatsApp at{' '}
+          <a href={SITE.contact.whatsappHref} target="_blank" rel="noopener noreferrer" class="font-bold text-royal-700 underline">
+            {SITE.contact.phoneDisplay}
+          </a>
+          .
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

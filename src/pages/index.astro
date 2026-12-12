@@ -1,0 +1,396 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import BrandMark from '@/components/BrandMark.astro';
+import EventCard from '@/components/EventCard.astro';
+import PeopleCarousel from '@/components/PeopleCarousel.astro';
+import ProgrammeCard from '@/components/ProgrammeCard.astro';
+import SectionHeading from '@/components/SectionHeading.astro';
+import { EVENTS } from '@/data/events';
+import { FUTURE_AMBITION, VERIFIED_METRICS } from '@/data/impact';
+import { PEOPLE } from '@/data/people';
+import { PROGRAMMES } from '@/data/programmes';
+import { SITE } from '@/data/site';
+import { STORY_CATEGORIES } from '@/data/stories';
+
+const featuredProgrammes = PROGRAMMES.filter((p) => p.featuredOnHome);
+const featuredEvents = EVENTS.filter((e) => e.featuredOnHome);
+const carouselPeople = PEOPLE.filter((p) => p.featuredInCarousel);
+const progressPct = Math.round((FUTURE_AMBITION.achievedBaseline / FUTURE_AMBITION.targetTotal) * 100);
+---
+
+<BaseLayout
+  title={SITE.publicName}
+  description="Official website of Reformers Squad Initiative (RSI) — Shaping Minds. Building Leaders. Founded 28 March 2018 in Oshodi, Lagos."
+>
+  <!-- 1. Hero Section -->
+  <section class="hero-grid-pattern relative overflow-hidden bg-navy-950 text-white">
+    <div class="mx-auto grid max-w-7xl items-center gap-12 px-4 py-16 sm:px-6 sm:py-22 lg:grid-cols-12 lg:px-8">
+      <div class="lg:col-span-7">
+        <div class="inline-flex items-center gap-2 rounded-full border border-royal-400/35 bg-royal-600/20 px-4 py-1.5 text-xs font-bold tracking-wider text-royal-200 uppercase">
+          <span>Founded {SITE.foundedDate}</span>
+          <span aria-hidden="true">·</span>
+          <span>{SITE.rootsNote}</span>
+        </div>
+
+        <h1 class="mt-5 font-display text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl">
+          {SITE.tagline}
+        </h1>
+
+        <p class="mt-5 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
+          {SITE.shortIntro}
+        </p>
+
+        <div class="mt-8 flex flex-wrap items-center gap-3.5">
+          <a
+            href="/programmes/"
+            class="inline-flex items-center gap-2 rounded-full bg-royal-600 px-6 py-3.5 text-sm font-bold text-white shadow-md transition-colors hover:bg-royal-500"
+          >
+            <span>Explore Programmes</span>
+            <span aria-hidden="true">→</span>
+          </a>
+          <a
+            href="/get-involved/"
+            class="inline-flex items-center gap-2 rounded-full border border-royal-400/40 bg-navy-900/80 px-6 py-3.5 text-sm font-bold text-white transition-colors hover:border-royal-400 hover:bg-navy-800"
+          >
+            <span>Get Involved</span>
+          </a>
+          <a
+            href="/about/"
+            class="inline-flex items-center px-3 py-2 text-sm font-semibold text-royal-200 hover:text-white"
+          >
+            Read Our Story →
+          </a>
+        </div>
+
+        <!-- Verified Trust Strip -->
+        <dl class="mt-10 grid grid-cols-2 gap-4 border-t border-navy-800 pt-7 sm:grid-cols-3">
+          <div>
+            <dt class="text-xs font-medium text-slate-400">Reported Impact</dt>
+            <dd class="mt-1 font-display text-2xl font-extrabold text-white">200+ Students</dd>
+          </div>
+          <div>
+            <dt class="text-xs font-medium text-slate-400">WAEC 2.0 Reach</dt>
+            <dd class="mt-1 font-display text-2xl font-extrabold text-royal-400">134 Registered</dd>
+          </div>
+          <div class="col-span-2 sm:col-span-1">
+            <dt class="text-xs font-medium text-slate-400">Location</dt>
+            <dd class="mt-1 font-display text-lg font-bold text-white">{SITE.locationDisplay}</dd>
+          </div>
+        </dl>
+      </div>
+
+      <!-- Identity & Emblem Spotlight Card -->
+      <div class="lg:col-span-5">
+        <div class="rounded-3xl border border-navy-700/80 bg-navy-900/90 p-7 shadow-2xl backdrop-blur-xs sm:p-8">
+          <div class="flex items-center gap-4">
+            <BrandMark size={64} variant="emblem" />
+            <div>
+              <p class="text-xs font-bold tracking-wider text-royal-400 uppercase">
+                Reformers Squad Initiative
+              </p>
+              <p class="font-display text-xl font-extrabold text-white">
+                Academic Excellence &amp; Uprightness
+              </p>
+            </div>
+          </div>
+
+          <div class="mt-6 space-y-4 border-t border-navy-800 pt-6 text-sm text-slate-300">
+            <div class="rounded-2xl bg-navy-950/70 p-4">
+              <p class="text-xs font-bold tracking-wider text-royal-400 uppercase">Where It Started</p>
+              <p class="mt-1.5 leading-relaxed">
+                Our very first programme, the <strong class="text-white">RSI JSS3 Tutorial</strong>, launched on 28 March 2018 with approximately 20 students in Oshodi, Lagos.
+              </p>
+            </div>
+            <div class="rounded-2xl bg-navy-950/70 p-4">
+              <p class="text-xs font-bold tracking-wider text-royal-400 uppercase">Recent Flagship</p>
+              <p class="mt-1.5 leading-relaxed">
+                <strong class="text-white">RSI 8th Edition Seminar (8 August 2026)</strong> — <em>“Purpose Over Pressure: Choosing Your Path Wisely”</em> in Ajao Estate, Lagos, chaired by Mr. Hamzah Thanni.
+              </p>
+            </div>
+          </div>
+
+          <div class="mt-6 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
+            <span>Legal Name: {SITE.legalName}</span>
+            <span class="rounded-full bg-navy-800 px-2.5 py-0.5 text-royal-200">
+              {SITE.registrationStatus}
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Official Mission & Vision -->
+  <section class="border-b border-border bg-surface py-16 sm:py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <SectionHeading
+        eyebrow="Our Purpose"
+        title="Guided by an Enduring Mission and Vision"
+        description="Every tutorial, seminar, excursion, and mentoring moment is anchored in our approved mandate."
+      />
+
+      <div class="mt-10 grid gap-6 lg:grid-cols-2">
+        <article class="rounded-2xl border border-navy-800 bg-navy-950 p-7 text-white shadow-sm sm:p-9">
+          <span class="inline-flex rounded-full bg-royal-600/25 px-3 py-1 text-xs font-bold tracking-wider text-royal-200 uppercase">
+            Official Mission
+          </span>
+          <blockquote class="mt-5 font-display text-xl leading-snug font-bold text-white sm:text-2xl">
+            “{SITE.mission}”
+          </blockquote>
+        </article>
+
+        <article class="rounded-2xl border border-royal-200 bg-royal-50 p-7 text-navy-950 shadow-xs sm:p-9">
+          <span class="inline-flex rounded-full bg-royal-600 px-3 py-1 text-xs font-bold tracking-wider text-white uppercase">
+            Official Vision
+          </span>
+          <blockquote class="mt-5 font-display text-xl leading-snug font-bold text-navy-950 sm:text-2xl">
+            “{SITE.vision}”
+          </blockquote>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Verified Impact Highlights -->
+  <section class="border-b border-border bg-surface-alt py-16 sm:py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <SectionHeading
+          eyebrow="Measurable Reach"
+          title="Verified Impact & Forward Ambition"
+          description="We separate verified outcomes already achieved from our long-term growth target."
+        />
+        <a href="/impact/" class="text-sm font-bold text-royal-600 hover:text-royal-700">
+          View Full Impact Report →
+        </a>
+      </div>
+
+      <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          VERIFIED_METRICS.map((metric) => (
+            <div class="flex flex-col rounded-2xl border border-border bg-white p-6 shadow-xs">
+              <span class="self-start rounded-full bg-royal-50 px-2.5 py-0.5 text-[11px] font-bold text-royal-700">
+                {metric.verificationTag}
+              </span>
+              <p class="mt-4 font-display text-3xl font-extrabold text-navy-950 sm:text-4xl">
+                {metric.value}
+              </p>
+              <p class="mt-1.5 font-display text-sm font-bold text-navy-900">{metric.label}</p>
+              <p class="mt-2 text-xs leading-relaxed text-ink-muted">{metric.detail}</p>
+            </div>
+          ))
+        }
+      </div>
+
+      <!-- Future Target Strip -->
+      <div class="mt-6 rounded-2xl border border-navy-800 bg-navy-900 p-6 text-white sm:p-7">
+        <div class="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
+          <div class="max-w-2xl">
+            <span class="inline-flex rounded-full border border-amber-300/40 bg-amber-400/15 px-3 py-0.5 text-[11px] font-bold tracking-wide text-amber-200 uppercase">
+              {FUTURE_AMBITION.statusBadge}
+            </span>
+            <h3 class="mt-2.5 font-display text-xl font-bold text-white">
+              {FUTURE_AMBITION.label}
+            </h3>
+            <p class="mt-1.5 text-sm leading-relaxed text-slate-300">
+              {FUTURE_AMBITION.description}
+            </p>
+          </div>
+
+          <div class="w-full max-w-sm shrink-0 rounded-xl bg-navy-950/70 p-4">
+            <div class="flex items-center justify-between text-xs font-semibold">
+              <span class="text-royal-200">Reported: 200+ students</span>
+              <span class="text-amber-200">Target: {FUTURE_AMBITION.targetValue} students</span>
+            </div>
+            <div class="mt-2.5 h-3 w-full overflow-hidden rounded-full bg-navy-800" aria-hidden="true">
+              <div class="h-full rounded-full bg-royal-500" style={`width: ${progressPct}%`}></div>
+            </div>
+            <p class="mt-2 text-[11px] text-slate-400">
+              Future target kept distinct from verified historical reach.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Featured Programmes -->
+  <section class="border-b border-border bg-surface py-16 sm:py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <SectionHeading
+          eyebrow="What We Do"
+          title="Featured Programmes & Activities"
+          description="Ongoing academic tutorials, exam readiness, annual seminars, and mentorship built to grow with our community."
+        />
+        <a href="/programmes/" class="text-sm font-bold text-royal-600 hover:text-royal-700">
+          View All {PROGRAMMES.length} Programmes →
+        </a>
+      </div>
+
+      <div class="mt-10 grid gap-6 md:grid-cols-2">
+        {featuredProgrammes.map((programme) => <ProgrammeCard programme={programme} />)}
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Featured Events -->
+  <section class="border-b border-border bg-surface-alt py-16 sm:py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <SectionHeading
+          eyebrow="Events & Archive"
+          title="Recent Seminars & Virtual Outreach"
+          description="Explore documented physical gatherings and virtual WAEC sensitisation editions."
+        />
+        <a href="/events/" class="text-sm font-bold text-royal-600 hover:text-royal-700">
+          Explore Full Event Archive →
+        </a>
+      </div>
+
+      <div class="mt-10 grid gap-6 md:grid-cols-2">
+        {featuredEvents.map((event) => <EventCard event={event} />)}
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Our People Carousel -->
+  <section class="border-b border-border bg-surface py-16 sm:py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="mb-10 flex flex-wrap items-end justify-between gap-4">
+        <SectionHeading
+          eyebrow="Our People"
+          title="Founders, Pioneers, Patrons & Mentors"
+          description="Meet the confirmed patrons, mentors, and founding pioneers shaping RSI’s journey. Biographies and portraits are updated as confirmed."
+        />
+        <a href="/our-people/" class="text-sm font-bold text-royal-600 hover:text-royal-700">
+          View Full Our People Page →
+        </a>
+      </div>
+
+      <PeopleCarousel people={carouselPeople} carouselId="home-people-carousel" />
+    </div>
+  </section>
+
+  <!-- 7. Stories & Testimonials Preview -->
+  <section class="border-b border-border bg-surface-alt py-16 sm:py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid items-center gap-10 lg:grid-cols-12">
+        <div class="lg:col-span-5">
+          <SectionHeading
+            eyebrow="Stories & Voices"
+            title="Authentic Experiences, Consent First"
+            description="We only publish real, approved stories from students, parents, tutors, speakers, and mentors—never fabricated testimonials."
+          />
+          <div class="mt-6 flex flex-wrap gap-3">
+            <a
+              href="/stories/"
+              class="inline-flex items-center gap-2 rounded-xl bg-navy-900 px-5 py-3 text-xs font-bold text-white hover:bg-navy-800"
+            >
+              Visit Stories Page →
+            </a>
+            <a
+              href="/contact/"
+              class="inline-flex items-center gap-2 rounded-xl border border-border bg-white px-5 py-3 text-xs font-bold text-navy-900 hover:border-royal-500"
+            >
+              Share a Verified Story
+            </a>
+          </div>
+        </div>
+
+        <div class="grid gap-4 sm:grid-cols-2 lg:col-span-7">
+          {
+            STORY_CATEGORIES.slice(0, 4).map((cat) => (
+              <div class="rounded-2xl border border-border bg-white p-5 shadow-xs">
+                <p class="text-xs font-bold tracking-wide text-royal-600 uppercase">{cat.voice}</p>
+                <p class="mt-2 text-xs leading-relaxed text-ink-muted">{cat.summary}</p>
+                <p class="mt-3 text-[11px] font-semibold text-slate-400">
+                  Awaiting approved contributions
+                </p>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Get Involved CTA + Official Contact Strip -->
+  <section class="bg-navy-950 py-16 text-white sm:py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="rounded-3xl border border-navy-800 bg-gradient-to-br from-navy-900 to-navy-950 p-8 sm:p-12">
+        <div class="grid items-center gap-8 lg:grid-cols-12">
+          <div class="lg:col-span-7">
+            <span class="inline-flex rounded-full bg-royal-600/25 px-3 py-1 text-xs font-bold tracking-wider text-royal-200 uppercase">
+              Join the Mission
+            </span>
+            <h2 class="mt-3 font-display text-3xl font-extrabold text-white sm:text-4xl">
+              Help Shape Minds and Build Tomorrow’s Leaders
+            </h2>
+            <p class="mt-3 max-w-2xl text-sm leading-relaxed text-slate-300 sm:text-base">
+              Whether you are an educator ready to volunteer, a supporter wanting to back student tutorials, or an organisation exploring future collaboration, we welcome your outreach.
+            </p>
+            <div class="mt-6 flex flex-wrap gap-3">
+              <a
+                href="/get-involved/#volunteer"
+                class="rounded-full bg-royal-600 px-5 py-3 text-xs font-bold text-white hover:bg-royal-500"
+              >
+                Volunteer With RSI
+              </a>
+              <a
+                href="/get-involved/#support"
+                class="rounded-full border border-navy-700 bg-navy-900 px-5 py-3 text-xs font-bold text-white hover:border-royal-400"
+              >
+                Support RSI
+              </a>
+              <a
+                href="/get-involved/#partner"
+                class="rounded-full border border-navy-700 bg-navy-900 px-5 py-3 text-xs font-bold text-white hover:border-royal-400"
+              >
+                Partner With Us
+              </a>
+            </div>
+          </div>
+
+          <div class="rounded-2xl border border-navy-800 bg-navy-950/75 p-6 lg:col-span-5">
+            <h3 class="font-display text-sm font-bold tracking-wider text-royal-400 uppercase">
+              Reach Us Directly
+            </h3>
+            <ul class="mt-4 space-y-3 text-sm">
+              <li>
+                <span class="text-xs text-slate-400">WhatsApp / Phone:</span>{' '}
+                <a href={SITE.contact.whatsappHref} target="_blank" rel="noopener noreferrer" class="font-semibold text-white hover:text-royal-400">
+                  {SITE.contact.phoneDisplay}
+                </a>
+              </li>
+              <li>
+                <span class="text-xs text-slate-400">Email:</span>{' '}
+                <a href={SITE.contact.emailHref} class="break-all font-semibold text-white hover:text-royal-400">
+                  {SITE.contact.email}
+                </a>
+              </li>
+              <li>
+                <span class="text-xs text-slate-400">Location:</span>{' '}
+                <span class="text-slate-200">{SITE.locationDisplay} ({SITE.rootsNote})</span>
+              </li>
+            </ul>
+            <div class="mt-5 flex flex-wrap gap-2">
+              {
+                SITE.socials.map((s) => (
+                  <a
+                    href={s.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="rounded-lg border border-navy-700 bg-navy-900 px-3 py-1.5 text-xs font-semibold text-slate-200 hover:border-royal-500 hover:text-white"
+                  >
+                    {s.name}
+                  </a>
+                ))
+              }
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

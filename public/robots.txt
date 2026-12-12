@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Update the placeholder domain below once RSI's custom domain is connected
+Sitemap: https://reformerssquadinitiative.org/sitemap-index.xml

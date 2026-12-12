@@ -1,0 +1,224 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/PageHero.astro';
+import { EVENTS } from '@/data/events';
+import { getProgrammeBySlug } from '@/data/programmes';
+import { SITE } from '@/data/site';
+
+export function getStaticPaths() {
+  return EVENTS.map((event) => ({
+    params: { slug: event.slug },
+    props: { event },
+  }));
+}
+
+const { event } = Astro.props;
+const relatedProgramme = getProgrammeBySlug(event.relatedProgrammeSlug);
+
+const eventJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Event',
+  name: event.title,
+  startDate: event.isoDate,
+  eventAttendanceMode:
+    event.format === 'Virtual'
+      ? 'https://schema.org/OnlineEventAttendanceMode'
+      : 'https://schema.org/OfflineEventAttendanceMode',
+  location:
+    event.format === 'Virtual'
+      ? { '@type': 'VirtualLocation', url: 'https://reformerssquadinitiative.org/events/' }
+      : { '@type': 'Place', name: event.venueOrPlatform, address: event.venueOrPlatform },
+  organizer: {
+    '@type': 'Organization',
+    name: SITE.publicName,
+  },
+  description: event.summary,
+};
+---
+
+<BaseLayout
+  title={event.title}
+  description={event.summary}
+  extraJsonLd={eventJsonLd}
+>
+  <PageHero
+    eyebrow={`${event.edition} · ${event.format}`}
+    title={event.title}
+    description={event.summary}
+    badgeText={event.dateDisplay}
+  />
+
+  <section class="bg-surface py-14 sm:py-18">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="mb-8">
+        <a href="/events/" class="text-xs font-bold text-royal-600 hover:underline">
+          ← Back to all events
+        </a>
+      </div>
+
+      <div class="grid gap-10 lg:grid-cols-12">
+        <div class="space-y-8 lg:col-span-8">
+          <!-- Event Theme Banner -->
+          {
+            event.theme && (
+              <div class="rounded-2xl border border-royal-200 bg-gradient-to-r from-navy-950 to-navy-800 p-6 text-white sm:p-7">
+                <p class="text-xs font-bold tracking-wider text-royal-400 uppercase">Event Theme</p>
+                <p class="mt-2 font-display text-2xl font-extrabold text-white">
+                  “{event.theme}”
+                </p>
+              </div>
+            )
+          }
+
+          <!-- Verified Attendance -->
+          {
+            event.verifiedAttendance && event.verifiedAttendance.length > 0 && (
+              <div class="grid gap-4 sm:grid-cols-2">
+                {event.verifiedAttendance.map((stat) => (
+                  <div class="rounded-2xl border border-royal-200 bg-royal-50 p-6">
+                    <p class="text-xs font-bold tracking-wider text-royal-700 uppercase">{stat.label}</p>
+                    <p class="mt-2 font-display text-4xl font-extrabold text-navy-950">{stat.value}</p>
+                  </div>
+                ))}
+              </div>
+            )
+          }
+
+          <!-- Topics Covered -->
+          {
+            event.topics && event.topics.length > 0 && (
+              <div class="rounded-2xl border border-border bg-white p-6 sm:p-8">
+                <h2 class="font-display text-xl font-bold text-navy-950">Confirmed Topics Covered</h2>
+                <div class="mt-4 flex flex-wrap gap-2.5">
+                  {event.topics.map((topic) => (
+                    <span class="rounded-xl border border-royal-200 bg-royal-50 px-3.5 py-2 text-xs font-semibold text-navy-900">
+                      {topic}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            )
+          }
+
+          <!-- Chairman & Confirmed Speakers -->
+          {
+            (event.chairman || (event.speakers && event.speakers.length > 0)) && (
+              <div class="rounded-2xl border border-border bg-white p-6 sm:p-8">
+                <h2 class="font-display text-xl font-bold text-navy-950">Leadership &amp; Confirmed Speakers</h2>
+
+                {event.chairman && (
+                  <div class="mt-4 rounded-xl border border-navy-800 bg-navy-950 p-5 text-white">
+                    <p class="text-xs font-bold tracking-wider text-royal-400 uppercase">
+                      Chairman of the Occasion
+                    </p>
+                    <p class="mt-1 font-display text-lg font-bold">{event.chairman}</p>
+                  </div>
+                )}
+
+                {event.speakers && event.speakers.length > 0 && (
+                  <div class="mt-5 grid gap-5 sm:grid-cols-2">
+                    {event.speakers.map((speaker) => (
+                      <article class="flex flex-col rounded-xl border border-border bg-surface-alt p-5">
+                        <span class="self-start rounded-full bg-royal-50 px-2.5 py-0.5 text-[11px] font-bold text-royal-700">
+                          {speaker.role}
+                        </span>
+                        <h3 class="mt-2.5 font-display text-base font-bold text-navy-950">
+                          {speaker.name}
+                        </h3>
+                        <p class="mt-0.5 text-xs font-semibold text-royal-700">
+                          {speaker.roleOrAffiliation}
+                        </p>
+
+                        {speaker.bio && (
+                          <p class="mt-3 text-xs leading-relaxed text-ink-muted">
+                            {speaker.bio}
+                          </p>
+                        )}
+
+                        {speaker.sessionFocus && (
+                          <div class="mt-3 rounded-lg border border-royal-200/80 bg-white p-3 text-xs leading-relaxed text-navy-900">
+                            <strong class="block text-[11px] font-bold tracking-wide text-royal-700 uppercase">
+                              Session Focus
+                            </strong>
+                            <span class="mt-1 block text-ink-muted">{speaker.sessionFocus}</span>
+                          </div>
+                        )}
+
+                        {speaker.bioPending && (
+                          <p class="mt-auto pt-3 text-[11px] font-medium text-amber-800">
+                            Full speaker biography flyer pending confirmation.
+                          </p>
+                        )}
+                      </article>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )
+          }
+
+          <!-- Archive Status & Gallery Slot -->
+          <div class="rounded-2xl border border-amber-200 bg-amber-50 p-6">
+            <h2 class="font-display text-lg font-bold text-amber-950">Event Archive Status</h2>
+            <p class="mt-2 text-sm leading-relaxed text-amber-900">{event.archiveStatusNote}</p>
+            <a href="/gallery/" class="mt-3 inline-flex text-xs font-bold text-navy-950 underline">
+              Visit Media Gallery →
+            </a>
+          </div>
+        </div>
+
+        <!-- Event Metadata Sidebar -->
+        <aside class="space-y-6 lg:col-span-4">
+          <div class="rounded-2xl border border-border bg-surface-alt p-6">
+            <h2 class="font-display text-base font-bold text-navy-950">Event Details</h2>
+            <dl class="mt-4 space-y-3.5 text-sm">
+              <div>
+                <dt class="text-xs font-bold text-royal-600 uppercase">Date &amp; Time</dt>
+                <dd class="mt-0.5 font-semibold text-navy-950">
+                  {event.dateDisplay}
+                  {event.time ? ` · ${event.time}` : ''}
+                </dd>
+              </div>
+              <div>
+                <dt class="text-xs font-bold text-royal-600 uppercase">Format</dt>
+                <dd class="mt-0.5 font-semibold text-navy-950">{event.format}</dd>
+              </div>
+              <div>
+                <dt class="text-xs font-bold text-royal-600 uppercase">
+                  {event.format === 'Virtual' ? 'Delivery Platform' : 'Event Venue'}
+                </dt>
+                <dd class="mt-0.5 text-ink-muted">{event.venueOrPlatform}</dd>
+              </div>
+              <div>
+                <dt class="text-xs font-bold text-royal-600 uppercase">Target Audience</dt>
+                <dd class="mt-0.5 text-ink-muted">{event.audience}</dd>
+              </div>
+            </dl>
+          </div>
+
+          {
+            relatedProgramme && (
+              <div class="rounded-2xl border border-border bg-white p-6">
+                <p class="text-xs font-bold tracking-wider text-royal-600 uppercase">
+                  Related Programme
+                </p>
+                <h3 class="mt-1.5 font-display text-lg font-bold text-navy-950">
+                  {relatedProgramme.name}
+                </h3>
+                <p class="mt-2 text-xs leading-relaxed text-ink-muted">
+                  {relatedProgramme.summary}
+                </p>
+                <a
+                  href={`/programmes/${relatedProgramme.slug}/`}
+                  class="mt-4 inline-flex text-xs font-bold text-royal-600 hover:underline"
+                >
+                  View Programme Details →
+                </a>
+              </div>
+            )
+          }
+        </aside>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

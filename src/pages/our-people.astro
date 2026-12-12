@@ -1,0 +1,185 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/PageHero.astro';
+import PeopleCarousel from '@/components/PeopleCarousel.astro';
+import PersonCard from '@/components/PersonCard.astro';
+import SectionHeading from '@/components/SectionHeading.astro';
+import { PEOPLE, PEOPLE_CATEGORIES } from '@/data/people';
+
+const patrons = PEOPLE.filter((p) => p.category === 'patrons');
+const founders = PEOPLE.filter((p) => p.category === 'founders');
+const leadership = PEOPLE.filter((p) => p.category === 'leadership');
+const volunteers = PEOPLE.filter((p) => p.category === 'volunteers');
+---
+
+<BaseLayout
+  title="Our People"
+  description="Meet the Patrons & Mentors and Founders & Pioneers of Reformers Squad Initiative (RSI)."
+>
+  <PageHero
+    eyebrow="Our People"
+    title="The Pioneers, Patrons & Mentors Behind RSI"
+    description="A scalable directory honouring our patrons, mentors, and founders, and built to showcase current leadership, tutors, and volunteers as confirmed profiles are supplied."
+    badgeText={`${PEOPLE.length} Confirmed Profiles`}
+  />
+
+  <!-- Interactive Featured Carousel -->
+  <section class="border-b border-border bg-surface py-14 sm:py-18">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="mb-8">
+        <SectionHeading
+          eyebrow="Featured Carousel"
+          title="Browse Confirmed Profiles"
+          description="Select any profile card to view their contribution to RSI. Designations, biographies, and portraits will be updated once verified by RSI leadership."
+        />
+      </div>
+
+      <PeopleCarousel people={PEOPLE} carouselId="our-people-page-carousel" />
+    </div>
+  </section>
+
+  <!-- Category Directory -->
+  <section class="bg-surface-alt py-14 sm:py-18">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <!-- Filter Tabs -->
+      <div class="mb-10 flex flex-wrap gap-2" role="group" aria-label="Filter people directory by group">
+        <button
+          type="button"
+          data-people-filter="all"
+          class="rounded-full bg-navy-900 px-4 py-2 text-xs font-bold text-white"
+        >
+          All Groups
+        </button>
+        {
+          PEOPLE_CATEGORIES.map((cat) => (
+            <button
+              type="button"
+              data-people-filter={cat.id}
+              class="rounded-full border border-border bg-white px-4 py-2 text-xs font-bold text-navy-900 hover:border-royal-500"
+            >
+              {cat.title}
+            </button>
+          ))
+        }
+      </div>
+
+      <div class="space-y-14">
+        <!-- Patrons & Mentors (Launch Priority) -->
+        <div data-people-section="patrons">
+          <div class="mb-6">
+            <span class="rounded-full bg-royal-600 px-3 py-1 text-[11px] font-bold tracking-wider text-white uppercase">
+              Launch Priority
+            </span>
+            <h2 class="mt-2 font-display text-2xl font-extrabold text-navy-950">
+              Patrons &amp; Mentors
+            </h2>
+            <p class="mt-1 text-sm text-ink-muted">
+              {PEOPLE_CATEGORIES.find((c) => c.id === 'patrons')?.description}
+            </p>
+          </div>
+          <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {patrons.map((person) => <PersonCard person={person} />)}
+          </div>
+        </div>
+
+        <!-- Founders & Pioneers -->
+        <div data-people-section="founders">
+          <div class="mb-6">
+            <h2 class="font-display text-2xl font-extrabold text-navy-950">
+              Founders &amp; Pioneers
+            </h2>
+            <p class="mt-1 text-sm text-ink-muted">
+              {PEOPLE_CATEGORIES.find((c) => c.id === 'founders')?.description}
+            </p>
+          </div>
+          <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {founders.map((person) => <PersonCard person={person} />)}
+          </div>
+        </div>
+
+        <!-- Current Leadership -->
+        <div data-people-section="leadership">
+          <div class="mb-6">
+            <h2 class="font-display text-2xl font-extrabold text-navy-950">
+              Current Leadership
+            </h2>
+            <p class="mt-1 text-sm text-ink-muted">
+              {PEOPLE_CATEGORIES.find((c) => c.id === 'leadership')?.description}
+            </p>
+          </div>
+          {
+            leadership.length > 0 ? (
+              <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                {leadership.map((person) => <PersonCard person={person} />)}
+              </div>
+            ) : (
+              <div class="rounded-2xl border border-dashed border-royal-200 bg-white p-7 text-sm text-ink-muted">
+                <strong class="text-navy-950">Current Leadership Roster Pending:</strong> Confirmed leadership designations and biographies are being prepared for publication.
+              </div>
+            )
+          }
+        </div>
+
+        <!-- Tutors & Volunteers -->
+        <div data-people-section="volunteers">
+          <div class="mb-6">
+            <h2 class="font-display text-2xl font-extrabold text-navy-950">
+              Tutors &amp; Volunteers
+            </h2>
+            <p class="mt-1 text-sm text-ink-muted">
+              {PEOPLE_CATEGORIES.find((c) => c.id === 'volunteers')?.description}
+            </p>
+          </div>
+          {
+            volunteers.length > 0 ? (
+              <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                {volunteers.map((person) => <PersonCard person={person} />)}
+              </div>
+            ) : (
+              <div class="flex flex-col items-start justify-between gap-4 rounded-2xl border border-dashed border-royal-200 bg-white p-7 sm:flex-row sm:items-center">
+                <p class="text-sm text-ink-muted">
+                  <strong class="text-navy-950">Tutors &amp; Volunteers Directory Open:</strong> Verified profiles for approved tutors and community volunteers will appear here.
+                </p>
+                <a
+                  href="/get-involved/#volunteer"
+                  class="shrink-0 rounded-full bg-royal-600 px-5 py-2.5 text-xs font-bold text-white hover:bg-royal-700"
+                >
+                  Apply to Volunteer →
+                </a>
+              </div>
+            )
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script is:inline>
+  (() => {
+    const buttons = Array.from(document.querySelectorAll('[data-people-filter]'));
+    const sections = Array.from(document.querySelectorAll('[data-people-section]'));
+    if (buttons.length === 0 || sections.length === 0) return;
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.getAttribute('data-people-filter');
+        buttons.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('bg-navy-900', active);
+          b.classList.toggle('text-white', active);
+          b.classList.toggle('border', !active);
+          b.classList.toggle('border-border', !active);
+          b.classList.toggle('bg-white', !active);
+          b.classList.toggle('text-navy-900', !active);
+        });
+
+        sections.forEach((sec) => {
+          const id = sec.getAttribute('data-people-section');
+          const visible = target === 'all' || id === target;
+          sec.classList.toggle('hidden', !visible);
+        });
+      });
+    });
+  })();
+</script>

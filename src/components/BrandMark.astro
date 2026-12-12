@@ -1,0 +1,63 @@
+---
+/**
+ * Official RSI brand mark component wired to assets in /public/images/brand/.
+ * - 'emblem': standalone white shield-R-lightbulb emblem on deep navy (rsi-emblem-shield.jpg)
+ * - 'horizontal': deep navy logo on white background for light header surfaces (rsi-logo-white.jpg)
+ * - 'stacked': white logo on electric/royal blue for dark footer surfaces (rsi-logo-navy.jpg)
+ */
+interface Props {
+  variant?: 'emblem' | 'horizontal' | 'stacked';
+  size?: number;
+  className?: string;
+}
+
+const { variant = 'emblem', size = 48, className = '' } = Astro.props;
+---
+
+{
+  variant === 'horizontal' ? (
+    <img
+      src="/images/brand/rsi-logo-white.jpg"
+      alt="Reformers Squad Initiative (RSI)"
+      width="640"
+      height="273"
+      decoding="async"
+      class:list={['block object-contain mix-blend-multiply', className]}
+    />
+  ) : variant === 'stacked' ? (
+    <div
+      style={`width: ${size}px; height: ${size}px;`}
+      class:list={[
+        'shrink-0 overflow-hidden rounded-2xl border border-royal-400/35 bg-[#001AFF] shadow-md',
+        className,
+      ]}
+    >
+      <img
+        src="/images/brand/rsi-logo-navy.jpg"
+        alt="Reformers Squad Initiative (RSI)"
+        width="613"
+        height="640"
+        loading="lazy"
+        decoding="async"
+        class="h-full w-full scale-[1.08] object-cover"
+      />
+    </div>
+  ) : (
+    <div
+      style={`width: ${size}px; height: ${size}px;`}
+      class:list={[
+        'shrink-0 overflow-hidden rounded-xl border border-royal-400/35 bg-[#000066] shadow-xs',
+        className,
+      ]}
+    >
+      <img
+        src="/images/brand/rsi-emblem-shield.jpg"
+        alt="Reformers Squad Initiative (RSI) shield emblem"
+        width="612"
+        height="640"
+        decoding="async"
+        class="h-full w-full scale-[1.42] object-cover"
+      />
+    </div>
+  )
+}

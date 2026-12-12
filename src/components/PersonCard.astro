@@ -1,0 +1,90 @@
+---
+import type { Person } from '@/data/people';
+
+interface Props {
+  person: Person;
+  isCarouselItem?: boolean;
+}
+
+const { person, isCarouselItem = false } = Astro.props;
+const profilePayload = JSON.stringify({
+  id: person.id,
+  name: person.name,
+  initials: person.initials,
+  categoryLabel: person.categoryLabel,
+  roleLabel: person.roleLabel,
+  designationPending: person.designationPending,
+  bioPending: person.bioPending,
+  shortBio: person.shortBio,
+  contribution: person.contribution,
+  photoUrl: person.photoUrl || '',
+  photoAlt: person.photoAlt || `${person.name} — ${person.categoryLabel}`,
+  links: person.links || [],
+});
+---
+
+<article
+  class:list={[
+    'group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-white shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-royal-200 hover:shadow-md',
+    isCarouselItem ? 'w-full shrink-0 snap-start' : '',
+  ]}
+  data-person-card
+  data-person-category={person.category}
+>
+  <!-- Consistent Portrait Frame -->
+  <div class="relative aspect-[4/3] w-full overflow-hidden bg-gradient-to-br from-navy-900 via-navy-800 to-royal-700">
+    {
+      person.photoUrl ? (
+        <img
+          src={person.photoUrl}
+          alt={person.photoAlt || `${person.name}, ${person.categoryLabel}`}
+          loading="lazy"
+          decoding="async"
+          class="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
+        />
+      ) : (
+        <div class="flex h-full w-full flex-col items-center justify-center p-6 text-center text-white">
+          <div class="flex h-20 w-20 items-center justify-center rounded-2xl border border-royal-400/40 bg-navy-950/60 shadow-inner">
+            <span class="font-display text-2xl font-extrabold tracking-tight text-royal-200">
+              {person.initials}
+            </span>
+          </div>
+          <span class="mt-3 rounded-full border border-white/15 bg-navy-950/50 px-3 py-0.5 text-[11px] font-medium text-slate-200">
+            Portrait awaiting upload
+          </span>
+        </div>
+      )
+    }
+
+    <span class="absolute top-3 left-3 rounded-full bg-navy-950/85 px-3 py-1 text-[11px] font-semibold text-royal-200 backdrop-blur-xs">
+      {person.categoryLabel}
+    </span>
+  </div>
+
+  <!-- Card Body -->
+  <div class="flex flex-1 flex-col p-5">
+    <h3 class="font-display text-lg font-bold text-navy-950">
+      {person.name}
+    </h3>
+    <p class="mt-1 text-xs font-semibold text-royal-600">
+      {person.roleLabel}
+    </p>
+    <p class="mt-3 flex-1 text-sm leading-relaxed text-ink-muted">
+      {person.shortBio}
+    </p>
+
+    <div class="mt-5 flex items-center justify-between gap-2 border-t border-border pt-4">
+      <span class="text-[11px] font-medium text-slate-500">
+        {person.bioPending ? 'Bio pending confirmation' : 'Verified profile'}
+      </span>
+      <button
+        type="button"
+        class="inline-flex items-center gap-1.5 rounded-lg bg-royal-50 px-3 py-1.5 text-xs font-bold text-royal-700 transition-colors hover:bg-royal-600 hover:text-white"
+        data-open-profile={profilePayload}
+      >
+        <span>View Profile</span>
+        <span aria-hidden="true">→</span>
+      </button>
+    </div>
+  </div>
+</article>

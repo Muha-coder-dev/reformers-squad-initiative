@@ -1,0 +1,137 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/PageHero.astro';
+import SectionHeading from '@/components/SectionHeading.astro';
+import { SITE } from '@/data/site';
+import { TIMELINE } from '@/data/timeline';
+---
+
+<BaseLayout
+  title="About RSI"
+  description="Learn about the founding story, mission, vision, governance, and verified milestones of Reformers Squad Initiative (RSI), founded 28 March 2018 in Oshodi, Lagos."
+>
+  <PageHero
+    eyebrow="About Reformers Squad Initiative"
+    title="Rooted in Oshodi, Committed to Youth Excellence Since 2018"
+    description="Founded on 28 March 2018 in response to moral decadence and the need to revive academic excellence and spiritual development among young Muslim students."
+    badgeText={SITE.locationDisplay}
+  />
+
+  <!-- Founding Story -->
+  <section class="border-b border-border bg-surface py-16 sm:py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid gap-10 lg:grid-cols-12">
+        <div class="space-y-5 lg:col-span-7">
+          <SectionHeading
+            eyebrow="Our Story"
+            title="From a 20-Student JSS3 Tutorial to Multi-Year Youth Impact"
+          />
+          <p class="text-base leading-relaxed text-ink-muted">
+            Reformers Squad Initiative (RSI) began on <strong class="text-navy-950">28 March 2018</strong> in the Oshodi community of Lagos, Nigeria. Its founders came together in response to growing concerns about moral decadence, the urgent need to revive academic excellence among young Muslim students, and the vital role of spiritual development.
+          </p>
+          <p class="text-base leading-relaxed text-ink-muted">
+            The initiative’s first programme, the <strong class="text-navy-950">RSI JSS3 Tutorial</strong>, started humbly with approximately 20 students. Over time, RSI expanded its activities to include structured tutorials, BECE examination preparation, virtual WAEC sensitisation seminars, annual RSI seminars, educational excursions, student hangouts, mentorship, and youth leadership development.
+          </p>
+          <p class="text-base leading-relaxed text-ink-muted">
+            While maintaining strong roots in Oshodi, Lagos, virtual programmes such as WAEC Sensitisation 1.0 and 2.0 have enabled RSI to reach students well beyond its immediate physical community—impacting over 200 students to date.
+          </p>
+        </div>
+
+        <!-- Identity & Governance Summary -->
+        <aside class="lg:col-span-5">
+          <div class="rounded-2xl border border-border bg-surface-alt p-6 sm:p-8">
+            <h2 class="font-display text-lg font-bold text-navy-950">
+              Organisational Identity &amp; Transparency
+            </h2>
+            <dl class="mt-5 space-y-4 text-sm">
+              <div class="border-b border-border pb-3">
+                <dt class="text-xs font-bold tracking-wide text-royal-600 uppercase">Public Name</dt>
+                <dd class="mt-1 font-semibold text-navy-950">
+                  {SITE.publicName} ({SITE.shortName})
+                </dd>
+              </div>
+              <div class="border-b border-border pb-3">
+                <dt class="text-xs font-bold tracking-wide text-royal-600 uppercase">Legal Name</dt>
+                <dd class="mt-1 font-semibold text-navy-950">{SITE.legalName}</dd>
+              </div>
+              <div class="border-b border-border pb-3">
+                <dt class="text-xs font-bold tracking-wide text-royal-600 uppercase">Registration Status</dt>
+                <dd class="mt-1 text-ink-muted">
+                  Formal registration is currently in progress. Registration details will only be displayed once completed and verified.
+                </dd>
+              </div>
+              <div class="border-b border-border pb-3">
+                <dt class="text-xs font-bold tracking-wide text-royal-600 uppercase">Location</dt>
+                <dd class="mt-1 font-semibold text-navy-950">
+                  {SITE.locationDisplay} ({SITE.rootsNote})
+                </dd>
+              </div>
+              <div>
+                <dt class="text-xs font-bold tracking-wide text-royal-600 uppercase">Approved Tagline</dt>
+                <dd class="mt-1 font-semibold text-navy-950">{SITE.tagline}</dd>
+              </div>
+            </dl>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mission & Vision -->
+  <section class="border-b border-border bg-surface-alt py-16 sm:py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid gap-6 lg:grid-cols-2">
+        <div class="rounded-2xl border border-navy-800 bg-navy-950 p-7 text-white sm:p-9">
+          <p class="text-xs font-bold tracking-wider text-royal-400 uppercase">Official Mission</p>
+          <p class="mt-4 font-display text-xl leading-snug font-bold sm:text-2xl">
+            “{SITE.mission}”
+          </p>
+        </div>
+        <div class="rounded-2xl border border-royal-200 bg-white p-7 text-navy-950 sm:p-9">
+          <p class="text-xs font-bold tracking-wider text-royal-600 uppercase">Official Vision</p>
+          <p class="mt-4 font-display text-xl leading-snug font-bold sm:text-2xl">
+            “{SITE.vision}”
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Organisational Timeline -->
+  <section class="bg-surface py-16 sm:py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <SectionHeading
+        eyebrow="Verified Milestones"
+        title="RSI Organisational Timeline"
+        description="Documented milestones from 28 March 2018 onward. Historical records and flyers are continuously being organised into our public archive."
+      />
+
+      <ol class="mt-10 space-y-6 border-l-2 border-royal-200 pl-6 sm:pl-8">
+        {
+          TIMELINE.map((item) => (
+            <li class="relative rounded-2xl border border-border bg-white p-6 shadow-xs">
+              <span
+                class="absolute top-7 -left-[33px] h-4 w-4 rounded-full border-4 border-white bg-royal-600 shadow-xs sm:-left-[41px]"
+                aria-hidden="true"
+              ></span>
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="rounded-full bg-royal-50 px-3 py-1 text-xs font-bold text-royal-700">
+                  {item.dateLabel}
+                </span>
+                <span class="text-xs font-semibold text-slate-500">
+                  {item.category} · {item.status}
+                </span>
+              </div>
+              <h3 class="mt-3 font-display text-xl font-bold text-navy-950">{item.title}</h3>
+              <p class="mt-2 text-sm leading-relaxed text-ink-muted">{item.description}</p>
+            </li>
+          ))
+        }
+      </ol>
+
+      <div class="mt-10 rounded-2xl border border-royal-200 bg-royal-50 p-6 text-sm text-ink-muted">
+        <strong class="text-navy-950">Historical Archive in Progress:</strong> RSI leadership is organising early photographs, original programme flyers, and milestone records from 2018 onward to enrich this timeline and support future multi-year planning.
+      </div>
+    </div>
+  </section>
+</BaseLayout>

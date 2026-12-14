@@ -13,14 +13,13 @@ export interface SocialLink {
 export const SITE = {
   publicName: 'Reformers Squad Initiative',
   shortName: 'RSI',
-  legalName: 'Formal Code Initiative',
   tagline: 'Shaping Minds. Building Leaders.',
   foundedDate: '28 March 2018',
   locationDisplay: 'Lagos, Nigeria',
   rootsNote: 'Roots in Oshodi, Lagos',
-  registrationStatus: 'Registration in progress',
+  registrationStatus: 'CAC registration in progress',
   registrationDisclosure:
-    'Reformers Squad Initiative (Legal Name: Formal Code Initiative) — Formal registration is currently in progress.',
+    'Reformers Squad Initiative (RSI) — CAC registration is currently in progress.',
   mission:
     'To redirect the mindset and mentality of youngsters in our society towards academic excellence and spiritual uprightness.',
   vision:

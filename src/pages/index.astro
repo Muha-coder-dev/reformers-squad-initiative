@@ -15,7 +15,7 @@ import { STORY_CATEGORIES } from '@/data/stories';
 const featuredProgrammes = PROGRAMMES.filter((p) => p.featuredOnHome);
 const featuredEvents = EVENTS.filter((e) => e.featuredOnHome);
 const carouselPeople = PEOPLE.filter((p) => p.featuredInCarousel);
-const progressPct = Math.round((FUTURE_AMBITION.achievedBaseline / FUTURE_AMBITION.targetTotal) * 100);
+const progressPct = Math.round((FUTURE_AMBITION.achievedBaseline / FUTURE_AMBITION.milestoneTotal) * 100);
 
 interface FloatingImpactItem {
   value: string;
@@ -43,7 +43,12 @@ const floatingImpactItems: FloatingImpactItem[] = [
     isTarget: false,
     countTarget: 8,
   },
-  { value: '500', label: 'Student Horizon', sub: 'Future target — not yet achieved', isTarget: true },
+  {
+    value: '1,000+',
+    label: 'By 2030',
+    sub: '2030 Vision Target — growing beyond',
+    isTarget: true,
+  },
 ];
 ---
 
@@ -53,7 +58,7 @@ const floatingImpactItems: FloatingImpactItem[] = [
 >
   <!-- 1. Asymmetric Split Hero with Anniversary Photography Background -->
   <section class="relative overflow-hidden bg-navy-950 pt-14 pb-24 text-white sm:pt-20 sm:pb-28">
-    <!-- Background Photograph -->
+    <!-- Background Photograph (brightened in CSS; original file untouched) -->
     <img
       src="/images/brand/rsi-hero-anniversary.jpg"
       alt=""
@@ -62,16 +67,16 @@ const floatingImpactItems: FloatingImpactItem[] = [
       height="896"
       fetchpriority="high"
       decoding="async"
-      class="absolute inset-0 h-full w-full object-cover object-center"
+      class="absolute inset-0 h-full w-full object-cover object-center brightness-110 contrast-105 saturate-[1.05]"
     />
-    <!-- Layered Deep Navy Contrast Overlays -->
+    <!-- Directional overlay: deep navy behind headline (left), light tint across centre/right -->
     <div
       aria-hidden="true"
-      class="absolute inset-0 bg-gradient-to-r from-[#071330]/95 via-[#071330]/88 to-[#0A192F]/78"
+      class="absolute inset-0 bg-[#071330]/72 sm:bg-[#071330]/60 lg:bg-transparent lg:bg-gradient-to-r lg:from-[#071330]/92 lg:via-[#071330]/50 lg:to-[#071330]/12"
     ></div>
     <div
       aria-hidden="true"
-      class="absolute inset-0 bg-gradient-to-t from-[#071330] via-transparent to-[#071330]/60"
+      class="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#071330]/85 to-transparent"
     ></div>
 
     <div class="relative z-10 mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
@@ -82,12 +87,12 @@ const floatingImpactItems: FloatingImpactItem[] = [
           <span>Founded {SITE.foundedDate} · {SITE.rootsNote}</span>
         </div>
 
-        <h1 class="mt-6 font-display text-4xl leading-[1.06] font-extrabold tracking-tight text-white drop-shadow-sm sm:text-5xl lg:text-[3.75rem]">
+        <h1 class="mt-6 font-display text-4xl leading-[1.06] font-extrabold tracking-tight text-white drop-shadow-[0_2px_14px_rgba(7,19,48,0.75)] sm:text-5xl lg:text-[3.75rem]">
           Shaping Minds.
           <span class="block text-royal-400">Building Leaders.</span>
         </h1>
 
-        <p class="mt-5 max-w-xl text-base leading-relaxed text-slate-200 sm:text-lg">
+        <p class="mt-5 max-w-xl text-base leading-relaxed text-slate-100 drop-shadow-[0_1px_8px_rgba(7,19,48,0.8)] sm:text-lg">
           {SITE.shortIntro}
         </p>
 
@@ -116,7 +121,7 @@ const floatingImpactItems: FloatingImpactItem[] = [
 
       <!-- Right Shield-Accented Framed Showcase -->
       <div class="lg:col-span-5">
-        <div class="relative overflow-hidden rounded-[28px] border border-white/15 bg-navy-950/85 p-6 shadow-2xl backdrop-blur-md sm:p-8">
+        <div class="relative overflow-hidden rounded-[28px] border border-white/20 bg-navy-950/78 p-6 shadow-2xl backdrop-blur-sm sm:p-8">
           <div class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-royal-600 via-royal-400 to-navy-700"></div>
 
           <div class="flex items-center gap-4">
@@ -146,8 +151,7 @@ const floatingImpactItems: FloatingImpactItem[] = [
             </div>
           </div>
 
-          <div class="mt-5 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
-            <span>Legal Name: {SITE.legalName}</span>
+          <div class="mt-5 flex flex-wrap items-center justify-end gap-2 text-xs text-slate-400">
             <span class="rounded-full border border-white/10 bg-navy-800 px-3 py-0.5 font-semibold text-royal-200">
               {SITE.registrationStatus}
             </span>
@@ -168,7 +172,7 @@ const floatingImpactItems: FloatingImpactItem[] = [
                 <dt class="text-xs font-bold tracking-wider text-ink-muted uppercase">{item.label}</dt>
                 {item.isTarget && (
                   <span class="rounded-full bg-amber-50 px-2 py-0.5 text-[10px] font-bold text-amber-800 uppercase">
-                    Target
+                    Vision Target
                   </span>
                 )}
               </div>
@@ -191,7 +195,7 @@ const floatingImpactItems: FloatingImpactItem[] = [
                   {item.value}
                 </dd>
               )}
-              <p class="mt-1 text-xs text-slate-500">{item.sub}</p>
+              <p class="mt-1.5 text-sm text-slate-500">{item.sub}</p>
             </div>
           ))
         }
@@ -201,15 +205,17 @@ const floatingImpactItems: FloatingImpactItem[] = [
 
   <!-- 2. Official Mission & Vision (White Surface) -->
   <section class="border-b border-border bg-white py-20 sm:py-24">
-    <div class="reveal-up mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-      <SectionHeading
-        eyebrow="Our Purpose"
-        title="Guided by an Enduring Mission and Vision"
-        description="Every tutorial, seminar, excursion, and mentoring moment is anchored in our approved mandate."
-      />
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="reveal-up">
+        <SectionHeading
+          eyebrow="Our Purpose"
+          title="Guided by an Enduring Mission and Vision"
+          description="Every tutorial, seminar, excursion, and mentoring moment is anchored in our approved mandate."
+        />
+      </div>
 
       <div class="mt-12 grid gap-6 lg:grid-cols-2">
-        <article class="relative overflow-hidden rounded-2xl border border-navy-800 bg-navy-950 p-8 text-white shadow-sm sm:p-10">
+        <article class="reveal-up reveal-from-left relative overflow-hidden rounded-2xl border border-navy-800 bg-navy-950 p-8 text-white shadow-sm sm:p-10">
           <div class="absolute inset-y-0 left-0 w-1.5 bg-royal-500"></div>
           <span class="inline-flex rounded-full bg-royal-600/25 px-3 py-1 text-xs font-bold tracking-wider text-royal-200 uppercase">
             Official Mission
@@ -219,7 +225,7 @@ const floatingImpactItems: FloatingImpactItem[] = [
           </blockquote>
         </article>
 
-        <article class="relative overflow-hidden rounded-2xl border border-royal-200 bg-surface-alt p-8 text-navy-950 shadow-xs sm:p-10">
+        <article class="reveal-up reveal-from-right reveal-delay-1 relative overflow-hidden rounded-2xl border border-royal-200 bg-surface-alt p-8 text-navy-950 shadow-xs sm:p-10">
           <div class="absolute inset-y-0 left-0 w-1.5 bg-navy-950"></div>
           <span class="inline-flex rounded-full bg-royal-600 px-3 py-1 text-xs font-bold tracking-wider text-white uppercase">
             Official Vision
@@ -249,8 +255,8 @@ const floatingImpactItems: FloatingImpactItem[] = [
       <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {
           VERIFIED_METRICS.map((metric) => (
-            <div class="card-elevated flex flex-col rounded-2xl border border-border bg-white p-6 shadow-xs hover:border-royal-400/50 hover:shadow-md">
-              <span class="self-start rounded-full bg-royal-50 px-2.5 py-0.5 text-[11px] font-bold text-royal-700">
+            <div class="card-elevated flex flex-col rounded-2xl border border-border bg-white p-7 shadow-xs hover:border-royal-400/50 hover:shadow-md">
+              <span class="self-start rounded-full bg-royal-50 px-3 py-1 text-xs font-bold text-royal-700">
                 {metric.verificationTag}
               </span>
               <p
@@ -258,12 +264,12 @@ const floatingImpactItems: FloatingImpactItem[] = [
                 data-count-target={metric.numericTarget}
                 data-count-prefix={metric.prefix || ''}
                 data-count-suffix={metric.suffix || ''}
-                class="mt-4 font-display text-3xl font-extrabold text-navy-950 tabular-nums sm:text-4xl"
+                class="mt-5 font-display text-4xl font-extrabold text-navy-950 tabular-nums sm:text-[2.75rem]"
               >
                 {metric.value}
               </p>
-              <p class="mt-1.5 font-display text-sm font-bold text-navy-950">{metric.label}</p>
-              <p class="mt-2 text-xs leading-relaxed text-ink-muted">{metric.detail}</p>
+              <p class="mt-2 font-display text-lg leading-snug font-bold text-navy-950">{metric.label}</p>
+              <p class="mt-3 flex-1 text-[15px] leading-7 text-slate-600">{metric.detail}</p>
             </div>
           ))
         }
@@ -279,21 +285,21 @@ const floatingImpactItems: FloatingImpactItem[] = [
             <h3 class="mt-3 font-display text-xl font-bold text-white sm:text-2xl">
               {FUTURE_AMBITION.label}
             </h3>
-            <p class="mt-2 text-sm leading-relaxed text-slate-300">
+            <p class="mt-2.5 text-base leading-7 text-slate-300">
               {FUTURE_AMBITION.description}
             </p>
           </div>
 
           <div class="w-full max-w-sm shrink-0 rounded-xl border border-white/10 bg-navy-900 p-5">
-            <div class="flex items-center justify-between text-xs font-bold">
+            <div class="flex items-center justify-between text-sm font-bold">
               <span class="text-royal-200">Reported: 200+ students</span>
-              <span class="text-amber-200">Target: {FUTURE_AMBITION.targetValue} students</span>
+              <span class="text-amber-200">2030 Vision: {FUTURE_AMBITION.targetValue}</span>
             </div>
             <div class="mt-3 h-3 w-full overflow-hidden rounded-full bg-navy-800" aria-hidden="true">
               <div class="h-full rounded-full bg-royal-500" style={`width: ${progressPct}%`}></div>
             </div>
-            <p class="mt-2.5 text-[11px] text-slate-400">
-              Future target kept distinct from verified historical reach.
+            <p class="mt-3 text-xs leading-relaxed text-slate-400">
+              A milestone on a continuous journey — kept distinct from verified historical reach.
             </p>
           </div>
         </div>
@@ -390,8 +396,8 @@ const floatingImpactItems: FloatingImpactItem[] = [
             STORY_CATEGORIES.slice(0, 4).map((cat) => (
               <div class="card-elevated rounded-2xl border border-border bg-white p-6 shadow-xs hover:border-royal-400/50">
                 <p class="text-xs font-bold tracking-wider text-royal-600 uppercase">{cat.voice}</p>
-                <p class="mt-2.5 text-xs leading-relaxed text-ink-muted">{cat.summary}</p>
-                <p class="mt-3.5 text-[11px] font-semibold text-slate-400">
+                <p class="mt-2.5 text-sm leading-6 text-ink-muted">{cat.summary}</p>
+                <p class="mt-3.5 text-xs font-semibold text-slate-400">
                   Awaiting approved contributions
                 </p>
               </div>

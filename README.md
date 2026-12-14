@@ -2,7 +2,7 @@
 
 **Tagline:** *Shaping Minds. Building Leaders.*  
 **Public Name:** Reformers Squad Initiative (RSI)  
-**Legal Name:** Formal Code Initiative *(registration in progress)*  
+**Registration:** CAC registration in progress  
 **Location:** Lagos, Nigeria (roots in Oshodi)  
 **Founded:** 28 March 2018
 
@@ -34,7 +34,7 @@
 │   │   ├── people.ts        # Core Leadership, Founders, Patrons & Mentors, Volunteers
 │   │   ├── programmes.ts    # Ongoing programmes & activities
 │   │   ├── events.ts        # Upcoming & past event editions (including edition-scoped speakers)
-│   │   ├── impact.ts        # Verified metrics vs future 500-student ambition
+│   │   ├── impact.ts        # Verified metrics vs 2030 Vision Target (1,000+ students)
 │   │   ├── timeline.ts      # Verified historical milestones
 │   │   ├── stories.ts       # Consent-verified stories & category definitions
 │   │   └── gallery.ts       # Curated media archive collections

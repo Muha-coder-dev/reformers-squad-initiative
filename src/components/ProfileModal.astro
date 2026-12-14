@@ -14,7 +14,7 @@
       <div class="flex items-center gap-4">
         <div
           id="rsi-modal-avatar"
-          class="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-royal-400/40 bg-navy-800 font-display text-xl font-extrabold text-royal-200"
+          class="flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-royal-400/40 bg-navy-800 font-display text-2xl font-extrabold text-royal-200 sm:h-24 sm:w-24"
         >
         </div>
         <div>
@@ -48,14 +48,14 @@
         <h4 class="font-display text-xs font-bold tracking-wider text-royal-600 uppercase">
           Overview
         </h4>
-        <p id="rsi-modal-bio" class="mt-2 text-sm leading-relaxed text-ink"></p>
+        <p id="rsi-modal-bio" class="mt-2 text-[15px] leading-7 text-ink"></p>
       </div>
 
       <div>
         <h4 class="font-display text-xs font-bold tracking-wider text-royal-600 uppercase">
           Contribution to RSI
         </h4>
-        <p id="rsi-modal-contribution" class="mt-2 text-sm leading-relaxed text-ink-muted"></p>
+        <p id="rsi-modal-contribution" class="mt-2 text-[15px] leading-7 text-ink-muted"></p>
       </div>
 
       <div id="rsi-modal-links-wrap" class="hidden">
@@ -84,7 +84,7 @@
 <script is:inline>
   (() => {
     const backdrop = document.getElementById('rsi-profile-modal-backdrop');
-    const closeBtn = document.getElementById('rsi-profile-modal-close');
+    const closeBtn = document.getElementById('rsi-modal-close');
     const doneBtn = document.getElementById('rsi-modal-done');
     const avatarEl = document.getElementById('rsi-modal-avatar');
     const categoryEl = document.getElementById('rsi-modal-category');
@@ -124,7 +124,10 @@
           const img = document.createElement('img');
           img.src = data.photoUrl;
           img.alt = data.photoAlt || data.name;
-          img.className = 'h-full w-full object-cover object-top';
+          img.className = 'h-full w-full object-cover object-[50%_20%]';
+          img.onerror = () => {
+            avatarEl.textContent = data.initials || 'RSI';
+          };
           avatarEl.appendChild(img);
         } else {
           avatarEl.textContent = data.initials || 'RSI';

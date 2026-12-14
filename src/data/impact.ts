@@ -45,14 +45,20 @@ export const VERIFIED_METRICS: ImpactMetric[] = [
   },
 ];
 
+/**
+ * Forward-looking milestone — NOT a ceiling. RSI's work is continuous and expanding.
+ * Always present distinctly from achieved / verified figures.
+ */
 export const FUTURE_AMBITION = {
-  targetValue: '500',
+  targetValue: '1,000+',
+  targetYear: '2030',
   achievedBaseline: 200,
-  targetTotal: 500,
-  label: 'Future Ambition: Reaching 500 Students',
-  statusBadge: 'Future Target — Not Yet Achieved',
+  milestoneTotal: 1000,
+  label: '2030 Vision: 1,000+ Students Reached',
+  shortLabel: '2030 Vision Target',
+  statusBadge: '2030 Vision Target — Not Yet Achieved',
   description:
-    'Building on the 200+ students impacted so far, RSI has set a forward-looking ambition to reach 500 students through expanded tutorials, virtual sensitisation programmes, and mentorship.',
+    'Building on the 200+ students impacted so far, RSI is working towards reaching 1,000+ students by 2030 through expanded tutorials, virtual sensitisation programmes, and mentorship. This is a milestone on a continuous journey, not a final cap.',
 } as const;
 
 export const EVIDENCE_NOTE =

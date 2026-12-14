@@ -5,6 +5,10 @@ export interface PersonLink {
   href: string;
 }
 
+/**
+ * Portraits are resolved automatically from `public/images/people/<id>.(webp|jpg|jpeg|png)`
+ * via `resolvePersonPhoto()`, or via an explicit `photoUrl` when provided.
+ */
 export interface Person {
   id: string;
   name: string;

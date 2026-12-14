@@ -1,5 +1,6 @@
 ---
 import type { Person } from '@/data/people';
+import { resolvePersonPhoto } from '@/lib/peopleMedia';
 
 interface Props {
   person: Person;
@@ -7,6 +8,8 @@ interface Props {
 }
 
 const { person, isCarouselItem = false } = Astro.props;
+const resolvedPhotoUrl = resolvePersonPhoto(person.id, person.photoUrl);
+
 const profilePayload = JSON.stringify({
   id: person.id,
   name: person.name,
@@ -17,7 +20,7 @@ const profilePayload = JSON.stringify({
   bioPending: person.bioPending,
   shortBio: person.shortBio,
   contribution: person.contribution,
-  photoUrl: person.photoUrl || '',
+  photoUrl: resolvedPhotoUrl || '',
   photoAlt: person.photoAlt || `${person.name} — ${person.categoryLabel}`,
   links: person.links || [],
 });
@@ -31,30 +34,36 @@ const profilePayload = JSON.stringify({
   data-person-card
   data-person-category={person.category}
 >
-  <!-- Consistent Portrait Frame -->
+  <!-- Consistent 4:3 Portrait Frame (auto-wired to public/images/people/<id>.*) -->
   <div class="relative aspect-[4/3] w-full overflow-hidden bg-gradient-to-br from-navy-950 via-navy-800 to-royal-700">
     {
-      person.photoUrl ? (
+      resolvedPhotoUrl ? (
         <img
-          src={person.photoUrl}
+          src={resolvedPhotoUrl}
           alt={person.photoAlt || `${person.name}, ${person.categoryLabel}`}
           loading="lazy"
           decoding="async"
-          class="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
+          onerror="this.classList.add('hidden'); this.nextElementSibling?.classList.remove('hidden');"
+          class="h-full w-full object-cover object-[50%_20%] transition-transform duration-300 group-hover:scale-105"
         />
-      ) : (
-        <div class="relative flex h-full w-full flex-col items-center justify-center p-6 text-center text-white">
-          <div class="flex h-20 w-20 items-center justify-center rounded-2xl border border-royal-400/45 bg-navy-950/75 shadow-inner">
-            <span class="font-display text-2xl font-extrabold tracking-tight text-royal-200">
-              {person.initials}
-            </span>
-          </div>
-          <span class="mt-3 rounded-full border border-white/15 bg-navy-950/60 px-3 py-0.5 text-[11px] font-medium text-slate-200">
-            Portrait awaiting upload
-          </span>
-        </div>
-      )
+      ) : null
     }
+
+    <div
+      class:list={[
+        'relative flex h-full w-full flex-col items-center justify-center p-6 text-center text-white',
+        resolvedPhotoUrl ? 'hidden' : '',
+      ]}
+    >
+      <div class="flex h-20 w-20 items-center justify-center rounded-2xl border border-royal-400/45 bg-navy-950/75 shadow-inner">
+        <span class="font-display text-2xl font-extrabold tracking-tight text-royal-200">
+          {person.initials}
+        </span>
+      </div>
+      <span class="mt-3 rounded-full border border-white/15 bg-navy-950/60 px-3 py-0.5 text-[11px] font-medium text-slate-200">
+        Portrait awaiting upload
+      </span>
+    </div>
 
     <span class="absolute top-3 left-3 rounded-full border border-white/15 bg-navy-950/85 px-3 py-1 text-[11px] font-bold text-royal-200 backdrop-blur-xs">
       {person.categoryLabel}
@@ -63,18 +72,18 @@ const profilePayload = JSON.stringify({
 
   <!-- Card Body -->
   <div class="flex flex-1 flex-col p-6">
-    <h3 class="font-display text-lg font-bold text-navy-950">
+    <h3 class="font-display text-xl font-bold text-navy-950">
       {person.name}
     </h3>
-    <p class="mt-1 text-xs font-semibold text-royal-600">
+    <p class="mt-1 text-sm font-semibold text-royal-600">
       {person.roleLabel}
     </p>
-    <p class="mt-3 flex-1 text-sm leading-relaxed text-ink-muted">
+    <p class="mt-3 flex-1 text-[15px] leading-7 text-slate-600">
       {person.shortBio}
     </p>
 
     <div class="mt-5 flex items-center justify-between gap-2 border-t border-border pt-4">
-      <span class="text-[11px] font-medium text-slate-500">
+      <span class="text-xs font-medium text-slate-500">
         {person.bioPending ? 'Bio pending confirmation' : 'Verified profile'}
       </span>
       <button

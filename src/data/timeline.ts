@@ -41,10 +41,10 @@ export const TIMELINE: TimelineMilestone[] = [
   },
   {
     dateLabel: 'Looking Ahead',
-    title: 'Scaling Towards 500 Students & Future Milestones',
+    title: 'Growing Towards 1,000+ Students by 2030',
     category: 'Future Planning',
     description:
-      'RSI leadership and archive volunteers are compiling historical records, flyers, and milestones as the organisation works towards reaching 500 students and preparing for future multi-year milestones.',
+      'RSI leadership and archive volunteers are compiling historical records, flyers, and milestones as the organisation continues expanding its reach, working towards its 2030 Vision Target of 1,000+ students.',
     status: 'Ongoing Development',
   },
 ];

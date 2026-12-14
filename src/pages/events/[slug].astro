@@ -117,8 +117,8 @@ const eventJsonLd = {
 
                 {event.speakers && event.speakers.length > 0 && (
                   <div class="mt-5 grid gap-5 sm:grid-cols-2">
-                    {event.speakers.map((speaker) => (
-                      <article class="flex flex-col rounded-xl border border-border bg-surface-alt p-5">
+                    {event.speakers.map((speaker, idx) => (
+                      <article class="card-elevated flex flex-col rounded-2xl border border-border bg-surface-alt p-5 hover:border-royal-300 hover:bg-white hover:shadow-md">
                         <span class="self-start rounded-full bg-royal-50 px-2.5 py-0.5 text-[11px] font-bold text-royal-700">
                           {speaker.role}
                         </span>
@@ -129,19 +129,27 @@ const eventJsonLd = {
                           {speaker.roleOrAffiliation}
                         </p>
 
-                        {speaker.bio && (
-                          <p class="mt-3 text-xs leading-relaxed text-ink-muted">
-                            {speaker.bio}
-                          </p>
-                        )}
-
-                        {speaker.sessionFocus && (
-                          <div class="mt-3 rounded-lg border border-royal-200/80 bg-white p-3 text-xs leading-relaxed text-navy-900">
-                            <strong class="block text-[11px] font-bold tracking-wide text-royal-700 uppercase">
-                              Session Focus
-                            </strong>
-                            <span class="mt-1 block text-ink-muted">{speaker.sessionFocus}</span>
-                          </div>
+                        {(speaker.bio || speaker.sessionFocus) && (
+                          <details class="mt-3.5 rounded-xl border border-border bg-white p-3.5" open={idx === 0}>
+                            <summary class="cursor-pointer text-xs font-bold text-navy-950 select-none hover:text-royal-600">
+                              Speaker Biography &amp; Session Focus
+                            </summary>
+                            <div class="mt-2.5 space-y-2.5 border-t border-border pt-2.5">
+                              {speaker.bio && (
+                                <p class="text-xs leading-relaxed text-ink-muted">
+                                  {speaker.bio}
+                                </p>
+                              )}
+                              {speaker.sessionFocus && (
+                                <div class="rounded-lg bg-royal-50 p-3 text-xs leading-relaxed text-navy-900">
+                                  <strong class="block text-[11px] font-bold tracking-wide text-royal-700 uppercase">
+                                    Session Focus
+                                  </strong>
+                                  <span class="mt-1 block text-ink-muted">{speaker.sessionFocus}</span>
+                                </div>
+                              )}
+                            </div>
+                          </details>
                         )}
 
                         {speaker.bioPending && (

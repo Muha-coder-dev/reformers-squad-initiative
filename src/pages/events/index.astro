@@ -53,7 +53,7 @@ const pastEvents = EVENTS.filter((e) => e.status === 'past');
           <button
             type="button"
             data-event-filter="All"
-            class="rounded-full bg-navy-900 px-4 py-1.5 text-xs font-bold text-white"
+            class="rounded-full bg-royal-600 px-4 py-1.5 text-xs font-bold text-white shadow-xs"
           >
             All ({EVENTS.length})
           </button>
@@ -96,8 +96,9 @@ const pastEvents = EVENTS.filter((e) => e.status === 'past');
         const filter = btn.getAttribute('data-event-filter');
         buttons.forEach((b) => {
           const active = b === btn;
-          b.classList.toggle('bg-navy-900', active);
+          b.classList.toggle('bg-royal-600', active);
           b.classList.toggle('text-white', active);
+          b.classList.toggle('shadow-xs', active);
           b.classList.toggle('border', !active);
           b.classList.toggle('border-border', !active);
           b.classList.toggle('bg-white', !active);

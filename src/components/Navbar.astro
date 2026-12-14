@@ -12,7 +12,7 @@ function isActive(href: string): boolean {
 }
 ---
 
-<header class="sticky top-0 z-40 border-b border-border bg-white/95 backdrop-blur-md">
+<header class="sticky top-0 z-40 border-b border-slate-200/90 bg-white shadow-2xs">
   <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
     <a
       href="/"
@@ -37,9 +37,9 @@ function isActive(href: string): boolean {
                 href={item.href}
                 aria-current={active ? 'page' : undefined}
                 class:list={[
-                  'ml-1.5 rounded-full px-4 py-2 text-xs font-semibold whitespace-nowrap transition-colors',
+                  'ml-2 rounded-full px-4.5 py-2 text-xs font-bold whitespace-nowrap transition-all',
                   active
-                    ? 'bg-navy-900 text-white'
+                    ? 'bg-navy-950 text-white'
                     : 'bg-royal-600 text-white shadow-sm hover:bg-royal-700',
                 ]}
               >
@@ -55,8 +55,8 @@ function isActive(href: string): boolean {
               class:list={[
                 'rounded-lg px-2.5 py-2 text-xs font-semibold whitespace-nowrap transition-colors',
                 active
-                  ? 'bg-royal-50 text-royal-700'
-                  : 'text-ink-muted hover:bg-surface-alt hover:text-navy-900',
+                  ? 'bg-royal-50 text-royal-700 ring-1 ring-royal-200'
+                  : 'text-ink-muted hover:bg-surface-alt hover:text-navy-950',
               ]}
             >
               {item.label}

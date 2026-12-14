@@ -31,7 +31,7 @@ const years = ['All Years', ...Array.from(new Set(GALLERY_ITEMS.map((i) => i.yea
                 class:list={[
                   'rounded-full px-4 py-1.5 text-xs font-bold transition-colors',
                   idx === 0
-                    ? 'bg-navy-900 text-white'
+                    ? 'bg-royal-600 text-white shadow-xs'
                     : 'border border-border bg-surface-alt text-navy-900 hover:border-royal-500',
                 ]}
               >
@@ -205,8 +205,9 @@ const years = ['All Years', ...Array.from(new Set(GALLERY_ITEMS.map((i) => i.yea
         currentCat = btn.getAttribute('data-gal-cat') || 'All';
         catBtns.forEach((b) => {
           const active = b === btn;
-          b.classList.toggle('bg-navy-900', active);
+          b.classList.toggle('bg-royal-600', active);
           b.classList.toggle('text-white', active);
+          b.classList.toggle('shadow-xs', active);
           b.classList.toggle('border', !active);
           b.classList.toggle('border-border', !active);
           b.classList.toggle('bg-surface-alt', !active);

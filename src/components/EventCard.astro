@@ -6,87 +6,126 @@ interface Props {
 }
 
 const { event } = Astro.props;
+const yearLabel = event.isoDate.slice(0, 4);
+const locationPill =
+  event.format === 'Virtual'
+    ? 'Online'
+    : event.venueOrPlatform.includes('Ajao Estate')
+      ? 'Ajao Estate, Lagos'
+      : 'Oshodi, Lagos';
+
+const modalPayload = JSON.stringify({
+  slug: event.slug,
+  title: event.title,
+  edition: event.edition,
+  theme: event.theme || '',
+  dateDisplay: event.dateDisplay,
+  time: event.time || '',
+  status: event.status,
+  format: event.format,
+  venueOrPlatform: event.venueOrPlatform,
+  audience: event.audience,
+  summary: event.summary,
+  topics: event.topics || [],
+  chairman: event.chairman || '',
+  speakers: event.speakers || [],
+  verifiedAttendance: event.verifiedAttendance || [],
+  archiveStatusNote: event.archiveStatusNote,
+});
 ---
 
 <article
-  class="flex h-full flex-col rounded-2xl border border-border bg-white p-6 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-royal-200 hover:shadow-md"
+  class="card-elevated group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-white shadow-xs hover:border-royal-400/60 hover:shadow-lg hover:shadow-navy-950/5"
   data-event-card
   data-event-status={event.status}
   data-event-format={event.format}
 >
-  <div class="flex flex-wrap items-center justify-between gap-2">
-    <span class="rounded-full bg-royal-50 px-3 py-1 text-[11px] font-bold tracking-wide text-royal-700 uppercase">
-      {event.edition}
-    </span>
-    <div class="flex items-center gap-2">
-      <span
-        class:list={[
-          'rounded-full px-2.5 py-0.5 text-[11px] font-semibold',
-          event.status === 'upcoming'
-            ? 'bg-emerald-50 text-emerald-700'
-            : 'bg-slate-100 text-slate-700',
-        ]}
-      >
-        {event.status === 'upcoming' ? 'Upcoming' : 'Archive Record'}
-      </span>
-      <span class="rounded-full border border-border px-2.5 py-0.5 text-[11px] font-semibold text-navy-900">
-        {event.format}
-      </span>
-    </div>
-  </div>
+  <div class="h-1 w-full bg-gradient-to-r from-royal-600 via-royal-500 to-navy-900"></div>
 
-  <h3 class="mt-3 font-display text-xl font-bold text-navy-950">
-    <a href={`/events/${event.slug}/`} class="hover:text-royal-600">
-      {event.title}
-    </a>
-  </h3>
-
-  {
-    event.theme && (
-      <p class="mt-2 rounded-lg bg-royal-50 px-3 py-1.5 text-xs font-semibold text-royal-700">
-        Theme: “{event.theme}”
-      </p>
-    )
-  }
-
-  <dl class="mt-3 space-y-1.5 text-xs text-ink-muted">
-    <div class="flex gap-2">
-      <dt class="font-semibold text-navy-900">Date:</dt>
-      <dd>
-        {event.dateDisplay}
-        {event.time ? ` · ${event.time}` : ''}
-      </dd>
-    </div>
-    <div class="flex gap-2">
-      <dt class="font-semibold text-navy-900">Venue:</dt>
-      <dd>{event.venueOrPlatform}</dd>
-    </div>
-  </dl>
-
-  <p class="mt-3 flex-1 text-sm leading-relaxed text-ink-muted">
-    {event.summary}
-  </p>
-
-  {
-    event.verifiedAttendance && event.verifiedAttendance.length > 0 && (
-      <div class="mt-4 flex flex-wrap gap-2">
-        {event.verifiedAttendance.map((stat) => (
-          <span class="rounded-lg bg-royal-50 px-2.5 py-1 text-xs font-semibold text-royal-700">
-            {stat.value} {stat.label}
-          </span>
-        ))}
+  <div class="flex flex-1 flex-col p-6">
+    <!-- Crisp Metadata Pills -->
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <div class="flex flex-wrap items-center gap-1.5">
+        <span class="rounded-full bg-royal-50 px-3 py-1 text-[11px] font-bold tracking-wide text-royal-700 uppercase">
+          {event.edition} · {yearLabel}
+        </span>
+        <span
+          class:list={[
+            'rounded-full px-2.5 py-0.5 text-[11px] font-bold',
+            event.format === 'Virtual'
+              ? 'bg-navy-950 text-white'
+              : 'border border-royal-200 bg-white text-royal-700',
+          ]}
+        >
+          {event.format}
+        </span>
       </div>
-    )
-  }
 
-  <div class="mt-5 flex items-center justify-between border-t border-border pt-4">
-    <span class="text-xs font-medium text-slate-500">{event.audience}</span>
-    <a
-      href={`/events/${event.slug}/`}
-      class="inline-flex items-center gap-1 text-xs font-bold text-royal-600 hover:text-royal-700"
-    >
-      <span>Event Details</span>
-      <span aria-hidden="true">→</span>
-    </a>
+      <span class="rounded-full border border-border bg-surface-alt px-2.5 py-0.5 text-[11px] font-semibold text-ink-muted">
+        {locationPill}
+      </span>
+    </div>
+
+    <h3 class="mt-3.5 font-display text-xl font-bold text-navy-950">
+      <a href={`/events/${event.slug}/`} class="transition-colors hover:text-royal-600">
+        {event.title}
+      </a>
+    </h3>
+
+    {
+      event.theme && (
+        <p class="mt-2.5 rounded-xl border border-royal-200/80 bg-royal-50 px-3.5 py-2 text-xs font-bold text-royal-700">
+          Theme: “{event.theme}”
+        </p>
+      )
+    }
+
+    <dl class="mt-3.5 space-y-1.5 text-xs text-ink-muted">
+      <div class="flex gap-2">
+        <dt class="font-bold text-navy-950">Date:</dt>
+        <dd>
+          {event.dateDisplay}
+          {event.time ? ` · ${event.time}` : ''}
+        </dd>
+      </div>
+      <div class="flex gap-2">
+        <dt class="font-bold text-navy-950">Venue:</dt>
+        <dd>{event.venueOrPlatform}</dd>
+      </div>
+    </dl>
+
+    <p class="mt-3 flex-1 text-sm leading-relaxed text-ink-muted">
+      {event.summary}
+    </p>
+
+    {
+      event.verifiedAttendance && event.verifiedAttendance.length > 0 && (
+        <div class="mt-4 flex flex-wrap gap-2">
+          {event.verifiedAttendance.map((stat) => (
+            <span class="rounded-lg border border-royal-200 bg-royal-50 px-2.5 py-1 text-xs font-bold text-royal-700">
+              {stat.value} {stat.label}
+            </span>
+          ))}
+        </div>
+      )
+    }
+
+    <div class="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4">
+      <button
+        type="button"
+        data-open-event={modalPayload}
+        class="inline-flex items-center gap-1.5 rounded-lg border border-border bg-surface-alt px-3 py-1.5 text-xs font-bold text-navy-950 transition-colors hover:border-royal-500 hover:bg-royal-50 hover:text-royal-700"
+      >
+        <span>Quick View</span>
+      </button>
+
+      <a
+        href={`/events/${event.slug}/`}
+        class="inline-flex items-center gap-1 text-xs font-bold text-royal-600 transition-colors hover:text-royal-700"
+      >
+        <span>Full Archive</span>
+        <span aria-hidden="true" class="transition-transform group-hover:translate-x-0.5">→</span>
+      </a>
+    </div>
   </div>
 </article>

@@ -1,0 +1,293 @@
+<!-- Global Accessible Event & Speaker Detail Modal -->
+<div
+  id="rsi-event-modal-backdrop"
+  class="fixed inset-0 z-50 hidden items-center justify-center bg-navy-950/75 p-4 backdrop-blur-xs"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="rsi-event-modal-title"
+>
+  <div class="relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-navy-800 bg-white shadow-2xl">
+    <div class="sticky top-0 z-10 flex items-start justify-between gap-4 border-b border-navy-800 bg-navy-950 px-6 py-5 text-white">
+      <div>
+        <div class="flex flex-wrap items-center gap-2">
+          <span
+            id="rsi-event-modal-edition"
+            class="rounded-full bg-royal-600 px-2.5 py-0.5 text-[11px] font-bold tracking-wide text-white uppercase"
+          ></span>
+          <span
+            id="rsi-event-modal-format"
+            class="rounded-full border border-white/20 bg-navy-900 px-2.5 py-0.5 text-[11px] font-semibold text-royal-200"
+          ></span>
+        </div>
+        <h3 id="rsi-event-modal-title" class="mt-2 font-display text-xl font-extrabold text-white sm:text-2xl"></h3>
+      </div>
+
+      <button
+        id="rsi-event-modal-close"
+        type="button"
+        class="rounded-lg border border-navy-700 p-2 text-slate-300 transition-colors hover:bg-navy-800 hover:text-white"
+        aria-label="Close event dialog"
+      >
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="space-y-5 p-6">
+      <div id="rsi-event-modal-theme-box" class="hidden rounded-xl border border-royal-200 bg-royal-50 p-4">
+        <p class="text-[11px] font-bold tracking-wider text-royal-700 uppercase">Event Theme</p>
+        <p id="rsi-event-modal-theme" class="mt-1 font-display text-lg font-extrabold text-navy-950"></p>
+      </div>
+
+      <dl class="grid gap-3 rounded-xl border border-border bg-surface-alt p-4 text-xs sm:grid-cols-2">
+        <div>
+          <dt class="font-bold tracking-wide text-royal-600 uppercase">Date &amp; Time</dt>
+          <dd id="rsi-event-modal-date" class="mt-1 font-semibold text-navy-950"></dd>
+        </div>
+        <div>
+          <dt class="font-bold tracking-wide text-royal-600 uppercase">Audience</dt>
+          <dd id="rsi-event-modal-audience" class="mt-1 font-semibold text-navy-950"></dd>
+        </div>
+        <div class="sm:col-span-2">
+          <dt class="font-bold tracking-wide text-royal-600 uppercase">Venue / Platform</dt>
+          <dd id="rsi-event-modal-venue" class="mt-1 text-ink-muted"></dd>
+        </div>
+      </dl>
+
+      <p id="rsi-event-modal-summary" class="text-sm leading-relaxed text-ink-muted"></p>
+
+      <div id="rsi-event-modal-stats-wrap" class="hidden">
+        <p class="text-xs font-bold tracking-wider text-royal-600 uppercase">Verified Attendance</p>
+        <div id="rsi-event-modal-stats" class="mt-2 grid gap-3 sm:grid-cols-2"></div>
+      </div>
+
+      <div id="rsi-event-modal-topics-wrap" class="hidden">
+        <p class="text-xs font-bold tracking-wider text-royal-600 uppercase">Confirmed Topics</p>
+        <div id="rsi-event-modal-topics" class="mt-2 flex flex-wrap gap-2"></div>
+      </div>
+
+      <div id="rsi-event-modal-chairman-wrap" class="hidden rounded-xl bg-navy-950 p-4 text-white">
+        <p class="text-[11px] font-bold tracking-wider text-royal-400 uppercase">Chairman of the Occasion</p>
+        <p id="rsi-event-modal-chairman" class="mt-1 font-display text-base font-bold"></p>
+      </div>
+
+      <div id="rsi-event-modal-speakers-wrap" class="hidden">
+        <p class="text-xs font-bold tracking-wider text-royal-600 uppercase">
+          Confirmed Speakers (Expand for Details)
+        </p>
+        <div id="rsi-event-modal-speakers" class="mt-2.5 space-y-2.5"></div>
+      </div>
+
+      <p id="rsi-event-modal-note" class="rounded-xl border border-amber-200 bg-amber-50 p-3.5 text-xs leading-relaxed text-amber-900"></p>
+
+      <div class="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4">
+        <a
+          id="rsi-event-modal-link"
+          href="/events/"
+          class="inline-flex items-center gap-1.5 rounded-full bg-royal-600 px-5 py-2.5 text-xs font-bold text-white hover:bg-royal-700"
+        >
+          <span>Open Full Event Page</span>
+          <span aria-hidden="true">→</span>
+        </a>
+        <button
+          id="rsi-event-modal-done"
+          type="button"
+          class="rounded-lg border border-border bg-white px-4 py-2 text-xs font-bold text-navy-950 hover:bg-surface-alt"
+        >
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script is:inline>
+  (() => {
+    const backdrop = document.getElementById('rsi-event-modal-backdrop');
+    const closeBtn = document.getElementById('rsi-event-modal-close');
+    const doneBtn = document.getElementById('rsi-event-modal-done');
+    const editionEl = document.getElementById('rsi-event-modal-edition');
+    const formatEl = document.getElementById('rsi-event-modal-format');
+    const titleEl = document.getElementById('rsi-event-modal-title');
+    const themeBox = document.getElementById('rsi-event-modal-theme-box');
+    const themeEl = document.getElementById('rsi-event-modal-theme');
+    const dateEl = document.getElementById('rsi-event-modal-date');
+    const audienceEl = document.getElementById('rsi-event-modal-audience');
+    const venueEl = document.getElementById('rsi-event-modal-venue');
+    const summaryEl = document.getElementById('rsi-event-modal-summary');
+    const statsWrap = document.getElementById('rsi-event-modal-stats-wrap');
+    const statsEl = document.getElementById('rsi-event-modal-stats');
+    const topicsWrap = document.getElementById('rsi-event-modal-topics-wrap');
+    const topicsEl = document.getElementById('rsi-event-modal-topics');
+    const chairWrap = document.getElementById('rsi-event-modal-chairman-wrap');
+    const chairEl = document.getElementById('rsi-event-modal-chairman');
+    const speakersWrap = document.getElementById('rsi-event-modal-speakers-wrap');
+    const speakersEl = document.getElementById('rsi-event-modal-speakers');
+    const noteEl = document.getElementById('rsi-event-modal-note');
+    const linkEl = document.getElementById('rsi-event-modal-link');
+
+    if (!backdrop || !closeBtn || !doneBtn) return;
+
+    let lastTrigger = null;
+
+    const closeModal = () => {
+      backdrop.classList.add('hidden');
+      backdrop.classList.remove('flex');
+      document.body.style.overflow = '';
+      if (lastTrigger && typeof lastTrigger.focus === 'function') {
+        lastTrigger.focus();
+      }
+      lastTrigger = null;
+    };
+
+    const openModal = (ev, trigger) => {
+      lastTrigger = trigger || null;
+      if (editionEl) editionEl.textContent = ev.edition || '';
+      if (formatEl) formatEl.textContent = ev.format || '';
+      if (titleEl) titleEl.textContent = ev.title || '';
+      if (dateEl) dateEl.textContent = ev.time ? `${ev.dateDisplay} · ${ev.time}` : ev.dateDisplay || '';
+      if (audienceEl) audienceEl.textContent = ev.audience || '';
+      if (venueEl) venueEl.textContent = ev.venueOrPlatform || '';
+      if (summaryEl) summaryEl.textContent = ev.summary || '';
+      if (noteEl) noteEl.textContent = ev.archiveStatusNote || '';
+      if (linkEl) linkEl.setAttribute('href', `/events/${ev.slug}/`);
+
+      if (themeBox && themeEl) {
+        if (ev.theme) {
+          themeEl.textContent = `“${ev.theme}”`;
+          themeBox.classList.remove('hidden');
+        } else {
+          themeBox.classList.add('hidden');
+        }
+      }
+
+      if (statsWrap && statsEl) {
+        statsEl.innerHTML = '';
+        if (Array.isArray(ev.verifiedAttendance) && ev.verifiedAttendance.length > 0) {
+          ev.verifiedAttendance.forEach((s) => {
+            const box = document.createElement('div');
+            box.className = 'rounded-xl border border-royal-200 bg-royal-50 p-3';
+            const lbl = document.createElement('p');
+            lbl.className = 'text-[11px] font-bold uppercase text-royal-700';
+            lbl.textContent = s.label;
+            const val = document.createElement('p');
+            val.className = 'mt-0.5 font-display text-2xl font-extrabold text-navy-950';
+            val.textContent = s.value;
+            box.append(lbl, val);
+            statsEl.appendChild(box);
+          });
+          statsWrap.classList.remove('hidden');
+        } else {
+          statsWrap.classList.add('hidden');
+        }
+      }
+
+      if (topicsWrap && topicsEl) {
+        topicsEl.innerHTML = '';
+        if (Array.isArray(ev.topics) && ev.topics.length > 0) {
+          ev.topics.forEach((t) => {
+            const pill = document.createElement('span');
+            pill.className = 'rounded-lg border border-royal-200 bg-royal-50 px-3 py-1 text-xs font-semibold text-navy-950';
+            pill.textContent = t;
+            topicsEl.appendChild(pill);
+          });
+          topicsWrap.classList.remove('hidden');
+        } else {
+          topicsWrap.classList.add('hidden');
+        }
+      }
+
+      if (chairWrap && chairEl) {
+        if (ev.chairman) {
+          chairEl.textContent = ev.chairman;
+          chairWrap.classList.remove('hidden');
+        } else {
+          chairWrap.classList.add('hidden');
+        }
+      }
+
+      if (speakersWrap && speakersEl) {
+        speakersEl.innerHTML = '';
+        if (Array.isArray(ev.speakers) && ev.speakers.length > 0) {
+          ev.speakers.forEach((sp, index) => {
+            const details = document.createElement('details');
+            details.className = 'group rounded-xl border border-border bg-surface-alt p-3.5 open:bg-white open:border-royal-300';
+            if (index === 0 && sp.bio) details.open = true;
+
+            const summary = document.createElement('summary');
+            summary.className = 'flex cursor-pointer list-none items-center justify-between gap-2 text-left';
+
+            const left = document.createElement('div');
+            const name = document.createElement('p');
+            name.className = 'font-display text-sm font-bold text-navy-950';
+            name.textContent = sp.name;
+            const aff = document.createElement('p');
+            aff.className = 'text-xs font-medium text-royal-700';
+            aff.textContent = `${sp.role || 'Guest Speaker'} · ${sp.roleOrAffiliation || ''}`;
+            left.append(name, aff);
+
+            const chev = document.createElement('span');
+            chev.className = 'text-xs font-bold text-royal-600';
+            chev.textContent = 'Details ▾';
+            summary.append(left, chev);
+
+            const body = document.createElement('div');
+            body.className = 'mt-3 space-y-2 border-t border-border pt-2.5 text-xs leading-relaxed text-ink-muted';
+            if (sp.bio) {
+              const pBio = document.createElement('p');
+              pBio.textContent = sp.bio;
+              body.appendChild(pBio);
+            }
+            if (sp.sessionFocus) {
+              const pFocus = document.createElement('p');
+              pFocus.className = 'rounded-lg bg-royal-50 p-2.5 text-navy-900';
+              pFocus.textContent = `Session Focus: ${sp.sessionFocus}`;
+              body.appendChild(pFocus);
+            }
+            if (sp.bioPending) {
+              const pPend = document.createElement('p');
+              pPend.className = 'font-medium text-amber-800';
+              pPend.textContent = 'Full speaker biography flyer pending confirmation.';
+              body.appendChild(pPend);
+            }
+
+            details.append(summary, body);
+            speakersEl.appendChild(details);
+          });
+          speakersWrap.classList.remove('hidden');
+        } else {
+          speakersWrap.classList.add('hidden');
+        }
+      }
+
+      backdrop.classList.remove('hidden');
+      backdrop.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+      closeBtn.focus();
+    };
+
+    document.addEventListener('click', (e) => {
+      const target = e.target instanceof Element ? e.target.closest('[data-open-event]') : null;
+      if (!target) return;
+      const raw = target.getAttribute('data-open-event');
+      if (!raw) return;
+      try {
+        openModal(JSON.parse(raw), target);
+      } catch {
+        // ignore invalid payload
+      }
+    });
+
+    closeBtn.addEventListener('click', closeModal);
+    doneBtn.addEventListener('click', closeModal);
+    backdrop.addEventListener('click', (e) => {
+      if (e.target === backdrop) closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !backdrop.classList.contains('hidden')) {
+        closeModal();
+      }
+    });
+  })();
+</script>

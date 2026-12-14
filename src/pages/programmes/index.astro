@@ -24,7 +24,7 @@ import { PROGRAMMES } from '@/data/programmes';
           <button
             type="button"
             data-prog-filter="All"
-            class="rounded-full bg-navy-900 px-4 py-1.5 text-xs font-bold text-white transition-colors"
+            class="rounded-full bg-royal-600 px-4 py-1.5 text-xs font-bold text-white shadow-xs transition-colors"
           >
             All ({PROGRAMMES.length})
           </button>
@@ -77,8 +77,9 @@ import { PROGRAMMES } from '@/data/programmes';
         const format = btn.getAttribute('data-prog-filter');
         buttons.forEach((b) => {
           const active = b === btn;
-          b.classList.toggle('bg-navy-900', active);
+          b.classList.toggle('bg-royal-600', active);
           b.classList.toggle('text-white', active);
+          b.classList.toggle('shadow-xs', active);
           b.classList.toggle('border', !active);
           b.classList.toggle('border-border', !active);
           b.classList.toggle('bg-surface-alt', !active);

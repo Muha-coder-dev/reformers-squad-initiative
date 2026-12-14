@@ -13,17 +13,26 @@ const isDark = theme === 'dark';
 ---
 
 <div class:list={[isCenter ? 'mx-auto max-w-2xl text-center' : 'max-w-2xl']}>
-  <p
-    class:list={[
-      'text-xs font-bold tracking-wider uppercase',
-      isDark ? 'text-royal-400' : 'text-royal-600',
-    ]}
-  >
-    {eyebrow}
-  </p>
+  <div class:list={['inline-flex items-center gap-2.5', isCenter ? 'justify-center' : '']}>
+    <span
+      class:list={[
+        'h-0.5 w-6 rounded-full',
+        isDark ? 'bg-royal-400' : 'bg-royal-600',
+      ]}
+      aria-hidden="true"
+    ></span>
+    <p
+      class:list={[
+        'text-xs font-bold tracking-[0.14em] uppercase',
+        isDark ? 'text-royal-400' : 'text-royal-600',
+      ]}
+    >
+      {eyebrow}
+    </p>
+  </div>
   <h2
     class:list={[
-      'mt-2 font-display text-2xl font-extrabold tracking-tight sm:text-4xl',
+      'mt-2.5 font-display text-3xl leading-[1.15] font-extrabold tracking-tight sm:text-4xl',
       isDark ? 'text-white' : 'text-navy-950',
     ]}
   >
@@ -31,7 +40,7 @@ const isDark = theme === 'dark';
   </h2>
   {
     description && (
-      <p class:list={['mt-3 text-base leading-relaxed', isDark ? 'text-slate-300' : 'text-ink-muted']}>
+      <p class:list={['mt-3.5 text-base leading-relaxed', isDark ? 'text-slate-300' : 'text-ink-muted']}>
         {description}
       </p>
     )

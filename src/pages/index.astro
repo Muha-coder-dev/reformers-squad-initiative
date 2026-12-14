@@ -17,10 +17,32 @@ const featuredEvents = EVENTS.filter((e) => e.featuredOnHome);
 const carouselPeople = PEOPLE.filter((p) => p.featuredInCarousel);
 const progressPct = Math.round((FUTURE_AMBITION.achievedBaseline / FUTURE_AMBITION.targetTotal) * 100);
 
-const floatingImpactItems = [
+interface FloatingImpactItem {
+  value: string;
+  label: string;
+  sub: string;
+  isTarget: boolean;
+  countTarget?: number;
+  countSuffix?: string;
+}
+
+const floatingImpactItems: FloatingImpactItem[] = [
   { value: '2018', label: 'Founded', sub: '28 March · Oshodi, Lagos', isTarget: false },
-  { value: '200+', label: 'Students Impacted', sub: 'Reported cumulative reach', isTarget: false },
-  { value: '8', label: 'Annual Seminars', sub: 'Flagship youth editions', isTarget: false },
+  {
+    value: '200+',
+    label: 'Students Impacted',
+    sub: 'Reported cumulative reach',
+    isTarget: false,
+    countTarget: 200,
+    countSuffix: '+',
+  },
+  {
+    value: '8',
+    label: 'Annual Seminars',
+    sub: 'Flagship youth editions',
+    isTarget: false,
+    countTarget: 8,
+  },
   { value: '500', label: 'Student Horizon', sub: 'Future target — not yet achieved', isTarget: true },
 ];
 ---
@@ -29,36 +51,57 @@ const floatingImpactItems = [
   title={SITE.publicName}
   description="Official website of Reformers Squad Initiative (RSI) — Shaping Minds. Building Leaders. Founded 28 March 2018 in Oshodi, Lagos."
 >
-  <!-- 1. Asymmetric Split Hero -->
-  <section class="hero-grid-pattern relative overflow-hidden bg-navy-950 pt-14 pb-24 text-white sm:pt-20 sm:pb-28">
-    <div class="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+  <!-- 1. Asymmetric Split Hero with Anniversary Photography Background -->
+  <section class="relative overflow-hidden bg-navy-950 pt-14 pb-24 text-white sm:pt-20 sm:pb-28">
+    <!-- Background Photograph -->
+    <img
+      src="/images/brand/rsi-hero-anniversary.jpg"
+      alt=""
+      aria-hidden="true"
+      width="1600"
+      height="896"
+      fetchpriority="high"
+      decoding="async"
+      class="absolute inset-0 h-full w-full object-cover object-center"
+    />
+    <!-- Layered Deep Navy Contrast Overlays -->
+    <div
+      aria-hidden="true"
+      class="absolute inset-0 bg-gradient-to-r from-[#071330]/95 via-[#071330]/88 to-[#0A192F]/78"
+    ></div>
+    <div
+      aria-hidden="true"
+      class="absolute inset-0 bg-gradient-to-t from-[#071330] via-transparent to-[#071330]/60"
+    ></div>
+
+    <div class="relative z-10 mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
       <!-- Left Editorial Column -->
       <div class="lg:col-span-7">
-        <div class="inline-flex items-center gap-2.5 rounded-full border border-royal-400/35 bg-royal-600/20 px-4 py-1.5 text-xs font-bold tracking-[0.12em] text-royal-200 uppercase">
+        <div class="inline-flex items-center gap-2.5 rounded-full border border-royal-400/40 bg-navy-950/75 px-4 py-1.5 text-xs font-bold tracking-[0.12em] text-royal-200 uppercase backdrop-blur-xs">
           <span class="h-2 w-2 rounded-full bg-royal-400" aria-hidden="true"></span>
           <span>Founded {SITE.foundedDate} · {SITE.rootsNote}</span>
         </div>
 
-        <h1 class="mt-6 font-display text-4xl leading-[1.06] font-extrabold tracking-tight text-white sm:text-5xl lg:text-[3.75rem]">
+        <h1 class="mt-6 font-display text-4xl leading-[1.06] font-extrabold tracking-tight text-white drop-shadow-sm sm:text-5xl lg:text-[3.75rem]">
           Shaping Minds.
           <span class="block text-royal-400">Building Leaders.</span>
         </h1>
 
-        <p class="mt-5 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg">
+        <p class="mt-5 max-w-xl text-base leading-relaxed text-slate-200 sm:text-lg">
           {SITE.shortIntro}
         </p>
 
         <div class="mt-8 flex flex-wrap items-center gap-3.5">
           <a
             href="/programmes/"
-            class="inline-flex items-center gap-2 rounded-full bg-royal-600 px-6.5 py-3.5 text-sm font-bold text-white shadow-lg shadow-royal-700/30 transition-all hover:-translate-y-0.5 hover:bg-royal-500"
+            class="inline-flex items-center gap-2 rounded-full bg-royal-600 px-6.5 py-3.5 text-sm font-bold text-white shadow-lg shadow-navy-950/40 transition-all hover:-translate-y-0.5 hover:bg-royal-500"
           >
             <span>Explore Programmes</span>
             <span aria-hidden="true">→</span>
           </a>
           <a
             href="/get-involved/"
-            class="inline-flex items-center gap-2 rounded-full border border-white/25 bg-navy-900/80 px-6.5 py-3.5 text-sm font-bold text-white transition-colors hover:border-royal-400 hover:bg-navy-800"
+            class="inline-flex items-center gap-2 rounded-full border border-white/30 bg-navy-950/70 px-6.5 py-3.5 text-sm font-bold text-white backdrop-blur-xs transition-colors hover:border-royal-400 hover:bg-navy-900"
           >
             <span>Get Involved</span>
           </a>
@@ -73,7 +116,7 @@ const floatingImpactItems = [
 
       <!-- Right Shield-Accented Framed Showcase -->
       <div class="lg:col-span-5">
-        <div class="relative overflow-hidden rounded-[28px] border border-white/15 bg-navy-900/95 p-6 shadow-2xl backdrop-blur-xs sm:p-8">
+        <div class="relative overflow-hidden rounded-[28px] border border-white/15 bg-navy-950/85 p-6 shadow-2xl backdrop-blur-md sm:p-8">
           <div class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-royal-600 via-royal-400 to-navy-700"></div>
 
           <div class="flex items-center gap-4">
@@ -89,13 +132,13 @@ const floatingImpactItems = [
           </div>
 
           <div class="mt-6 space-y-3.5 border-t border-white/10 pt-6 text-sm text-slate-300">
-            <div class="rounded-2xl border border-white/10 bg-navy-950/75 p-4">
+            <div class="rounded-2xl border border-white/10 bg-navy-900/80 p-4">
               <p class="text-[11px] font-bold tracking-wider text-royal-400 uppercase">Founding Programme · 2018</p>
               <p class="mt-1.5 leading-relaxed">
                 Our very first programme, the <strong class="text-white">RSI JSS3 Tutorial</strong>, launched on 28 March 2018 with approximately 20 students in Oshodi, Lagos.
               </p>
             </div>
-            <div class="rounded-2xl border border-royal-400/25 bg-navy-950/75 p-4">
+            <div class="rounded-2xl border border-royal-400/25 bg-navy-900/80 p-4">
               <p class="text-[11px] font-bold tracking-wider text-royal-400 uppercase">8th Edition Seminar · 2026</p>
               <p class="mt-1.5 leading-relaxed">
                 <strong class="text-white">“Purpose Over Pressure: Choosing Your Path Wisely”</strong> — held 8 August 2026 in Ajao Estate, Lagos, chaired by Mr. Hamzah Thanni.
@@ -129,14 +172,25 @@ const floatingImpactItems = [
                   </span>
                 )}
               </div>
-              <dd
-                class:list={[
-                  'mt-2 font-display text-3xl font-extrabold tracking-tight sm:text-4xl',
-                  item.isTarget ? 'text-royal-600' : 'text-navy-950',
-                ]}
-              >
-                {item.value}
-              </dd>
+              {item.countTarget ? (
+                <dd
+                  data-countup
+                  data-count-target={item.countTarget}
+                  data-count-suffix={item.countSuffix || ''}
+                  class="mt-2 font-display text-3xl font-extrabold tracking-tight text-navy-950 tabular-nums sm:text-4xl"
+                >
+                  {item.value}
+                </dd>
+              ) : (
+                <dd
+                  class:list={[
+                    'mt-2 font-display text-3xl font-extrabold tracking-tight tabular-nums sm:text-4xl',
+                    item.isTarget ? 'text-royal-600' : 'text-navy-950',
+                  ]}
+                >
+                  {item.value}
+                </dd>
+              )}
               <p class="mt-1 text-xs text-slate-500">{item.sub}</p>
             </div>
           ))
@@ -147,7 +201,7 @@ const floatingImpactItems = [
 
   <!-- 2. Official Mission & Vision (White Surface) -->
   <section class="border-b border-border bg-white py-20 sm:py-24">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="reveal-up mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <SectionHeading
         eyebrow="Our Purpose"
         title="Guided by an Enduring Mission and Vision"
@@ -180,7 +234,7 @@ const floatingImpactItems = [
 
   <!-- 3. Verified Impact Highlights (Cool-Slate Surface) -->
   <section class="border-b border-border bg-surface-alt py-20 sm:py-24">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="reveal-up mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <div class="flex flex-wrap items-end justify-between gap-4">
         <SectionHeading
           eyebrow="Measurable Reach"
@@ -199,7 +253,13 @@ const floatingImpactItems = [
               <span class="self-start rounded-full bg-royal-50 px-2.5 py-0.5 text-[11px] font-bold text-royal-700">
                 {metric.verificationTag}
               </span>
-              <p class="mt-4 font-display text-3xl font-extrabold text-navy-950 sm:text-4xl">
+              <p
+                data-countup
+                data-count-target={metric.numericTarget}
+                data-count-prefix={metric.prefix || ''}
+                data-count-suffix={metric.suffix || ''}
+                class="mt-4 font-display text-3xl font-extrabold text-navy-950 tabular-nums sm:text-4xl"
+              >
                 {metric.value}
               </p>
               <p class="mt-1.5 font-display text-sm font-bold text-navy-950">{metric.label}</p>
@@ -243,7 +303,7 @@ const floatingImpactItems = [
 
   <!-- 4. Featured Programmes (White Surface) -->
   <section class="border-b border-border bg-white py-20 sm:py-24">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="reveal-up mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <div class="flex flex-wrap items-end justify-between gap-4">
         <SectionHeading
           eyebrow="What We Do"
@@ -263,7 +323,7 @@ const floatingImpactItems = [
 
   <!-- 5. Featured Events (Cool-Slate Surface) -->
   <section class="border-b border-border bg-surface-alt py-20 sm:py-24">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="reveal-up mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <div class="flex flex-wrap items-end justify-between gap-4">
         <SectionHeading
           eyebrow="Events & Archive"
@@ -283,7 +343,7 @@ const floatingImpactItems = [
 
   <!-- 6. Our People Carousel (White Surface) -->
   <section class="border-b border-border bg-white py-20 sm:py-24">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="reveal-up mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <div class="mb-10 flex flex-wrap items-end justify-between gap-4">
         <SectionHeading
           eyebrow="Our People"
@@ -301,7 +361,7 @@ const floatingImpactItems = [
 
   <!-- 7. Stories & Testimonials Preview (Cool-Slate Surface) -->
   <section class="border-b border-border bg-surface-alt py-20 sm:py-24">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="reveal-up mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <div class="grid items-center gap-10 lg:grid-cols-12">
         <div class="lg:col-span-5">
           <SectionHeading
@@ -344,7 +404,7 @@ const floatingImpactItems = [
 
   <!-- 8. Get Involved CTA + Official Contact Strip (Deep Navy Surface) -->
   <section class="bg-navy-950 py-20 text-white sm:py-24">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="reveal-up mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <div class="rounded-3xl border border-white/10 bg-navy-900 p-8 shadow-xl sm:p-12">
         <div class="grid items-center gap-10 lg:grid-cols-12">
           <div class="lg:col-span-7">

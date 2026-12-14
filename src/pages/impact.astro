@@ -18,8 +18,8 @@ const progressPct = Math.round((FUTURE_AMBITION.achievedBaseline / FUTURE_AMBITI
   />
 
   <!-- Verified Figures -->
-  <section class="border-b border-border bg-surface py-16 sm:py-20">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+  <section class="border-b border-border bg-white py-16 sm:py-20">
+    <div class="reveal-up mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <SectionHeading
         eyebrow="Achieved & Reported"
         title="Verified Impact Figures"
@@ -28,14 +28,20 @@ const progressPct = Math.round((FUTURE_AMBITION.achievedBaseline / FUTURE_AMBITI
       <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
         {
           VERIFIED_METRICS.map((metric) => (
-            <article class="flex flex-col rounded-2xl border border-border bg-surface-alt p-6">
+            <article class="card-elevated flex flex-col rounded-2xl border border-border bg-surface-alt p-6 hover:border-royal-300 hover:bg-white hover:shadow-md">
               <span class="self-start rounded-full bg-royal-50 px-3 py-1 text-[11px] font-bold text-royal-700">
                 {metric.verificationTag}
               </span>
-              <p class="mt-5 font-display text-4xl font-extrabold text-navy-950">
+              <p
+                data-countup
+                data-count-target={metric.numericTarget}
+                data-count-prefix={metric.prefix || ''}
+                data-count-suffix={metric.suffix || ''}
+                class="mt-5 font-display text-4xl font-extrabold text-navy-950 tabular-nums"
+              >
                 {metric.value}
               </p>
-              <h3 class="mt-2 font-display text-base font-bold text-navy-900">{metric.label}</h3>
+              <h3 class="mt-2 font-display text-base font-bold text-navy-950">{metric.label}</h3>
               <p class="mt-2 text-xs leading-relaxed text-ink-muted">{metric.detail}</p>
             </article>
           ))
@@ -44,9 +50,55 @@ const progressPct = Math.round((FUTURE_AMBITION.achievedBaseline / FUTURE_AMBITI
     </div>
   </section>
 
+  <!-- Impact in Action Photography Showcase -->
+  <section class="border-b border-border bg-surface-alt py-16 sm:py-20">
+    <div class="reveal-up mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid items-center gap-10 lg:grid-cols-12">
+        <div class="lg:col-span-6">
+          <div class="overflow-hidden rounded-2xl border border-border bg-white shadow-md">
+            <img
+              src="/images/brand/rsi-certificates-ssession.jpg"
+              alt="RSI students holding Certificates of Excellence alongside mentors and facilitators"
+              width="1008"
+              height="756"
+              loading="lazy"
+              decoding="async"
+              class="aspect-[4/3] w-full object-cover object-center"
+            />
+          </div>
+        </div>
+
+        <div class="lg:col-span-6">
+          <SectionHeading
+            eyebrow="Community Moments"
+            title="Celebrating Student Dedication Alongside Mentors"
+            description="Beyond examination scores, RSI builds supportive learning spaces where tutors, patrons, and facilitators recognise student growth in person."
+          />
+          <p class="mt-4 text-sm leading-relaxed text-ink-muted">
+            From our founding JSS3 Tutorial in Oshodi with approximately 20 students to virtual WAEC sensitisation sessions reaching 134 registered candidates, every milestone reflects steady community mentorship.
+          </p>
+          <div class="mt-6 flex flex-wrap gap-3">
+            <a
+              href="/events/"
+              class="rounded-full bg-royal-600 px-5 py-2.5 text-xs font-bold text-white transition-colors hover:bg-royal-700"
+            >
+              Explore Event Archives →
+            </a>
+            <a
+              href="/gallery/"
+              class="rounded-full border border-border bg-white px-5 py-2.5 text-xs font-bold text-navy-950 transition-colors hover:border-royal-500"
+            >
+              View Media Gallery
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- Future Ambition vs Achieved -->
   <section class="border-b border-border bg-navy-950 py-16 text-white sm:py-20">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="reveal-up mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <div class="grid items-center gap-10 lg:grid-cols-12">
         <div class="lg:col-span-7">
           <span class="inline-flex rounded-full border border-amber-300/40 bg-amber-400/15 px-3 py-1 text-xs font-bold tracking-wider text-amber-200 uppercase">
@@ -64,7 +116,9 @@ const progressPct = Math.round((FUTURE_AMBITION.achievedBaseline / FUTURE_AMBITI
           <div class="flex items-end justify-between">
             <div>
               <p class="text-xs font-bold tracking-wider text-royal-400 uppercase">Current Baseline</p>
-              <p class="mt-1 font-display text-3xl font-extrabold text-white">200+ Students</p>
+              <p class="mt-1 font-display text-3xl font-extrabold text-white">
+                <span data-countup data-count-target="200" data-count-suffix="+" class="tabular-nums">200+</span> Students
+              </p>
             </div>
             <div class="text-right">
               <p class="text-xs font-bold tracking-wider text-amber-300 uppercase">Future Target</p>
@@ -85,10 +139,10 @@ const progressPct = Math.round((FUTURE_AMBITION.achievedBaseline / FUTURE_AMBITI
   </section>
 
   <!-- Next Pathways -->
-  <section class="bg-surface-alt py-16">
+  <section class="bg-white py-16">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <div class="grid gap-6 md:grid-cols-2">
-        <div class="rounded-2xl border border-border bg-white p-7">
+        <div class="card-elevated rounded-2xl border border-border bg-surface-alt p-7">
           <h3 class="font-display text-xl font-bold text-navy-950">Explore Stories &amp; Beneficiaries</h3>
           <p class="mt-2 text-sm text-ink-muted">
             Read about how RSI gathers authentic, consent-verified reflections from students, parents, tutors, and mentors.
@@ -97,7 +151,7 @@ const progressPct = Math.round((FUTURE_AMBITION.achievedBaseline / FUTURE_AMBITI
             Go to Stories →
           </a>
         </div>
-        <div class="rounded-2xl border border-border bg-white p-7">
+        <div class="card-elevated rounded-2xl border border-border bg-surface-alt p-7">
           <h3 class="font-display text-xl font-bold text-navy-950">Help Reach the Next 300 Students</h3>
           <p class="mt-2 text-sm text-ink-muted">
             Volunteer as a tutor or mentor, or support RSI’s tutorials and outreach seminars.

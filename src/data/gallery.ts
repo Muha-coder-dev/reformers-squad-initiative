@@ -17,30 +17,48 @@ export interface GalleryItem {
 
 export const GALLERY_ITEMS: GalleryItem[] = [
   {
-    id: 'gal-8th-seminar-photos',
-    title: 'RSI 8th Edition Seminar — Event Photography',
+    id: 'gal-certificates-session',
+    title: 'Students & Mentors — Certificate of Excellence Session',
     year: '2026',
     category: 'Seminars',
     mediaType: 'Photo Collection',
     caption:
-      'Selected photographs from the 8th Edition Seminar held at M-Solution, Ajao Estate, Lagos for outgoing JSS3 students.',
-    linkedLabel: 'View 8th Edition Seminar',
-    linkedHref: '/events/rsi-8th-edition-seminar-2026/',
-    isPlaceholder: true,
-    consentNote: 'Awaiting curated upload and safeguarding clearance.',
+      'RSI students proudly holding Certificates of Excellence alongside mentors, tutors, and facilitators.',
+    linkedLabel: 'Explore Events',
+    linkedHref: '/events/',
+    isPlaceholder: false,
+    imageUrl: '/images/brand/rsi-certificates-ssession.jpg',
+    imageAlt: 'RSI students holding Certificates of Excellence alongside mentors and facilitators',
+    consentNote: 'Approved RSI community highlight photograph.',
+  },
+  {
+    id: 'gal-anniversary-presentation',
+    title: 'RSI Anniversary & Certificate Presentation',
+    year: '2023',
+    category: 'Seminars',
+    mediaType: 'Photo Collection',
+    caption:
+      'Students, facilitators, and community leaders gathered with Certificates of Participation in front of the Reformers Squad Initiative banner.',
+    linkedLabel: 'Explore About RSI',
+    linkedHref: '/about/',
+    isPlaceholder: false,
+    imageUrl: '/images/brand/rsi-hero-anniversary.jpg',
+    imageAlt:
+      'RSI students, facilitators, and mentors presenting Certificates of Participation in front of the Reformers Squad Initiative banner',
+    consentNote: 'Approved RSI archive photograph.',
   },
   {
     id: 'gal-8th-seminar-flyer',
-    title: 'RSI 8th Edition Seminar — Official Flyer',
+    title: 'RSI 8th Edition Seminar — Official Flyer & Event Album',
     year: '2026',
     category: 'Seminars',
     mediaType: 'Programme Flyer',
     caption:
-      'Official publicity graphic for the Saturday, 8 August 2026 seminar featuring speakers and programme schedule.',
+      'Official publicity graphic and event album for the Saturday, 8 August 2026 seminar (“Purpose Over Pressure: Choosing Your Path Wisely”).',
     linkedLabel: 'View 8th Edition Seminar',
     linkedHref: '/events/rsi-8th-edition-seminar-2026/',
     isPlaceholder: true,
-    consentNote: 'Awaiting approved graphic asset from project owner.',
+    consentNote: 'Awaiting curated flyer & additional photography upload.',
   },
   {
     id: 'gal-waec-2-graphics',

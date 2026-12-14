@@ -1,5 +1,8 @@
 export interface ImpactMetric {
   value: string;
+  numericTarget: number;
+  prefix?: string;
+  suffix?: string;
   label: string;
   detail: string;
   verificationTag: string;
@@ -8,6 +11,8 @@ export interface ImpactMetric {
 export const VERIFIED_METRICS: ImpactMetric[] = [
   {
     value: '200+',
+    numericTarget: 200,
+    suffix: '+',
     label: 'Students Impacted to Date',
     detail:
       'Reported cumulative student reach across RSI tutorials, sensitisation sessions, seminars, and mentorship activities since 2018.',
@@ -15,6 +20,7 @@ export const VERIFIED_METRICS: ImpactMetric[] = [
   },
   {
     value: '134',
+    numericTarget: 134,
     label: 'WAEC Sensitisation 2.0 Registrations',
     detail:
       'Students registered for RSI’s second virtual WAEC Sensitisation seminar across topics including Mathematics, English, CBT orientation, and time management.',
@@ -22,6 +28,7 @@ export const VERIFIED_METRICS: ImpactMetric[] = [
   },
   {
     value: '70',
+    numericTarget: 70,
     label: 'Live Virtual Participants (WAEC 2.0)',
     detail:
       'Attendees who joined the live virtual WAEC Sensitisation 2.0 session in real time.',
@@ -29,6 +36,8 @@ export const VERIFIED_METRICS: ImpactMetric[] = [
   },
   {
     value: '~20',
+    numericTarget: 20,
+    prefix: '~',
     label: 'Inaugural JSS3 Tutorial Cohort',
     detail:
       'Approximate number of students who joined RSI’s very first tutorial programme in Oshodi, Lagos on 28 March 2018.',

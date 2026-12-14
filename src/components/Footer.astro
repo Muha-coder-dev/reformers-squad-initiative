@@ -104,17 +104,35 @@ const currentYear = new Date().getFullYear();
             </a>
           </li>
           <li>
-            <span class="block text-[11px] font-semibold text-slate-400 uppercase">Social Media</span>
-            <div class="mt-2 flex flex-wrap gap-2">
+            <span class="block text-[11px] font-semibold text-slate-400 uppercase">Follow RSI</span>
+            <div class="mt-2.5 flex items-center gap-2.5">
               {
                 SITE.socials.map((social) => (
                   <a
                     href={social.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="rounded-lg border border-white/15 bg-navy-900 px-3 py-1.5 text-xs font-semibold text-slate-200 transition-colors hover:border-royal-400 hover:text-white"
+                    aria-label={`Follow RSI on ${social.name}`}
+                    title={social.name}
+                    class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-navy-900 text-slate-200 transition-all duration-200 hover:-translate-y-0.5 hover:border-royal-400 hover:bg-royal-600 hover:text-white"
                   >
-                    {social.name}
+                    {social.name === 'Facebook' && (
+                      <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M13.5 21v-8.1h2.7l.4-3.1h-3.1V7.8c0-.9.3-1.5 1.6-1.5h1.7V3.5c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.5-4 4.1v2.3H7.7v3.1h2.7V21h3.1z" />
+                      </svg>
+                    )}
+                    {social.name === 'LinkedIn' && (
+                      <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M6.9 8.5a1.9 1.9 0 1 1 0-3.8 1.9 1.9 0 0 1 0 3.8zM5.3 19.5h3.2V10H5.3v9.5zm5.2 0h3.2v-5c0-1.3.2-2.6 1.9-2.6 1.6 0 1.6 1.5 1.6 2.7v4.9h3.2v-5.5c0-2.7-.6-4.7-3.8-4.7-1.5 0-2.6.8-3 1.6h-.1V10h-3v9.5z" />
+                      </svg>
+                    )}
+                    {social.name === 'Instagram' && (
+                      <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <rect x="3" y="3" width="18" height="18" rx="5" />
+                        <circle cx="12" cy="12" r="4" />
+                        <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+                      </svg>
+                    )}
                   </a>
                 ))
               }

@@ -74,12 +74,27 @@ const eventJsonLd = {
           {
             event.verifiedAttendance && event.verifiedAttendance.length > 0 && (
               <div class="grid gap-4 sm:grid-cols-2">
-                {event.verifiedAttendance.map((stat) => (
-                  <div class="rounded-2xl border border-royal-200 bg-royal-50 p-6">
-                    <p class="text-xs font-bold tracking-wider text-royal-700 uppercase">{stat.label}</p>
-                    <p class="mt-2 font-display text-4xl font-extrabold text-navy-950">{stat.value}</p>
-                  </div>
-                ))}
+                {event.verifiedAttendance.map((stat) => {
+                  const match = stat.value.match(/^([~]?)\s*(\d+)(\+?)$/);
+                  return (
+                    <div class="rounded-2xl border border-royal-200 bg-royal-50 p-6">
+                      <p class="text-xs font-bold tracking-wider text-royal-700 uppercase">{stat.label}</p>
+                      {match ? (
+                        <p
+                          data-countup
+                          data-count-target={match[2]}
+                          data-count-prefix={match[1]}
+                          data-count-suffix={match[3]}
+                          class="mt-2 font-display text-4xl font-extrabold text-navy-950 tabular-nums"
+                        >
+                          {stat.value}
+                        </p>
+                      ) : (
+                        <p class="mt-2 font-display text-4xl font-extrabold text-navy-950">{stat.value}</p>
+                      )}
+                    </div>
+                  );
+                })}
               </div>
             )
           }

@@ -62,7 +62,12 @@ const years = ['All Years', ...Array.from(new Set(GALLERY_ITEMS.map((i) => i.yea
               data-gal-item-cat={item.category}
               data-gal-item-year={item.year}
             >
-              <div class="relative aspect-[16/10] w-full overflow-hidden bg-gradient-to-br from-navy-950 via-navy-800 to-royal-700 p-6 text-white">
+              <div
+                class:list={[
+                  'rsi-photo-frame relative w-full overflow-hidden bg-gradient-to-br from-navy-950 via-navy-800 to-royal-700 text-white',
+                  item.imageUrl ? 'aspect-[4/3] sm:aspect-[16/10]' : 'aspect-[4/3] p-6 sm:aspect-[16/10]',
+                ]}
+              >
                 {
                   item.imageUrl ? (
                     <img
@@ -70,7 +75,7 @@ const years = ['All Years', ...Array.from(new Set(GALLERY_ITEMS.map((i) => i.yea
                       alt={item.imageAlt || item.title}
                       loading="lazy"
                       decoding="async"
-                      class="h-full w-full object-cover"
+                      class="h-full w-full object-cover object-[50%_52%]"
                     />
                   ) : (
                     <div class="flex h-full flex-col justify-between">

@@ -50,6 +50,10 @@
     }
   }
 
+  img {
+    max-width: 100%;
+  }
+
   h1,
   h2,
   h3,
@@ -125,4 +129,47 @@
   html.motion-ready .reveal-up.reveal-delay-2 {
     transition-delay: 280ms;
   }
+}
+
+/* Responsive Hero & Full-Width Mobile Photo Framing */
+.rsi-hero-section {
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+  min-height: 540px;
+}
+
+@media (min-width: 640px) {
+  .rsi-hero-section {
+    min-height: 600px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .rsi-hero-section {
+    min-height: 650px;
+  }
+}
+
+.rsi-hero-slide {
+  transition: opacity 900ms ease-in-out;
+  will-change: opacity;
+}
+
+@media (max-width: 639px) {
+  .rsi-hero-slide {
+    object-position: 50% 54% !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rsi-hero-slide {
+    transition: none;
+  }
+}
+
+.rsi-photo-frame {
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
 }

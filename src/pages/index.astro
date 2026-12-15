@@ -50,33 +50,79 @@ const floatingImpactItems: FloatingImpactItem[] = [
     isTarget: true,
   },
 ];
+
+interface HeroSlide {
+  src: string;
+  width: number;
+  height: number;
+  posClass: string;
+  caption: string;
+}
+
+const heroSlides: HeroSlide[] = [
+  {
+    src: '/images/brand/rsi-hero-anniversary.jpg',
+    width: 1280,
+    height: 717,
+    posClass: 'object-[50%_42%]',
+    caption: 'RSI Anniversary & Certificate Presentation',
+  },
+  {
+    src: '/images/brand/rsi-certificates-ssession.jpg',
+    width: 1008,
+    height: 756,
+    posClass: 'object-[50%_48%]',
+    caption: 'Certificate of Excellence & Mentorship Session',
+  },
+  {
+    src: '/images/brand/rsi-annual-seminar-2025.jpg',
+    width: 1280,
+    height: 960,
+    posClass: 'object-[50%_62%]',
+    caption: '2025 Annual RSI Seminar',
+  },
+];
 ---
 
 <BaseLayout
   title={SITE.publicName}
   description="Official website of Reformers Squad Initiative (RSI) — Shaping Minds. Building Leaders. Founded 28 March 2018 in Oshodi, Lagos."
 >
-  <!-- 1. Asymmetric Split Hero with Anniversary Photography Background -->
-  <section class="relative overflow-hidden bg-navy-950 pt-14 pb-24 text-white sm:pt-20 sm:pb-28">
-    <!-- Background Photograph (brightened in CSS; original file untouched) -->
-    <img
-      src="/images/brand/rsi-hero-anniversary.jpg"
-      alt=""
-      aria-hidden="true"
-      width="1600"
-      height="896"
-      fetchpriority="high"
-      decoding="async"
-      class="absolute inset-0 h-full w-full object-cover object-center brightness-110 contrast-105 saturate-[1.05]"
-    />
-    <!-- Directional overlay: deep navy behind headline (left), light tint across centre/right -->
+  <!-- 1. Asymmetric Split Hero with 3-Image Rotating Photography Showcase -->
+  <section class="rsi-hero-section relative bg-navy-950 pt-14 pb-24 text-white sm:pt-20 sm:pb-28">
+    <!-- Rotating Background Photographs (brightened in CSS; source files untouched) -->
+    <div class="absolute inset-0 h-full w-full overflow-hidden" data-hero-rotator>
+      {
+        heroSlides.map((slide, idx) => (
+          <img
+            src={slide.src}
+            alt=""
+            aria-hidden="true"
+            width={slide.width}
+            height={slide.height}
+            fetchpriority={idx === 0 ? 'high' : undefined}
+            loading={idx === 0 ? 'eager' : 'lazy'}
+            decoding="async"
+            data-hero-slide={idx}
+            data-hero-caption={slide.caption}
+            class:list={[
+              'rsi-hero-slide absolute inset-0 h-full w-full object-cover brightness-110 contrast-105 saturate-[1.05]',
+              slide.posClass,
+              idx === 0 ? 'opacity-100' : 'opacity-0',
+            ]}
+          />
+        ))
+      }
+    </div>
+
+    <!-- Balanced directional Deep Navy overlay: crisp text contrast on left, photos shine across centre/right -->
     <div
       aria-hidden="true"
-      class="absolute inset-0 bg-[#071330]/72 sm:bg-[#071330]/60 lg:bg-transparent lg:bg-gradient-to-r lg:from-[#071330]/92 lg:via-[#071330]/50 lg:to-[#071330]/12"
+      class="absolute inset-0 bg-[#071330]/72 sm:bg-[#071330]/58 lg:bg-transparent lg:bg-gradient-to-r lg:from-[#071330]/92 lg:via-[#071330]/52 lg:to-[#071330]/14"
     ></div>
     <div
       aria-hidden="true"
-      class="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#071330]/85 to-transparent"
+      class="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-[#071330]/88 to-transparent"
     ></div>
 
     <div class="relative z-10 mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
@@ -116,6 +162,32 @@ const floatingImpactItems: FloatingImpactItem[] = [
           >
             Read Our Story →
           </a>
+        </div>
+
+        <!-- Subtle Hero Slide Indicators -->
+        <div
+          class="mt-7 inline-flex flex-wrap items-center gap-3 rounded-full border border-white/15 bg-navy-950/65 px-3.5 py-1.5 backdrop-blur-xs"
+          data-hero-controls
+        >
+          <div class="flex items-center gap-1.5" role="group" aria-label="Hero showcase slides">
+            {
+              heroSlides.map((slide, idx) => (
+                <button
+                  type="button"
+                  data-hero-dot={idx}
+                  aria-label={`Show slide ${idx + 1}: ${slide.caption}`}
+                  aria-pressed={idx === 0 ? 'true' : 'false'}
+                  class:list={[
+                    'h-2 rounded-full transition-all duration-300',
+                    idx === 0 ? 'w-6 bg-royal-400' : 'w-2 bg-white/45 hover:bg-white/80',
+                  ]}
+                />
+              ))
+            }
+          </div>
+          <span class="text-xs font-medium text-slate-200" data-hero-label aria-live="off">
+            {heroSlides[0].caption}
+          </span>
         </div>
       </div>
 
@@ -487,3 +559,70 @@ const floatingImpactItems: FloatingImpactItem[] = [
     </div>
   </section>
 </BaseLayout>
+
+<script is:inline>
+  (() => {
+    const slides = Array.from(document.querySelectorAll('[data-hero-slide]'));
+    const dots = Array.from(document.querySelectorAll('[data-hero-dot]'));
+    const labelEl = document.querySelector('[data-hero-label]');
+    const controls = document.querySelector('[data-hero-controls]');
+    if (slides.length <= 1) return;
+
+    let current = 0;
+    let timer = null;
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const showSlide = (idx) => {
+      current = ((idx % slides.length) + slides.length) % slides.length;
+      slides.forEach((img, i) => {
+        const active = i === current;
+        img.classList.toggle('opacity-100', active);
+        img.classList.toggle('opacity-0', !active);
+      });
+      dots.forEach((dot, i) => {
+        const active = i === current;
+        dot.setAttribute('aria-pressed', active ? 'true' : 'false');
+        dot.classList.toggle('w-6', active);
+        dot.classList.toggle('bg-royal-400', active);
+        dot.classList.toggle('w-2', !active);
+        dot.classList.toggle('bg-white/45', !active);
+      });
+      if (labelEl) {
+        labelEl.textContent = slides[current]?.getAttribute('data-hero-caption') || '';
+      }
+    };
+
+    const startAuto = () => {
+      if (prefersReduced || timer !== null) return;
+      timer = window.setInterval(() => showSlide(current + 1), 5500);
+    };
+
+    const stopAuto = () => {
+      if (timer !== null) {
+        window.clearInterval(timer);
+        timer = null;
+      }
+    };
+
+    dots.forEach((dot) => {
+      dot.addEventListener('click', () => {
+        const idx = Number(dot.getAttribute('data-hero-dot') || '0');
+        showSlide(idx);
+        stopAuto();
+        startAuto();
+      });
+    });
+
+    controls?.addEventListener('mouseenter', stopAuto);
+    controls?.addEventListener('mouseleave', startAuto);
+    controls?.addEventListener('focusin', stopAuto);
+    controls?.addEventListener('focusout', startAuto);
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) stopAuto();
+      else startAuto();
+    });
+
+    startAuto();
+  })();
+</script>

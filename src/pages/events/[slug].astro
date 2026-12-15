@@ -58,6 +58,26 @@ const eventJsonLd = {
 
       <div class="grid gap-10 lg:grid-cols-12">
         <div class="space-y-8 lg:col-span-8">
+          <!-- Event Archive Photograph (when available) -->
+          {
+            event.imageUrl && (
+              <figure class="rsi-photo-frame rounded-2xl border border-border bg-white shadow-xs">
+                <img
+                  src={event.imageUrl}
+                  alt={event.imageAlt || event.title}
+                  loading="lazy"
+                  decoding="async"
+                  class="aspect-[4/3] w-full object-cover object-[50%_58%] sm:aspect-[16/10]"
+                />
+                {event.imageAlt && (
+                  <figcaption class="border-t border-border px-5 py-3 text-xs font-medium text-ink-muted">
+                    {event.imageAlt}
+                  </figcaption>
+                )}
+              </figure>
+            )
+          }
+
           <!-- Event Theme Banner -->
           {
             event.theme && (

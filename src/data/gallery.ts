@@ -32,6 +32,22 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     consentNote: 'Approved RSI community highlight photograph.',
   },
   {
+    id: 'gal-annual-seminar-2025',
+    title: '2025 Annual RSI Seminar — Group & Certificates Moment',
+    year: '2025',
+    category: 'Seminars',
+    mediaType: 'Photo Collection',
+    caption:
+      'Students, mentors, and facilitators pictured together with certificates following the 2025 Annual RSI Seminar.',
+    linkedLabel: 'View 2025 Annual Seminar',
+    linkedHref: '/events/rsi-annual-seminar-2025/',
+    isPlaceholder: false,
+    imageUrl: '/images/brand/rsi-annual-seminar-2025.jpg',
+    imageAlt:
+      'Students, mentors, and facilitators holding certificates together at the 2025 Annual RSI Seminar',
+    consentNote: 'Approved 2025 Annual Seminar archive photograph.',
+  },
+  {
     id: 'gal-anniversary-presentation',
     title: 'RSI Anniversary & Certificate Presentation',
     year: '2023',

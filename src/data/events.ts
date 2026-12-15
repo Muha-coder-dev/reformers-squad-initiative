@@ -29,6 +29,8 @@ export interface RsiEvent {
     value: string;
   }[];
   relatedProgrammeSlug: string;
+  imageUrl?: string;
+  imageAlt?: string;
   archiveStatusNote: string;
   featuredOnHome: boolean;
 }
@@ -82,6 +84,25 @@ export const EVENTS: RsiEvent[] = [
     archiveStatusNote:
       'Speaker biography flyers for Hajia Rukoyyah Salaudeen, Mr. Abdulsalam Ridwan, and Mr. Sodiq Badmus—along with event photographs, official flyer, post-event report, and final flyer spelling verification for Mr. Muftau Mojid Adegbumi—are being finalised for the public archive.',
     featuredOnHome: true,
+  },
+  {
+    slug: 'rsi-annual-seminar-2025',
+    title: 'RSI Annual Seminar — 2025',
+    edition: '2025 Annual Edition',
+    dateDisplay: '2025 (Exact date pending archival confirmation)',
+    isoDate: '2025-08-01',
+    status: 'past',
+    format: 'Physical',
+    venueOrPlatform: 'Lagos, Nigeria (Venue details pending archival confirmation)',
+    audience: 'JSS3 outgoing students & Muslim youth',
+    summary:
+      'The 2025 Annual RSI Seminar brought together students, mentors, and facilitators in Lagos to encourage academic excellence, spiritual uprightness, and youth leadership.',
+    imageUrl: '/images/brand/rsi-annual-seminar-2025.jpg',
+    imageAlt: 'Students, mentors, and facilitators holding certificates together at the 2025 Annual RSI Seminar',
+    relatedProgrammeSlug: 'annual-rsi-seminars',
+    archiveStatusNote:
+      'Exact event date, venue address, speaker list, flyer, and post-event report for the 2025 Annual Seminar are currently being compiled from RSI records.',
+    featuredOnHome: false,
   },
   {
     slug: 'waec-sensitisation-2-0',

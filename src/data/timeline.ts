@@ -8,7 +8,7 @@ export interface TimelineMilestone {
 
 export const TIMELINE: TimelineMilestone[] = [
   {
-    dateLabel: '28 March 2018',
+    dateLabel: 'May 8, 2018',
     title: 'RSI Founded in Oshodi, Lagos',
     category: 'Founding & First Programme',
     description:

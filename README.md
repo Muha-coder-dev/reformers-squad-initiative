@@ -4,7 +4,7 @@
 **Public Name:** Reformers Squad Initiative (RSI)  
 **Registration:** CAC registration in progress  
 **Location:** Lagos, Nigeria (roots in Oshodi)  
-**Founded:** 28 March 2018
+**Founded:** May 8, 2018
 
 ---
 

@@ -65,16 +65,19 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: 'gal-8th-seminar-flyer',
-    title: 'RSI 8th Edition Seminar — Official Flyer & Event Album',
+    title: 'RSI 8th Edition Seminar — Official Flyer',
     year: '2026',
     category: 'Seminars',
     mediaType: 'Programme Flyer',
     caption:
-      'Official publicity graphic and event album for the Saturday, 8 August 2026 seminar (“Purpose Over Pressure: Choosing Your Path Wisely”).',
+      'Official flyer for the Saturday, 8 August 2026 seminar themed “The Foundation of Greatness: Character, Faith, & Purpose” (alongside session focus “Purpose Over Pressure: Choosing Your Path Wisely”).',
     linkedLabel: 'View 8th Edition Seminar',
     linkedHref: '/events/rsi-8th-edition-seminar-2026/',
-    isPlaceholder: true,
-    consentNote: 'Awaiting curated flyer & additional photography upload.',
+    isPlaceholder: false,
+    imageUrl: '/images/brand/rsi-8th-edition-flyer.jpg',
+    imageAlt:
+      'Official RSI 8th Edition Seminar flyer — The Foundation of Greatness: Character, Faith, & Purpose',
+    consentNote: 'Approved official RSI 8th Edition Seminar flyer.',
   },
   {
     id: 'gal-waec-2-graphics',
@@ -122,7 +125,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     category: 'Tutorials',
     mediaType: 'Archive Record',
     caption:
-      'Early records and community snapshots from RSI’s inaugural 28 March 2018 JSS3 Tutorial in Oshodi, Lagos (~20 students).',
+      'Early records and community snapshots from RSI’s inaugural May 8, 2018 JSS3 Tutorial in Oshodi, Lagos (~20 students).',
     linkedLabel: 'View Founding Cohort',
     linkedHref: '/events/inaugural-rsi-jss3-tutorial-2018/',
     isPlaceholder: true,

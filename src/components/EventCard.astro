@@ -19,6 +19,7 @@ const modalPayload = JSON.stringify({
   title: event.title,
   edition: event.edition,
   theme: event.theme || '',
+  secondaryThemeNote: event.secondaryThemeNote || '',
   dateDisplay: event.dateDisplay,
   time: event.time || '',
   status: event.status,
@@ -30,6 +31,8 @@ const modalPayload = JSON.stringify({
   chairman: event.chairman || '',
   speakers: event.speakers || [],
   verifiedAttendance: event.verifiedAttendance || [],
+  flyerUrl: event.flyerUrl || '',
+  flyerAlt: event.flyerAlt || '',
   archiveStatusNote: event.archiveStatusNote,
 });
 ---
@@ -41,6 +44,24 @@ const modalPayload = JSON.stringify({
   data-event-format={event.format}
 >
   <div class="h-1 w-full bg-gradient-to-r from-royal-600 via-royal-500 to-navy-900"></div>
+
+  {
+    event.flyerUrl && (
+      <div class="flex items-center justify-center border-b border-border bg-surface-alt p-4">
+        <a href={`/events/${event.slug}/`} class="block overflow-hidden rounded-xl border border-border bg-white shadow-xs">
+          <img
+            src={event.flyerUrl}
+            alt={event.flyerAlt || event.title}
+            width="1026"
+            height="1280"
+            loading="lazy"
+            decoding="async"
+            class="max-h-72 w-auto max-w-full object-contain"
+          />
+        </a>
+      </div>
+    )
+  }
 
   <div class="flex flex-1 flex-col p-6">
     <!-- Crisp Metadata Pills -->

@@ -27,7 +27,7 @@ export const PROGRAMMES: Programme[] = [
     format: 'Physical',
     audience: 'Junior Secondary School 3 (JSS3) students',
     summary:
-      'RSI’s founding academic programme, launched on 28 March 2018 in Oshodi, Lagos with approximately 20 students to build strong academic and moral foundations.',
+      'RSI’s founding academic programme, launched on May 8, 2018 in Oshodi, Lagos with approximately 20 students to build strong academic and moral foundations.',
     overview:
       'The RSI JSS3 Tutorial is where Reformers Squad Initiative began. Designed to address declining academic focus and support holistic youth growth, it brings students together for structured academic coaching paired with character and spiritual encouragement.',
     objectives: [
@@ -42,7 +42,7 @@ export const PROGRAMMES: Programme[] = [
     ],
     relatedEventSlugs: ['inaugural-rsi-jss3-tutorial-2018'],
     outcomesNote:
-      'Started with approximately 20 students in March 2018 and anchored RSI’s ongoing community growth. Detailed cohort records are being compiled.',
+      'Started with approximately 20 students in May 2018 and anchored RSI’s ongoing community growth. Detailed cohort records are being compiled.',
     featuredOnHome: true,
   },
   {

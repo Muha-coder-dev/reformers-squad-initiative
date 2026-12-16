@@ -38,6 +38,16 @@
       <div id="rsi-event-modal-theme-box" class="hidden rounded-xl border border-royal-200 bg-royal-50 p-4">
         <p class="text-[11px] font-bold tracking-wider text-royal-700 uppercase">Event Theme</p>
         <p id="rsi-event-modal-theme" class="mt-1 font-display text-lg font-extrabold text-navy-950"></p>
+        <p id="rsi-event-modal-secondary-theme" class="mt-1.5 hidden text-xs font-medium text-ink-muted"></p>
+      </div>
+
+      <div id="rsi-event-modal-flyer-wrap" class="hidden rounded-xl border border-border bg-surface-alt p-3 text-center">
+        <img
+          id="rsi-event-modal-flyer"
+          src=""
+          alt=""
+          class="mx-auto max-h-[420px] w-auto max-w-full rounded-lg border border-border bg-white object-contain shadow-xs"
+        />
       </div>
 
       <dl class="grid gap-3 rounded-xl border border-border bg-surface-alt p-4 text-xs sm:grid-cols-2">
@@ -112,6 +122,9 @@
     const titleEl = document.getElementById('rsi-event-modal-title');
     const themeBox = document.getElementById('rsi-event-modal-theme-box');
     const themeEl = document.getElementById('rsi-event-modal-theme');
+    const secondaryThemeEl = document.getElementById('rsi-event-modal-secondary-theme');
+    const flyerWrap = document.getElementById('rsi-event-modal-flyer-wrap');
+    const flyerEl = document.getElementById('rsi-event-modal-flyer');
     const dateEl = document.getElementById('rsi-event-modal-date');
     const audienceEl = document.getElementById('rsi-event-modal-audience');
     const venueEl = document.getElementById('rsi-event-modal-venue');
@@ -157,8 +170,27 @@
         if (ev.theme) {
           themeEl.textContent = `“${ev.theme}”`;
           themeBox.classList.remove('hidden');
+          if (secondaryThemeEl) {
+            if (ev.secondaryThemeNote) {
+              secondaryThemeEl.textContent = ev.secondaryThemeNote;
+              secondaryThemeEl.classList.remove('hidden');
+            } else {
+              secondaryThemeEl.classList.add('hidden');
+            }
+          }
         } else {
           themeBox.classList.add('hidden');
+        }
+      }
+
+      if (flyerWrap && flyerEl) {
+        if (ev.flyerUrl) {
+          flyerEl.setAttribute('src', ev.flyerUrl);
+          flyerEl.setAttribute('alt', ev.flyerAlt || ev.title || 'Event flyer');
+          flyerWrap.classList.remove('hidden');
+        } else {
+          flyerEl.setAttribute('src', '');
+          flyerWrap.classList.add('hidden');
         }
       }
 

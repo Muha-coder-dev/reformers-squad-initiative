@@ -40,7 +40,7 @@ export const VERIFIED_METRICS: ImpactMetric[] = [
     prefix: '~',
     label: 'Inaugural JSS3 Tutorial Cohort',
     detail:
-      'Approximate number of students who joined RSI’s very first tutorial programme in Oshodi, Lagos on 28 March 2018.',
+      'Approximate number of students who joined RSI’s very first tutorial programme in Oshodi, Lagos on May 8, 2018.',
     verificationTag: 'Founding Record',
   },
 ];

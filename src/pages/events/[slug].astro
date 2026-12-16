@@ -86,6 +86,9 @@ const eventJsonLd = {
                 <p class="mt-2 font-display text-2xl font-extrabold text-white">
                   “{event.theme}”
                 </p>
+                {event.secondaryThemeNote && (
+                  <p class="mt-2 text-sm text-royal-200">{event.secondaryThemeNote}</p>
+                )}
               </div>
             )
           }
@@ -212,6 +215,25 @@ const eventJsonLd = {
 
         <!-- Event Metadata Sidebar -->
         <aside class="space-y-6 lg:col-span-4">
+          {
+            event.flyerUrl && (
+              <figure class="rsi-photo-frame rounded-2xl border border-border bg-white p-3 shadow-xs">
+                <img
+                  src={event.flyerUrl}
+                  alt={event.flyerAlt || event.title}
+                  width="1026"
+                  height="1280"
+                  loading="lazy"
+                  decoding="async"
+                  class="h-auto w-full rounded-xl object-contain"
+                />
+                <figcaption class="mt-2.5 px-1 text-xs font-semibold text-ink-muted">
+                  Official Event Flyer — {event.edition}
+                </figcaption>
+              </figure>
+            )
+          }
+
           <div class="rounded-2xl border border-border bg-surface-alt p-6">
             <h2 class="font-display text-base font-bold text-navy-950">Event Details</h2>
             <dl class="mt-4 space-y-3.5 text-sm">

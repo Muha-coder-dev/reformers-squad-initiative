@@ -11,14 +11,15 @@ interface Props {
 const {
   people,
   carouselId = 'our-people-carousel',
-  label = 'Founders, Pioneers, Patrons and Mentors',
+  label = 'Executives, Founders, Patrons, Mentors and Members',
 } = Astro.props;
 
 const filterTabs = [
   { id: 'all', label: 'All' },
+  { id: 'leadership', label: 'Executives' },
   { id: 'founders', label: 'Founders & Pioneers' },
   { id: 'patrons', label: 'Patrons & Mentors' },
-  { id: 'leadership', label: 'Executives' },
+  { id: 'volunteers', label: 'Members & Volunteers' },
 ] as const;
 ---
 
@@ -53,7 +54,7 @@ const filterTabs = [
     </div>
 
     <div class="flex items-center justify-between gap-3 sm:justify-end">
-      <p class="text-xs font-medium text-ink-muted" data-carousel-status aria-live="polite">
+      <p class="text-xs font-medium text-ink-muted" data-carousel-status aria-live="off">
         Showing {people.length} confirmed profiles
       </p>
 
@@ -88,37 +89,35 @@ const filterTabs = [
     class="no-scrollbar flex cursor-grab snap-x snap-mandatory gap-5 overflow-x-auto pb-2 select-none active:cursor-grabbing"
   >
     {
-      people.map((person) => (
-        <div
-          data-carousel-slide
-          data-slide-category={person.category}
-          class="w-[86%] shrink-0 snap-start sm:w-[48%] lg:w-[31.8%]"
-        >
-          <PersonCard person={person} isCarouselItem={true} />
-        </div>
-      ))
+      people.map((person) => {
+        const categoriesList = [person.category, ...(person.secondaryCategories || [])].join(',');
+        return (
+          <div
+            data-carousel-slide
+            data-slide-category={person.category}
+            data-slide-categories={categoriesList}
+            class="w-[86%] shrink-0 snap-start sm:w-[48%] lg:w-[31.8%]"
+          >
+            <PersonCard person={person} isCarouselItem={true} />
+          </div>
+        );
+      })
     }
   </div>
 
-  <!-- Clean Empty State (e.g. Executives pending publication) -->
+  <!-- Clean Empty State -->
   <div
     data-carousel-empty
     class="hidden rounded-2xl border border-dashed border-royal-200 bg-surface-alt p-8 text-center"
   >
-    <p class="font-display text-lg font-bold text-navy-950">Executive Leadership Profiles Pending</p>
+    <p class="font-display text-lg font-bold text-navy-950">Profiles Pending Confirmation</p>
     <p class="mx-auto mt-2 max-w-xl text-sm text-ink-muted">
-      Official designations, photographs, and biographies for RSI’s current executive leadership are awaiting confirmation and will appear here once approved.
+      Confirmed profiles for this category will appear here once approved.
     </p>
-    <a
-      href="/our-people/"
-      class="mt-4 inline-flex items-center gap-1.5 rounded-full bg-royal-600 px-5 py-2 text-xs font-bold text-white hover:bg-royal-700"
-    >
-      Explore People Directory →
-    </a>
   </div>
 
-  <!-- Dynamic Pagination Dots -->
-  <div class="mt-6 flex items-center justify-center gap-2" data-carousel-dots role="tablist" aria-label="Carousel slide indicators"></div>
+  <!-- Dynamic Pagination Dots (wraps cleanly on narrow mobile viewports) -->
+  <div class="mt-6 flex flex-wrap items-center justify-center gap-1.5" data-carousel-dots role="tablist" aria-label="Carousel slide indicators"></div>
 </div>
 
 <script is:inline>
@@ -141,6 +140,11 @@ const filterTabs = [
 
       let activeIndex = 0;
       let currentFilter = 'all';
+      let autoTimer = null;
+      let isHoverPaused = false;
+      let isFocusPaused = false;
+      let isTouchPaused = false;
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
       const getVisibleSlides = () =>
         allSlides.filter((s) => !s.classList.contains('hidden'));
@@ -172,7 +176,10 @@ const filterTabs = [
           btn.className = `h-2.5 rounded-full transition-all duration-200 ${
             idx === activeIndex ? 'w-7 bg-royal-600' : 'w-2.5 bg-slate-300 hover:bg-royal-400'
           }`;
-          btn.addEventListener('click', () => scrollToIndex(idx));
+          btn.addEventListener('click', () => {
+            scrollToIndex(idx);
+            restartAuto();
+          });
           dotsWrap.appendChild(btn);
         });
       };
@@ -201,7 +208,7 @@ const filterTabs = [
         renderDots(visibleSlides);
 
         if (statusEl) {
-          statusEl.textContent = `Profile ${activeIndex + 1} of ${visibleSlides.length} · Swipe, arrows, or Left/Right keys`;
+          statusEl.textContent = `Profile ${activeIndex + 1} of ${visibleSlides.length} · Auto-scrolling`;
         }
       };
 
@@ -212,8 +219,43 @@ const filterTabs = [
         const step = getStepWidth(visibleSlides);
         track.scrollTo({
           left: clamped * step,
-          behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+          behavior: prefersReduced ? 'auto' : 'smooth',
         });
+      };
+
+      const advanceAuto = () => {
+        if (prefersReduced || isHoverPaused || isFocusPaused || isTouchPaused || document.hidden) return;
+        const modal = document.getElementById('rsi-profile-modal-backdrop');
+        if (modal && !modal.classList.contains('hidden')) return;
+
+        const visibleSlides = getVisibleSlides();
+        if (visibleSlides.length <= 1) return;
+
+        const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+        if (maxScroll <= 8) return;
+
+        if (track.scrollLeft >= maxScroll - 10) {
+          scrollToIndex(0);
+        } else {
+          scrollToIndex(activeIndex + 1);
+        }
+      };
+
+      const startAuto = () => {
+        if (prefersReduced || autoTimer !== null) return;
+        autoTimer = window.setInterval(advanceAuto, 4200);
+      };
+
+      const stopAuto = () => {
+        if (autoTimer !== null) {
+          window.clearInterval(autoTimer);
+          autoTimer = null;
+        }
+      };
+
+      const restartAuto = () => {
+        stopAuto();
+        startAuto();
       };
 
       filterBtns.forEach((btn) => {
@@ -236,8 +278,8 @@ const filterTabs = [
 
           let matchCount = 0;
           allSlides.forEach((slide) => {
-            const cat = slide.getAttribute('data-slide-category');
-            const show = currentFilter === 'all' || cat === currentFilter;
+            const cats = (slide.getAttribute('data-slide-categories') || slide.getAttribute('data-slide-category') || '').split(',');
+            const show = currentFilter === 'all' || cats.includes(currentFilter);
             slide.classList.toggle('hidden', !show);
             if (show) matchCount += 1;
           });
@@ -249,11 +291,49 @@ const filterTabs = [
           track.scrollLeft = 0;
           activeIndex = 0;
           updateUI();
+          restartAuto();
         });
       });
 
-      prevBtn?.addEventListener('click', () => scrollToIndex(activeIndex - 1));
-      nextBtn?.addEventListener('click', () => scrollToIndex(activeIndex + 1));
+      prevBtn?.addEventListener('click', () => {
+        scrollToIndex(activeIndex - 1);
+        restartAuto();
+      });
+      nextBtn?.addEventListener('click', () => {
+        scrollToIndex(activeIndex + 1);
+        restartAuto();
+      });
+
+      root.addEventListener('mouseenter', () => {
+        isHoverPaused = true;
+      });
+      root.addEventListener('mouseleave', () => {
+        isHoverPaused = false;
+      });
+      root.addEventListener('focusin', () => {
+        isFocusPaused = true;
+      });
+      root.addEventListener('focusout', (e) => {
+        if (!root.contains(e.relatedTarget)) {
+          isFocusPaused = false;
+        }
+      });
+      root.addEventListener(
+        'touchstart',
+        () => {
+          isTouchPaused = true;
+        },
+        { passive: true }
+      );
+      root.addEventListener(
+        'touchend',
+        () => {
+          window.setTimeout(() => {
+            isTouchPaused = false;
+          }, 2500);
+        },
+        { passive: true }
+      );
 
       root.addEventListener('keydown', (e) => {
         const visibleSlides = getVisibleSlides();
@@ -261,15 +341,19 @@ const filterTabs = [
         if (e.key === 'ArrowRight') {
           e.preventDefault();
           scrollToIndex(activeIndex + 1);
+          restartAuto();
         } else if (e.key === 'ArrowLeft') {
           e.preventDefault();
           scrollToIndex(activeIndex - 1);
+          restartAuto();
         } else if (e.key === 'Home') {
           e.preventDefault();
           scrollToIndex(0);
+          restartAuto();
         } else if (e.key === 'End') {
           e.preventDefault();
           scrollToIndex(visibleSlides.length - 1);
+          restartAuto();
         }
       });
 
@@ -316,8 +400,14 @@ const filterTabs = [
         scrollTick = window.setTimeout(updateUI, 40);
       });
 
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) stopAuto();
+        else startAuto();
+      });
+
       window.addEventListener('resize', updateUI);
       updateUI();
+      startAuto();
     });
   })();
 </script>

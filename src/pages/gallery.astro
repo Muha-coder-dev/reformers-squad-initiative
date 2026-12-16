@@ -64,8 +64,12 @@ const years = ['All Years', ...Array.from(new Set(GALLERY_ITEMS.map((i) => i.yea
             >
               <div
                 class:list={[
-                  'rsi-photo-frame relative w-full overflow-hidden bg-gradient-to-br from-navy-950 via-navy-800 to-royal-700 text-white',
-                  item.imageUrl ? 'aspect-[4/3] sm:aspect-[16/10]' : 'aspect-[4/3] p-6 sm:aspect-[16/10]',
+                  'rsi-photo-frame relative w-full overflow-hidden text-white',
+                  item.imageUrl
+                    ? item.mediaType === 'Programme Flyer'
+                      ? 'aspect-[4/3] bg-surface-alt p-2 sm:aspect-[16/10]'
+                      : 'aspect-[4/3] bg-navy-950 sm:aspect-[16/10]'
+                    : 'aspect-[4/3] bg-gradient-to-br from-navy-950 via-navy-800 to-royal-700 p-6 sm:aspect-[16/10]',
                 ]}
               >
                 {
@@ -75,7 +79,12 @@ const years = ['All Years', ...Array.from(new Set(GALLERY_ITEMS.map((i) => i.yea
                       alt={item.imageAlt || item.title}
                       loading="lazy"
                       decoding="async"
-                      class="h-full w-full object-cover object-[50%_52%]"
+                      class:list={[
+                        'h-full w-full',
+                        item.mediaType === 'Programme Flyer'
+                          ? 'object-contain'
+                          : 'object-cover object-[50%_52%]',
+                      ]}
                     />
                   ) : (
                     <div class="flex h-full flex-col justify-between">

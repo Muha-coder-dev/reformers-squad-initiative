@@ -14,7 +14,7 @@ export const SITE = {
   publicName: 'Reformers Squad Initiative',
   shortName: 'RSI',
   tagline: 'Shaping Minds. Building Leaders.',
-  foundedDate: '28 March 2018',
+  foundedDate: 'May 8, 2018',
   locationDisplay: 'Lagos, Nigeria',
   rootsNote: 'Roots in Oshodi, Lagos',
   registrationStatus: 'CAC registration in progress',
@@ -25,7 +25,7 @@ export const SITE = {
   vision:
     'To see dedicated Muslim Youths take the role of leadership in every facet of life, thereby serving as role models to younger generations to come.',
   shortIntro:
-    'Founded in Oshodi, Lagos on 28 March 2018, Reformers Squad Initiative (RSI) equips young students through academic tutorials, examination sensitisation, mentorship, and leadership development.',
+    'Founded in Oshodi, Lagos on May 8, 2018, Reformers Squad Initiative (RSI) equips young students through academic tutorials, examination sensitisation, mentorship, and leadership development.',
   contact: {
     phoneDisplay: '+234 812 782 2799',
     phoneHref: 'tel:+2348127822799',

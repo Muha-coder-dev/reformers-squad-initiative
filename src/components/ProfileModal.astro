@@ -41,21 +41,21 @@
 
     <div class="space-y-5 p-6">
       <div id="rsi-modal-pending-banner" class="hidden rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-xs leading-relaxed text-amber-900">
-        <strong>Profile Update Pending:</strong> Official designation, full biography, and portrait are awaiting confirmation from the RSI team.
+        <strong>Profile Update Pending:</strong> Additional biography or designation details are awaiting confirmation from the RSI team.
       </div>
 
-      <div>
+      <div id="rsi-modal-bio-wrap">
         <h4 class="font-display text-xs font-bold tracking-wider text-royal-600 uppercase">
-          Overview
+          Biography
         </h4>
-        <p id="rsi-modal-bio" class="mt-2 text-[15px] leading-7 text-ink"></p>
+        <p id="rsi-modal-bio" class="mt-2 whitespace-pre-line text-[15px] leading-7 text-ink"></p>
       </div>
 
-      <div>
+      <div id="rsi-modal-contrib-wrap">
         <h4 class="font-display text-xs font-bold tracking-wider text-royal-600 uppercase">
           Contribution to RSI
         </h4>
-        <p id="rsi-modal-contribution" class="mt-2 text-[15px] leading-7 text-ink-muted"></p>
+        <p id="rsi-modal-contribution" class="mt-2 whitespace-pre-line text-[15px] leading-7 text-ink-muted"></p>
       </div>
 
       <div id="rsi-modal-links-wrap" class="hidden">
@@ -90,7 +90,9 @@
     const categoryEl = document.getElementById('rsi-modal-category');
     const nameEl = document.getElementById('rsi-modal-name');
     const roleEl = document.getElementById('rsi-modal-role');
+    const bioWrap = document.getElementById('rsi-modal-bio-wrap');
     const bioEl = document.getElementById('rsi-modal-bio');
+    const contribWrap = document.getElementById('rsi-modal-contrib-wrap');
     const contribEl = document.getElementById('rsi-modal-contribution');
     const pendingBanner = document.getElementById('rsi-modal-pending-banner');
     const linksWrap = document.getElementById('rsi-modal-links-wrap');
@@ -115,8 +117,26 @@
       if (nameEl) nameEl.textContent = data.name || '';
       if (categoryEl) categoryEl.textContent = data.categoryLabel || '';
       if (roleEl) roleEl.textContent = data.roleLabel || '';
-      if (bioEl) bioEl.textContent = data.shortBio || '';
-      if (contribEl) contribEl.textContent = data.contribution || '';
+
+      if (bioWrap && bioEl) {
+        if (data.shortBio && data.shortBio.trim().length > 0) {
+          bioEl.textContent = data.shortBio;
+          bioWrap.classList.remove('hidden');
+        } else {
+          bioEl.textContent = '';
+          bioWrap.classList.add('hidden');
+        }
+      }
+
+      if (contribWrap && contribEl) {
+        if (data.contribution && data.contribution.trim().length > 0) {
+          contribEl.textContent = data.contribution;
+          contribWrap.classList.remove('hidden');
+        } else {
+          contribEl.textContent = '';
+          contribWrap.classList.add('hidden');
+        }
+      }
 
       if (avatarEl) {
         avatarEl.innerHTML = '';
@@ -151,8 +171,8 @@
             a.target = '_blank';
             a.rel = 'noopener noreferrer';
             a.className =
-              'rounded-lg border border-border bg-surface-alt px-3 py-1.5 text-xs font-semibold text-navy-900 hover:border-royal-500 hover:text-royal-600';
-            a.textContent = lnk.label;
+              'rounded-lg border border-border bg-surface-alt px-3.5 py-2 text-xs font-bold text-navy-950 hover:border-royal-500 hover:text-royal-600';
+            a.textContent = `${lnk.label} ↗`;
             linksEl.appendChild(a);
           });
           linksWrap.classList.remove('hidden');

@@ -4,22 +4,25 @@ import PageHero from '@/components/PageHero.astro';
 import PeopleCarousel from '@/components/PeopleCarousel.astro';
 import PersonCard from '@/components/PersonCard.astro';
 import SectionHeading from '@/components/SectionHeading.astro';
-import { PEOPLE, PEOPLE_CATEGORIES } from '@/data/people';
+import { PEOPLE, PEOPLE_CATEGORIES, type PersonCategory } from '@/data/people';
 
-const patrons = PEOPLE.filter((p) => p.category === 'patrons');
-const founders = PEOPLE.filter((p) => p.category === 'founders');
-const leadership = PEOPLE.filter((p) => p.category === 'leadership');
-const volunteers = PEOPLE.filter((p) => p.category === 'volunteers');
+const byCategory = (cat: PersonCategory) =>
+  PEOPLE.filter((p) => p.category === cat || p.secondaryCategories?.includes(cat));
+
+const patrons = byCategory('patrons');
+const leadership = byCategory('leadership');
+const founders = byCategory('founders');
+const volunteers = byCategory('volunteers');
 ---
 
 <BaseLayout
   title="Our People"
-  description="Meet the Patrons & Mentors and Founders & Pioneers of Reformers Squad Initiative (RSI)."
+  description="Meet the Current Executives, Founders & Pioneers, Patrons & Mentors, and Members & Volunteers of Reformers Squad Initiative (RSI)."
 >
   <PageHero
     eyebrow="Our People"
-    title="The Pioneers, Patrons & Mentors Behind RSI"
-    description="A scalable directory honouring our patrons, mentors, and founders, and built to showcase current leadership, tutors, and volunteers as confirmed profiles are supplied."
+    title="The Executives, Pioneers, Patrons & Members Behind RSI"
+    description="Meet the dedicated leaders, founding pioneers, patrons, mentors, and members driving academic excellence, spiritual uprightness, and youth leadership at RSI."
     badgeText={`${PEOPLE.length} Confirmed Profiles`}
   />
 
@@ -30,7 +33,7 @@ const volunteers = PEOPLE.filter((p) => p.category === 'volunteers');
         <SectionHeading
           eyebrow="Featured Carousel"
           title="Browse Confirmed Profiles"
-          description="Filter by leadership group or select any profile card to view their contribution to RSI. Designations, biographies, and portraits will be updated once verified."
+          description="Profiles glide automatically or can be filtered by group. Select any card to read full biographies and contributions."
         />
       </div>
 
@@ -73,12 +76,27 @@ const volunteers = PEOPLE.filter((p) => p.category === 'volunteers');
             <h2 class="mt-2 font-display text-2xl font-extrabold text-navy-950">
               Patrons &amp; Mentors
             </h2>
-            <p class="mt-1 text-sm text-ink-muted">
+            <p class="mt-1 text-base leading-7 text-ink-muted">
               {PEOPLE_CATEGORIES.find((c) => c.id === 'patrons')?.description}
             </p>
           </div>
           <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {patrons.map((person) => <PersonCard person={person} />)}
+          </div>
+        </div>
+
+        <!-- Current Executives -->
+        <div data-people-section="leadership">
+          <div class="mb-6">
+            <h2 class="font-display text-2xl font-extrabold text-navy-950">
+              Current Executives
+            </h2>
+            <p class="mt-1 text-base leading-7 text-ink-muted">
+              {PEOPLE_CATEGORIES.find((c) => c.id === 'leadership')?.description}
+            </p>
+          </div>
+          <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {leadership.map((person) => <PersonCard person={person} />)}
           </div>
         </div>
 
@@ -88,7 +106,7 @@ const volunteers = PEOPLE.filter((p) => p.category === 'volunteers');
             <h2 class="font-display text-2xl font-extrabold text-navy-950">
               Founders &amp; Pioneers
             </h2>
-            <p class="mt-1 text-sm text-ink-muted">
+            <p class="mt-1 text-base leading-7 text-ink-muted">
               {PEOPLE_CATEGORIES.find((c) => c.id === 'founders')?.description}
             </p>
           </div>
@@ -97,58 +115,30 @@ const volunteers = PEOPLE.filter((p) => p.category === 'volunteers');
           </div>
         </div>
 
-        <!-- Current Leadership -->
-        <div data-people-section="leadership">
-          <div class="mb-6">
-            <h2 class="font-display text-2xl font-extrabold text-navy-950">
-              Current Leadership
-            </h2>
-            <p class="mt-1 text-sm text-ink-muted">
-              {PEOPLE_CATEGORIES.find((c) => c.id === 'leadership')?.description}
-            </p>
-          </div>
-          {
-            leadership.length > 0 ? (
-              <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                {leadership.map((person) => <PersonCard person={person} />)}
-              </div>
-            ) : (
-              <div class="rounded-2xl border border-dashed border-royal-200 bg-white p-7 text-sm text-ink-muted">
-                <strong class="text-navy-950">Current Leadership Roster Pending:</strong> Confirmed leadership designations and biographies are being prepared for publication.
-              </div>
-            )
-          }
-        </div>
-
-        <!-- Tutors & Volunteers -->
+        <!-- Members & Volunteers -->
         <div data-people-section="volunteers">
           <div class="mb-6">
             <h2 class="font-display text-2xl font-extrabold text-navy-950">
-              Tutors &amp; Volunteers
+              Members &amp; Volunteers
             </h2>
-            <p class="mt-1 text-sm text-ink-muted">
+            <p class="mt-1 text-base leading-7 text-ink-muted">
               {PEOPLE_CATEGORIES.find((c) => c.id === 'volunteers')?.description}
             </p>
           </div>
-          {
-            volunteers.length > 0 ? (
-              <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                {volunteers.map((person) => <PersonCard person={person} />)}
-              </div>
-            ) : (
-              <div class="flex flex-col items-start justify-between gap-4 rounded-2xl border border-dashed border-royal-200 bg-white p-7 sm:flex-row sm:items-center">
-                <p class="text-sm text-ink-muted">
-                  <strong class="text-navy-950">Tutors &amp; Volunteers Directory Open:</strong> Verified profiles for approved tutors and community volunteers will appear here.
-                </p>
-                <a
-                  href="/get-involved/#volunteer"
-                  class="shrink-0 rounded-full bg-royal-600 px-5 py-2.5 text-xs font-bold text-white hover:bg-royal-700"
-                >
-                  Apply to Volunteer →
-                </a>
-              </div>
-            )
-          }
+          <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {volunteers.map((person) => <PersonCard person={person} />)}
+          </div>
+          <div class="mt-8 flex flex-col items-start justify-between gap-4 rounded-2xl border border-border bg-white p-6 sm:flex-row sm:items-center">
+            <p class="text-sm text-ink-muted">
+              Want to serve as a tutor, mentor, or volunteer with Reformers Squad Initiative?
+            </p>
+            <a
+              href="/get-involved/#volunteer"
+              class="shrink-0 rounded-full bg-royal-600 px-5 py-2.5 text-xs font-bold text-white hover:bg-royal-700"
+            >
+              Apply to Volunteer →
+            </a>
+          </div>
         </div>
       </div>
     </div>

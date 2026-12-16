@@ -13,6 +13,7 @@ export interface RsiEvent {
   title: string;
   edition: string;
   theme?: string;
+  secondaryThemeNote?: string;
   dateDisplay: string;
   isoDate: string;
   time?: string;
@@ -29,6 +30,8 @@ export interface RsiEvent {
     value: string;
   }[];
   relatedProgrammeSlug: string;
+  flyerUrl?: string;
+  flyerAlt?: string;
   imageUrl?: string;
   imageAlt?: string;
   archiveStatusNote: string;
@@ -40,7 +43,8 @@ export const EVENTS: RsiEvent[] = [
     slug: 'rsi-8th-edition-seminar-2026',
     title: 'RSI 8th Edition Seminar — 2026',
     edition: '8th Edition',
-    theme: 'Purpose Over Pressure: Choosing Your Path Wisely',
+    theme: 'The Foundation of Greatness: Character, Faith, & Purpose',
+    secondaryThemeNote: 'Associated session focus: “Purpose Over Pressure: Choosing Your Path Wisely”',
     dateDisplay: 'Saturday, 8 August 2026',
     isoDate: '2026-08-08',
     time: '9:00 AM',
@@ -49,22 +53,32 @@ export const EVENTS: RsiEvent[] = [
     venueOrPlatform: 'M-Solution, Plot 149, Ekundayo Babanji Close, Ajao Estate, Lagos',
     audience: 'JSS3 outgoing students',
     summary:
-      'The 8th Edition of RSI’s flagship annual seminar—themed “Purpose Over Pressure: Choosing Your Path Wisely”—convened outgoing JSS3 students in Lagos under the chairmanship of Mr. Hamzah Thanni with four guest speakers across audit, education, social care, and software engineering.',
+      'The 8th Edition of RSI’s flagship annual seminar—themed “The Foundation of Greatness: Character, Faith, & Purpose”—convened outgoing JSS3 students in Lagos under the chairmanship of Mr. Hamzah Thanni, featuring Keynote Speaker Mr. AbdulMojeed Miftahudeen and four guest speakers.',
+    topics: [
+      'Topic 1: The Next Level Starts Now: Academic Excellence & Career Planning',
+      'Topic 2: The Foundation of Greatness: Character, Faith & Purpose',
+    ],
     chairman: 'Mr. Hamzah Thanni',
     speakers: [
       {
-        name: 'Mr. Muftau Mojid Adegbumi',
+        name: 'Mr. AbdulMojeed Miftahudeen',
+        role: 'Keynote Speaker',
+        roleOrAffiliation: 'Keynote Speaker (as listed on official seminar flyer)',
+        bioPending: true,
+      },
+      {
+        name: 'Mr. Mufutau Mojeed Adewunmi / Mr. Muftau Mojid Adegbumi',
         role: 'Guest Speaker',
         roleOrAffiliation: 'Audit Senior, Deloitte Nigeria',
         bio: "First-class graduate of Mathematics from the University of Ilorin (UNILORIN) and holds a Master's degree in Actuarial Science from the University of Lagos (UNILAG). Currently an Audit Senior at Deloitte Nigeria.",
         sessionFocus:
-          'Spoke to outgoing JSS3 students transitioning into senior secondary school on navigating pressure and choosing their academic and career paths wisely.',
-        spellingNote: 'Verify exact name spelling against official speaker flyer before final publish.',
+          'Spoke to outgoing JSS3 students transitioning into senior secondary school on navigating pressure and choosing their academic and career paths wisely (“Purpose Over Pressure: Choosing Your Path Wisely”).',
+        spellingNote: 'Verify exact name spelling against individual speaker flyer before final publish.',
       },
       {
         name: 'Hajia Rukoyyah Salaudeen',
         role: 'Guest Speaker',
-        roleOrAffiliation: 'Founder, Zenithal International School',
+        roleOrAffiliation: "Founder, Zenithal Int'l Sch",
         bioPending: true,
       },
       {
@@ -76,13 +90,16 @@ export const EVENTS: RsiEvent[] = [
       {
         name: 'Mr. Sodiq Badmus',
         role: 'Guest Speaker',
-        roleOrAffiliation: 'Software Engineer, Proximaforte',
+        roleOrAffiliation: 'Software Engr; Proximaforte',
         bioPending: true,
       },
     ],
     relatedProgrammeSlug: 'annual-rsi-seminars',
+    flyerUrl: '/images/brand/rsi-8th-edition-flyer.jpg',
+    flyerAlt:
+      'Official RSI 8th Edition Seminar flyer — The Foundation of Greatness: Character, Faith, & Purpose (Saturday, 8 August 2026, 9:00 AM, Lagos)',
     archiveStatusNote:
-      'Speaker biography flyers for Hajia Rukoyyah Salaudeen, Mr. Abdulsalam Ridwan, and Mr. Sodiq Badmus—along with event photographs, official flyer, post-event report, and final flyer spelling verification for Mr. Muftau Mojid Adegbumi—are being finalised for the public archive.',
+      'Official 8th Edition Seminar flyer is published in this archive. Individual speaker bio flyers for Mr. AbdulMojeed Miftahudeen, Hajia Rukoyyah Salaudeen, Mr. Abdulsalam Ridwan, and Mr. Sodiq Badmus, plus final name spelling verification for Mr. Mufutau Mojeed Adewunmi / Mr. Muftau Mojid Adegbumi, event photos, and post-event report are being finalised.',
     featuredOnHome: true,
   },
   {
@@ -154,14 +171,14 @@ export const EVENTS: RsiEvent[] = [
     slug: 'inaugural-rsi-jss3-tutorial-2018',
     title: 'Inaugural RSI JSS3 Tutorial',
     edition: 'Founding Cohort',
-    dateDisplay: '28 March 2018',
-    isoDate: '2018-03-28',
+    dateDisplay: 'May 8, 2018',
+    isoDate: '2018-05-08',
     status: 'past',
     format: 'Physical',
     venueOrPlatform: 'Oshodi community, Lagos',
     audience: 'JSS3 students',
     summary:
-      'The founding programme that launched Reformers Squad Initiative (RSI) on 28 March 2018 in Oshodi, Lagos, welcoming an initial cohort of approximately 20 students.',
+      'The founding programme that launched Reformers Squad Initiative (RSI) on May 8, 2018 in Oshodi, Lagos, welcoming an initial cohort of approximately 20 students.',
     verifiedAttendance: [
       { label: 'Initial Students (Approx.)', value: '~20' },
     ],

@@ -72,7 +72,7 @@ export const PEOPLE: Person[] = [
     designationPending: false,
     bioPending: false,
     shortBio:
-      'A Biochemistry student at the University of Ilorin\nA fashion technician, a tutor\nVolunteers for orgs like Sick Kids Hospital Foundation(SKHF), Dynamic Dream Builders(DDBF), and Flow Tribe Foundation, among others\nThrough RSI, contributes to programmes focused on mentoring, educating and enlightening students on academic excellence, moral values and religious values.',
+      'Mubaarakah Aremu is a Biochemistry student at the University of Ilorin, a fashion technician, and an academic tutor. She serves as the Vice-President of the Reformers Squad Initiative (RSI), where she contributes to programmes focused on mentoring, educating, and enlightening students on academic excellence, moral values, and religious uprightness. Beyond RSI, she also volunteers with organisations including the Sick Kids Hospital Foundation (SKHF), Dynamic Dream Builders Foundation (DDBF), and Flow Tribe Foundation.',
     photoUrl: '/images/people/mubaarakah-aremu.jpg',
     featuredInCarousel: true,
   },
@@ -86,7 +86,7 @@ export const PEOPLE: Person[] = [
     designationPending: false,
     bioPending: false,
     shortBio:
-      'Aminat Bukola Oyerinde is an educator, sign language teacher and entrepreneur. She holds an NCE in Biology/Special Education from the Federal College of Education (Special), Oyo, and is currently pursuing a degree in Special Education at Lagos State University (LASU). She is passionate about education, personal development, inclusion and community impact. As the Welfare Director of the Reformers Squad Initiative, she contributes to the welfare and well-being of members through her support, participation and commitment, both physically and through other means. She believes in collective growth, service and making meaningful contributions towards positive change.\n\nShe currently works with Forward Learning Educational and Vocational Limited as a Sign Language Teacher, teaching sign language across various schools in Lagos. She is also the founder of Meenah Ventures, a business dealing in sneakers, footwear, bedding and other lifestyle products.',
+      'Aminat Bukola Oyerinde is an educator, sign language teacher, and entrepreneur. She holds an NCE in Biology/Special Education from the Federal College of Education (Special), Oyo, and is currently pursuing a degree in Special Education at Lagos State University (LASU). Passionate about education, inclusion, and personal development, she serves as the Welfare Director of the Reformers Squad Initiative (RSI), supporting the well-being of members through active participation and dedicated service. She works with Forward Learning Educational and Vocational Limited as a Sign Language Teacher across schools in Lagos and is the founder of Meenah Ventures, a lifestyle brand dealing in footwear, bedding, and related products.',
     photoUrl: '/images/people/aminat-bukola-oyerinde.jpg',
     featuredInCarousel: true,
   },
@@ -99,7 +99,8 @@ export const PEOPLE: Person[] = [
     roleLabel: 'Project Director',
     designationPending: false,
     bioPending: false,
-    shortBio: 'Bachelor of Science, Petroleum and Gas Engineering, University of Lagos',
+    shortBio:
+      "Muhammed Abdulsalam serves as the Project Director of the Reformers Squad Initiative (RSI). He holds a Bachelor of Science degree in Petroleum and Gas Engineering from the University of Lagos and helps drive the planning and execution of the initiative's programmes.",
     photoUrl: '/images/people/muhammed-abdulsalam.jpg',
     links: [
       {
@@ -119,7 +120,7 @@ export const PEOPLE: Person[] = [
     designationPending: false,
     bioPending: false,
     shortBio:
-      'I am a 300-level student of Automobile Technology with a strong professional background in visual communication and branding. Currently, I serve as the Lead Designer at KPMH and a Senior Designer at Ko Normal Creative Agency, where I craft impactful brand identities and creative strategies. As a member of the RSI PR team, I leverage my design expertise to shape the organization’s visual presence, create engaging promotional materials, and elevate our public outreach.',
+      "Opadijo Hudhayfah A is a 300-level student of Automobile Technology with a strong background in visual communication and branding. He serves as the Assistant Project Director and a member of the PR team at the Reformers Squad Initiative (RSI), leveraging his design expertise to shape the organisation's visual presence, promotional materials, and public outreach. Outside RSI, he serves as Lead Designer at KPMH and Senior Designer at Ko Normal Creative Agency, crafting impactful brand identities and creative strategies.",
     photoUrl: '/images/people/opadijo-hudhayfah-a.jpg',
     featuredInCarousel: true,
   },
@@ -133,7 +134,7 @@ export const PEOPLE: Person[] = [
     designationPending: false,
     bioPending: false,
     shortBio:
-      "Fatimah Sulaiman Oziti is a student nurse at the College of Nursing Science, National Orthopaedic Hospital Igbobi, Lagos. She serves as the Treasurer of Reformers Squad Initiative (RSI), where she contributes to the initiative's activities through tutoring, mentoring and supporting the development of JSS 3 students and beyond classes. She is passionate about giving back to society, promoting Islamic values, and helping young students grow academically, morally and socially. Her commitment is driven by a desire to nurture responsible, knowledgeable and well-rounded young individuals.",
+      'Fatimah Sulaiman Oziti is a student nurse at the College of Nursing Science, National Orthopaedic Hospital, Igbobi, Lagos. She serves as the Treasurer of the Reformers Squad Initiative (RSI), where she also contributes through tutoring, mentoring, and supporting the development of JSS 3 and senior students. Passionate about giving back to society and promoting Islamic values, she is committed to nurturing responsible, knowledgeable, and well-rounded young individuals.',
     photoUrl: '/images/people/fatimah-sulaiman-oziti.jpg',
     featuredInCarousel: true,
   },
@@ -147,7 +148,7 @@ export const PEOPLE: Person[] = [
     designationPending: false,
     bioPending: false,
     shortBio:
-      'A Mass Communication graduate with interests in Public Relations, Corporate Communications, and Design.\n\nAmbitious, curious, and passionate about learning, personal growth, and building genuine connections.',
+      'Lateef A. Gbadamosi is a Mass Communication graduate with interests in Public Relations, Corporate Communications, and Design. Ambitious, curious, and passionate about personal growth and building genuine connections, he serves on the Media and Communications team of the Reformers Squad Initiative (RSI).',
     photoUrl: '/images/people/lateef-a-gbadamosi.jpg',
     links: [
       {
@@ -167,8 +168,9 @@ export const PEOPLE: Person[] = [
     categoryLabel: 'Founders & Pioneers',
     roleLabel: 'Co-Founder',
     designationPending: false,
-    bioPending: true,
-    shortBio: '',
+    bioPending: false,
+    shortBio:
+      "Olagunju Sulihat Olajumoke is a Co-Founder of the Reformers Squad Initiative (RSI), helping establish the organisation's vision of shaping young minds toward academic excellence, leadership, and spiritual uprightness.",
     photoUrl: '/images/people/olagunju-sulihat-olajumoke.jpg',
     featuredInCarousel: true,
   },
@@ -184,7 +186,7 @@ export const PEOPLE: Person[] = [
     designationPending: false,
     bioPending: false,
     shortBio:
-      'I am an educator, aspiring data analyst, and project management enthusiast with a passion for learning, personal growth, and making a positive impact. My contribution to Reformers has been profound, as I contribute effortlessly through teaching and educating students in Mathematics while encouraging them to believe in themselves, stay focused, and embrace the possibilities ahead. I am committed to empowering others through knowledge, guidance, and meaningful action.',
+      'Idris Abdul-Hafeez Akanji is an educator, aspiring data analyst, and project management enthusiast with a strong passion for learning, personal growth, and positive community impact. Within the Reformers Squad Initiative (RSI), he contributes extensively by teaching and mentoring students in Mathematics, encouraging them to believe in themselves, stay focused, and embrace future possibilities through knowledge and purposeful action.',
     photoUrl: '/images/people/idris-abdul-hafeez-akanji.jpg',
     links: [
       {
@@ -204,7 +206,7 @@ export const PEOPLE: Person[] = [
     designationPending: false,
     bioPending: false,
     shortBio:
-      "Rahmat Ayotunde Abdul-Salam is a Chemistry graduate of Olabisi Onabanjo University and a Brand Identity Designer passionate about creativity, youth development, and community impact. She is a member of the Reformers Squad Initiative, where she contributes her creative skills towards advancing the organisation's vision.",
+      "Rahmat Ayotunde Abdul-Salam is a Chemistry graduate of Olabisi Onabanjo University and a Brand Identity Designer passionate about creativity, youth development, and community impact. As a member of the Reformers Squad Initiative (RSI), she contributes her creative and design skills toward advancing the organisation's vision.",
     photoUrl: '/images/people/rahmat-ayotunde-abdul-salam.jpg',
     links: [
       {
@@ -224,7 +226,7 @@ export const PEOPLE: Person[] = [
     designationPending: false,
     bioPending: false,
     shortBio:
-      'Jimoh Amidat Omotola is a student of the College of Nursing and a dedicated member of the Reformers Squad Initiative (RSI). I am passionate about impacting and uplifting students through support, encouragement, and positive influence. As a member of RSI, I remain committed to contributing to the growth of the initiative and to the development of fellow students.',
+      'Jimoh Amidat Omotola is a student of the College of Nursing and a dedicated member of the Reformers Squad Initiative (RSI). Passionate about uplifting students through support, encouragement, and positive influence, she remains committed to contributing to the growth of the initiative and the all-round development of fellow students.',
     photoUrl: '/images/people/jimoh-amidat-omotola.jpg',
     featuredInCarousel: true,
   },
@@ -237,7 +239,8 @@ export const PEOPLE: Person[] = [
     roleLabel: 'Member',
     designationPending: false,
     bioPending: false,
-    shortBio: 'A graduate of Olabisi Onabanjo University.\nServes as a member in committee for  programs.',
+    shortBio:
+      "Adeniyi Adeola Aisha is a graduate of Olabisi Onabanjo University and an active member of the Reformers Squad Initiative (RSI), where she serves on the programmes committee to support the planning and delivery of the organisation's youth initiatives.",
     photoUrl: '/images/people/adeniyi-adeola-aisha.jpg',
     featuredInCarousel: true,
   },

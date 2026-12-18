@@ -61,7 +61,28 @@ export const PEOPLE_CATEGORIES: PeopleCategoryInfo[] = [
 ];
 
 export const PEOPLE: Person[] = [
-  // Current Executives (with verified portraits & bios)
+  // Current Executives & Co-Founders (with verified portraits & bios)
+  {
+    id: 'gbadegeshin-muhammed',
+    name: 'Gbadegeshin Muhammed',
+    initials: 'GM',
+    category: 'leadership',
+    secondaryCategories: ['founders'],
+    categoryLabel: 'Co-Founder & Executive',
+    roleLabel: 'Co-Founder & Academic Director',
+    designationPending: false,
+    bioPending: false,
+    shortBio:
+      'Gbadegeshin Muhammed is a nursing student passionate about academic excellence, leadership, and community development. He is a Co-Founder and the Academic Director of the Reformers Squad Initiative (RSI), as well as a former Ameer of MSSN FECOT/CONS. He is also the Founder of Lumen Academy, an initiative dedicated to promoting academic growth and empowering students to achieve their full potential.',
+    photoUrl: '/images/people/gbadegeshin-muhammed.jpg',
+    links: [
+      {
+        label: 'LinkedIn',
+        href: 'https://www.linkedin.com/in/muhammed-gbadegeshin-52712a201',
+      },
+    ],
+    featuredInCarousel: true,
+  },
   {
     id: 'mubaarakah-aremu',
     name: 'Mubaarakah Aremu',
@@ -74,6 +95,40 @@ export const PEOPLE: Person[] = [
     shortBio:
       'Mubaarakah Aremu is a Biochemistry student at the University of Ilorin, a fashion technician, and an academic tutor. She serves as the Vice-President of the Reformers Squad Initiative (RSI), where she contributes to programmes focused on mentoring, educating, and enlightening students on academic excellence, moral values, and religious uprightness. Beyond RSI, she also volunteers with organisations including the Sick Kids Hospital Foundation (SKHF), Dynamic Dream Builders Foundation (DDBF), and Flow Tribe Foundation.',
     photoUrl: '/images/people/mubaarakah-aremu.jpg',
+    featuredInCarousel: true,
+  },
+  {
+    id: 'muhammad-salisu-babatunde',
+    name: 'Muhammad Salisu Babatunde',
+    initials: 'MB',
+    category: 'leadership',
+    categoryLabel: 'Current Executives',
+    roleLabel: 'Secretary',
+    designationPending: false,
+    bioPending: false,
+    shortBio:
+      "Muhammad Salisu Babatunde is an Electrical and Electronics Engineering student at the University of Ilorin with interests spanning technology, innovation, leadership, and community development. As Secretary of the Reformers Squad Initiative (RSI), he drives administrative coordination, documentation, communication, and programme execution in support of the organisation's mission. He has actively coordinated educational initiatives, including chairing the WAEC Sensitisation Seminar 2.0 themed 'The A1 Mindset: From Preparation to Distinction.' Passionate about leveraging technology and purposeful leadership, he is committed to building lasting systems that empower young people.",
+    photoUrl: '/images/people/muhammad-salisu-babatunde.png',
+    links: [
+      {
+        label: 'LinkedIn',
+        href: 'https://www.linkedin.com/in/muhammad-salisu-b0a4422b4',
+      },
+    ],
+    featuredInCarousel: true,
+  },
+  {
+    id: 'ahmed-khalidah-o',
+    name: 'Ahmed Khalidah O.',
+    initials: 'AK',
+    category: 'leadership',
+    categoryLabel: 'Current Executives',
+    roleLabel: 'Assistant Executive Secretary',
+    designationPending: false,
+    bioPending: false,
+    shortBio:
+      'Ahmed Khalidah O. is a nursing student at the College of Nursing Sciences, National Orthopaedic Hospital, Igbobi, Lagos, with a keen interest in healthcare, leadership, and community development. She serves as the Assistant Executive Secretary of the Reformers Squad Initiative (RSI), contributing to organisational coordination and youth-focused programmes. Her interests center on youth empowerment, social impact, and creating opportunities for learning and meaningful change.',
+    photoUrl: '/images/people/ahmed-khalidah-o..jpg',
     featuredInCarousel: true,
   },
   {
@@ -170,7 +225,7 @@ export const PEOPLE: Person[] = [
     designationPending: false,
     bioPending: false,
     shortBio:
-      "Olagunju Sulihat Olajumoke is a Co-Founder of the Reformers Squad Initiative (RSI), helping establish the organisation's vision of shaping young minds toward academic excellence, leadership, and spiritual uprightness.",
+      "Olagunju Sulihat Olajumoke is a Co-Founder of the Reformers Squad Initiative (RSI), a Biochemistry graduate of the University of Lagos (UNILAG), and the Founder of FoodyFingers. She helped establish RSI's vision of guiding young people toward academic excellence, leadership, and spiritual uprightness.",
     photoUrl: '/images/people/olagunju-sulihat-olajumoke.jpg',
     featuredInCarousel: true,
   },
@@ -245,82 +300,18 @@ export const PEOPLE: Person[] = [
     featuredInCarousel: true,
   },
 
-  // Patrons & Mentors (Launch Priority — portraits & bios pending)
-  {
-    id: 'mr-hamzah-thanni',
-    name: 'Mr. Hamzah Thanni',
-    initials: 'HT',
-    category: 'patrons',
-    categoryLabel: 'Patrons & Mentors',
-    roleLabel: 'Patron & Mentor (Chairman, 8th Edition Seminar 2026)',
-    designationPending: true,
-    bioPending: true,
-    shortBio:
-      'Confirmed Patron and Mentor of Reformers Squad Initiative (RSI). Detailed biography and portrait are pending official confirmation.',
-    contribution:
-      'Serves as a Patron & Mentor to RSI and served as Chairman of the Occasion at the RSI 8th Edition Seminar (8 August 2026).',
-    featuredInCarousel: true,
-  },
-  {
-    id: 'mr-abdulhakeem-thanni',
-    name: 'Mr. Abdulhakeem Thanni',
-    initials: 'AT',
-    category: 'patrons',
-    categoryLabel: 'Patrons & Mentors',
-    roleLabel: 'Patron & Mentor',
-    designationPending: true,
-    bioPending: true,
-    shortBio:
-      'Confirmed Patron and Mentor of Reformers Squad Initiative (RSI). Detailed biography and portrait are pending official confirmation.',
-    contribution:
-      'Provides mentorship, advisory guidance, and community encouragement for RSI youth leadership initiatives.',
-    featuredInCarousel: true,
-  },
-
   // Remaining Founders & Pioneers (portraits & bios pending)
   {
-    id: 'gbadegeshin-muhammad',
-    name: 'Gbadegeshin Muhammad',
-    initials: 'GM',
+    id: 'olatunde-zayyad',
+    name: 'Olatunde Zayyad',
+    initials: 'OZ',
     category: 'founders',
-    categoryLabel: 'Founders & Pioneers',
-    roleLabel: 'Founder & Pioneer (Designation pending confirmation)',
-    designationPending: true,
+    secondaryCategories: ['leadership'],
+    categoryLabel: 'Co-Founder & Executive',
+    roleLabel: 'Co-Founder & President',
+    designationPending: false,
     bioPending: true,
-    shortBio:
-      'Confirmed Founder and Pioneer of Reformers Squad Initiative (RSI). Individual designation, full biography, and portrait are awaiting confirmation.',
-    contribution:
-      'Co-pioneered RSI to nurture academic excellence and spiritual uprightness among young Muslim students.',
-    featuredInCarousel: true,
-  },
-  {
-    id: 'zayyad-olatunde',
-    name: 'Zayyad Olatunde',
-    initials: 'ZO',
-    category: 'founders',
-    categoryLabel: 'Founders & Pioneers',
-    roleLabel: 'Founder & Pioneer (Designation pending confirmation)',
-    designationPending: true,
-    bioPending: true,
-    shortBio:
-      'Confirmed Founder and Pioneer of Reformers Squad Initiative (RSI). Individual designation, full biography, and portrait are awaiting confirmation.',
-    contribution:
-      'Contributed to establishing RSI and building its early youth development and tutorial foundation.',
-    featuredInCarousel: true,
-  },
-  {
-    id: 'alarape-muhammad',
-    name: 'Alarape Muhammad',
-    initials: 'AM',
-    category: 'founders',
-    categoryLabel: 'Founders & Pioneers',
-    roleLabel: 'Founder & Pioneer (Designation pending confirmation)',
-    designationPending: true,
-    bioPending: true,
-    shortBio:
-      'Confirmed Founder and Pioneer of Reformers Squad Initiative (RSI). Individual designation, full biography, and portrait are awaiting confirmation.',
-    contribution:
-      'Helped lay the foundation for RSI’s community tutorials, seminars, and student mentorship.',
+    shortBio: '',
     featuredInCarousel: true,
   },
   {
@@ -329,13 +320,86 @@ export const PEOPLE: Person[] = [
     initials: 'ST',
     category: 'founders',
     categoryLabel: 'Founders & Pioneers',
-    roleLabel: 'Founder & Pioneer (Designation pending confirmation)',
+    roleLabel: 'Pioneer (Designation pending confirmation)',
     designationPending: true,
     bioPending: true,
-    shortBio:
-      'Confirmed Founder and Pioneer of Reformers Squad Initiative (RSI). Individual designation, full biography, and portrait are awaiting confirmation.',
+    shortBio: '',
+    featuredInCarousel: true,
+  },
+
+  // Patrons & Mentors (Launch Priority — portraits & bios pending)
+  {
+    id: 'mr-hamzah-thanni',
+    name: 'Mr. Hamzah Thanni',
+    initials: 'HT',
+    category: 'patrons',
+    categoryLabel: 'Patrons & Mentors',
+    roleLabel: 'Patron & Mentor',
+    designationPending: false,
+    bioPending: true,
+    shortBio: '',
     contribution:
-      'Founding pioneer helping shape RSI’s commitment to dedicated Muslim youth leadership.',
+      'Served as Chairman of the Occasion at the RSI 8th Edition Seminar, 2026 (Saturday, 8 August 2026).',
+    featuredInCarousel: true,
+  },
+  {
+    id: 'engr-temim-yusuf',
+    name: 'Engr. Temim Yusuf',
+    initials: 'TY',
+    category: 'patrons',
+    categoryLabel: 'Patrons & Mentors',
+    roleLabel: 'Patron & Mentor',
+    designationPending: false,
+    bioPending: true,
+    shortBio: '',
+    featuredInCarousel: true,
+  },
+  {
+    id: 'engr-idris-akinremi',
+    name: 'Engr. Idris Akinremi',
+    initials: 'IA',
+    category: 'patrons',
+    categoryLabel: 'Patrons & Mentors',
+    roleLabel: 'Patron & Mentor',
+    designationPending: false,
+    bioPending: true,
+    shortBio: '',
+    featuredInCarousel: true,
+  },
+  {
+    id: 'ustadh-abdulhakeem-thanni',
+    name: 'Ustadh AbdulHakeem Thanni',
+    initials: 'AT',
+    category: 'patrons',
+    categoryLabel: 'Patrons & Mentors',
+    roleLabel: 'Patron & Mentor',
+    designationPending: false,
+    bioPending: true,
+    shortBio: '',
+    featuredInCarousel: true,
+  },
+  {
+    id: 'dr-dhikrah-akinremi',
+    name: 'Dr. Dhikrah Akinremi',
+    initials: 'DA',
+    category: 'patrons',
+    categoryLabel: 'Patrons & Mentors',
+    roleLabel: 'Patron & Mentor',
+    designationPending: false,
+    bioPending: true,
+    shortBio: '',
+    featuredInCarousel: true,
+  },
+  {
+    id: 'mrs-kudrah-ogunmuyiwa',
+    name: 'Mrs. Kudrah Ogunmuyiwa (Ummu Yasir)',
+    initials: 'KO',
+    category: 'patrons',
+    categoryLabel: 'Patrons & Mentors',
+    roleLabel: 'Patron & Mentor',
+    designationPending: false,
+    bioPending: true,
+    shortBio: '',
     featuredInCarousel: true,
   },
 ];

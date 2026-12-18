@@ -3,19 +3,20 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageHero from '@/components/PageHero.astro';
 import { GALLERY_ITEMS } from '@/data/gallery';
 
-const categories = ['All', 'Seminars', 'Virtual Outreach', 'Tutorials', 'Excursions'];
+const categories = ['All', 'Annual Seminars', 'Virtual Outreach', 'Tutorials', 'Excursions'];
 const years = ['All Years', ...Array.from(new Set(GALLERY_ITEMS.map((i) => i.year)))];
+const publishedCount = GALLERY_ITEMS.filter((i) => !i.isPlaceholder).length;
 ---
 
 <BaseLayout
   title="Gallery"
-  description="Curated media archive for Reformers Squad Initiative (RSI), organised by programme, event, and year with safeguarding consent controls."
+  description="Curated media archive for Reformers Squad Initiative (RSI), organised by programme, event, and year with full-screen lightbox viewing."
 >
   <PageHero
     eyebrow="Media Archive"
     title="Programmes, Flyers & Event Gallery"
-    description="Structured to showcase approved photographs, flyers, and archive collections by year and event—never exposing private folders or unapproved student photos."
-    badgeText="Google Drive Archive Integration Pending"
+    description="Explore approved flyers and event highlight photographs organised by year and programme category. Click any item to inspect full-screen."
+    badgeText={`${publishedCount} Published Archive Media Items`}
   />
 
   <section class="bg-surface-alt py-14 sm:py-18">
@@ -28,6 +29,7 @@ const years = ['All Years', ...Array.from(new Set(GALLERY_ITEMS.map((i) => i.yea
               <button
                 type="button"
                 data-gal-cat={cat}
+                aria-pressed={idx === 0 ? 'true' : 'false'}
                 class:list={[
                   'rounded-full px-4 py-1.5 text-xs font-bold transition-colors',
                   idx === 0
@@ -41,51 +43,79 @@ const years = ['All Years', ...Array.from(new Set(GALLERY_ITEMS.map((i) => i.yea
           }
         </div>
 
-        <div class="flex items-center gap-2">
-          <label for="gallery-year-select" class="text-xs font-bold text-navy-900">Year:</label>
-          <select
-            id="gallery-year-select"
-            class="rounded-lg border border-border bg-surface-alt px-3 py-1.5 text-xs font-semibold text-navy-900"
-          >
-            {years.map((yr) => <option value={yr}>{yr}</option>)}
-          </select>
+        <div class="flex flex-wrap items-center gap-3">
+          <span id="gallery-count-label" class="text-xs font-semibold text-ink-muted tabular-nums">
+            Showing {GALLERY_ITEMS.length} items
+          </span>
+          <div class="flex items-center gap-2">
+            <label for="gallery-year-select" class="text-xs font-bold text-navy-900">Year:</label>
+            <select
+              id="gallery-year-select"
+              class="rounded-lg border border-border bg-surface-alt px-3 py-1.5 text-xs font-semibold text-navy-900"
+            >
+              {years.map((yr) => <option value={yr}>{yr}</option>)}
+            </select>
+          </div>
         </div>
       </div>
 
       <!-- Gallery Grid -->
-      <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3" id="gallery-grid" data-gallery-items={JSON.stringify(GALLERY_ITEMS)}>
+      <div
+        class="grid gap-4 min-[480px]:grid-cols-2 sm:gap-6 lg:grid-cols-3"
+        id="gallery-grid"
+        data-gallery-items={JSON.stringify(GALLERY_ITEMS)}
+      >
         {
           GALLERY_ITEMS.map((item, idx) => (
             <article
-              class="flex flex-col overflow-hidden rounded-2xl border border-border bg-white shadow-xs transition-all hover:-translate-y-0.5 hover:border-royal-200 hover:shadow-md"
+              class="group flex flex-col overflow-hidden rounded-2xl border border-border bg-white shadow-xs transition-all hover:-translate-y-0.5 hover:border-royal-200 hover:shadow-md"
               data-gal-card
+              data-gal-idx={idx}
               data-gal-item-cat={item.category}
               data-gal-item-year={item.year}
             >
-              <div
+              <button
+                type="button"
+                data-lightbox-open={idx}
+                aria-label={`Inspect ${item.title}`}
                 class:list={[
-                  'rsi-photo-frame relative w-full overflow-hidden text-white',
+                  'rsi-photo-frame relative w-full cursor-pointer overflow-hidden text-left text-white focus:outline-none focus:ring-2 focus:ring-royal-500 focus:ring-inset',
                   item.imageUrl
                     ? item.mediaType === 'Programme Flyer'
-                      ? 'aspect-[4/3] bg-surface-alt p-2 sm:aspect-[16/10]'
-                      : 'aspect-[4/3] bg-navy-950 sm:aspect-[16/10]'
-                    : 'aspect-[4/3] bg-gradient-to-br from-navy-950 via-navy-800 to-royal-700 p-6 sm:aspect-[16/10]',
+                      ? 'aspect-[4/3] bg-surface-alt p-2'
+                      : 'aspect-[4/3] bg-navy-950/5'
+                    : 'aspect-[4/3] bg-gradient-to-br from-navy-950 via-navy-800 to-royal-700 p-6',
                 ]}
               >
                 {
                   item.imageUrl ? (
-                    <img
-                      src={item.imageUrl}
-                      alt={item.imageAlt || item.title}
-                      loading="lazy"
-                      decoding="async"
-                      class:list={[
-                        'h-full w-full',
-                        item.mediaType === 'Programme Flyer'
-                          ? 'object-contain'
-                          : 'object-cover object-[50%_52%]',
-                      ]}
-                    />
+                    <>
+                      <img
+                        src={item.imageUrl}
+                        alt={item.imageAlt || item.title}
+                        loading="lazy"
+                        decoding="async"
+                        class:list={[
+                          'h-full w-full transition-transform duration-300 group-hover:scale-105',
+                          item.mediaType === 'Programme Flyer'
+                            ? 'object-contain'
+                            : 'object-cover object-top',
+                        ]}
+                      />
+                      <span
+                        class="absolute top-2.5 left-2.5 rounded-full bg-navy-950/75 px-2.5 py-0.5 text-[10px] font-bold tracking-wide text-white uppercase backdrop-blur-xs"
+                      >
+                        {item.year}
+                      </span>
+                      <span
+                        class="absolute right-2.5 bottom-2.5 inline-flex h-8 w-8 items-center justify-center rounded-full bg-navy-950/75 text-white opacity-90 shadow-xs backdrop-blur-xs transition-colors group-hover:bg-royal-600"
+                        aria-hidden="true"
+                      >
+                        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+                        </svg>
+                      </span>
+                    </>
                   ) : (
                     <div class="flex h-full flex-col justify-between">
                       <div class="flex items-center justify-between">
@@ -101,12 +131,15 @@ const years = ['All Years', ...Array.from(new Set(GALLERY_ITEMS.map((i) => i.yea
                     </div>
                   )
                 }
-              </div>
+              </button>
 
-              <div class="flex flex-1 flex-col p-6">
-                <h2 class="font-display text-lg font-bold text-navy-950">{item.title}</h2>
-                <p class="mt-2.5 flex-1 text-sm leading-6 text-ink-muted">{item.caption}</p>
-                <p class="mt-3 text-xs font-medium text-amber-800">{item.consentNote}</p>
+              <div class="flex flex-1 flex-col p-5 sm:p-6">
+                <span class="self-start rounded-full bg-royal-50 px-2.5 py-0.5 text-[10px] font-bold tracking-wide text-royal-700 uppercase">
+                  {item.category}
+                </span>
+                <h2 class="mt-2 font-display text-base font-bold text-navy-950 sm:text-lg">{item.title}</h2>
+                <p class="mt-2 flex-1 text-xs leading-6 text-ink-muted sm:text-sm">{item.caption}</p>
+                <p class="mt-3 text-[11px] font-medium text-amber-800">{item.consentNote}</p>
 
                 <div class="mt-4 flex items-center justify-between border-t border-border pt-3">
                   <a href={item.linkedHref} class="text-xs font-bold text-royal-600 hover:underline">
@@ -132,49 +165,88 @@ const years = ['All Years', ...Array.from(new Set(GALLERY_ITEMS.map((i) => i.yea
     </div>
   </section>
 
-  <!-- Accessible Lightbox Modal -->
+  <!-- Accessible Full-Screen Lightbox Modal -->
   <div
     id="rsi-lightbox"
-    class="fixed inset-0 z-50 hidden items-center justify-center bg-navy-950/80 p-4 backdrop-blur-xs"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-navy-950/92 p-3 backdrop-blur-sm sm:p-6"
     role="dialog"
     aria-modal="true"
     aria-labelledby="rsi-lb-title"
   >
-    <div class="w-full max-w-2xl overflow-hidden rounded-2xl border border-navy-700 bg-white shadow-2xl">
-      <div class="flex items-center justify-between bg-navy-950 px-6 py-4 text-white">
-        <div>
-          <span id="rsi-lb-meta" class="text-[11px] font-bold tracking-wider text-royal-400 uppercase"></span>
-          <h3 id="rsi-lb-title" class="font-display text-lg font-bold"></h3>
+    <div class="flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-white/15 bg-navy-950 shadow-2xl">
+      <div class="flex shrink-0 items-start justify-between gap-4 border-b border-white/10 px-4 py-3 text-white sm:px-6 sm:py-4">
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="rsi-lb-meta" class="text-[11px] font-bold tracking-wider text-royal-400 uppercase"></span>
+            <span id="rsi-lb-counter" class="text-xs font-semibold text-slate-300 tabular-nums"></span>
+          </div>
+          <h3 id="rsi-lb-title" class="mt-1 truncate font-display text-sm font-bold text-white sm:text-lg"></h3>
         </div>
         <button
           id="rsi-lb-close"
           type="button"
-          class="rounded-lg border border-navy-700 p-2 text-slate-300 hover:bg-navy-800 hover:text-white"
+          class="shrink-0 rounded-lg border border-white/20 p-2 text-slate-200 transition-colors hover:bg-white/10 hover:text-white"
           aria-label="Close archive preview"
         >
-          ✕
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
         </button>
       </div>
 
-      <div class="p-6">
-        <div
-          id="rsi-lb-media"
-          class="flex aspect-[16/9] items-center justify-center rounded-xl bg-gradient-to-br from-navy-900 to-royal-700 p-8 text-center text-white"
+      <div
+        id="rsi-lb-stage"
+        class="relative flex min-h-0 flex-1 items-center justify-center overflow-hidden bg-black/50 p-3 sm:p-5"
+      >
+        <button
+          id="rsi-lb-prev-float"
+          type="button"
+          class="hidden absolute left-3 top-1/2 -translate-y-1/2 rounded-full border border-white/20 bg-navy-950/80 p-3 text-white shadow-lg backdrop-blur-xs transition-colors hover:bg-royal-600 sm:inline-flex"
+          aria-label="Previous archive item"
         >
-        </div>
-        <p id="rsi-lb-caption" class="mt-4 text-sm leading-relaxed text-ink-muted"></p>
-        <p id="rsi-lb-consent" class="mt-2 text-xs font-semibold text-amber-800"></p>
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+          </svg>
+        </button>
 
-        <div class="mt-6 flex items-center justify-between border-t border-border pt-4">
+        <div id="rsi-lb-media" class="flex h-full max-h-full w-full items-center justify-center overflow-hidden"></div>
+
+        <button
+          id="rsi-lb-next-float"
+          type="button"
+          class="hidden absolute right-3 top-1/2 -translate-y-1/2 rounded-full border border-white/20 bg-navy-950/80 p-3 text-white shadow-lg backdrop-blur-xs transition-colors hover:bg-royal-600 sm:inline-flex"
+          aria-label="Next archive item"
+        >
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="shrink-0 space-y-3 border-t border-white/10 bg-navy-950 px-4 py-3 text-white sm:px-6 sm:py-4">
+        <div class="flex flex-col gap-1">
+          <p id="rsi-lb-caption" class="text-xs leading-relaxed text-slate-300 sm:text-sm"></p>
+          <p id="rsi-lb-consent" class="text-[11px] font-medium text-amber-300"></p>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-3">
           <div class="flex gap-2">
-            <button id="rsi-lb-prev" type="button" class="rounded-lg border border-border px-3 py-1.5 text-xs font-bold text-navy-900 hover:border-royal-500">
+            <button
+              id="rsi-lb-prev"
+              type="button"
+              class="rounded-lg border border-white/20 bg-white/5 px-3.5 py-1.5 text-xs font-bold text-white transition-colors hover:bg-royal-600"
+            >
               ← Previous
             </button>
-            <button id="rsi-lb-next" type="button" class="rounded-lg border border-border px-3 py-1.5 text-xs font-bold text-navy-900 hover:border-royal-500">
+            <button
+              id="rsi-lb-next"
+              type="button"
+              class="rounded-lg border border-white/20 bg-white/5 px-3.5 py-1.5 text-xs font-bold text-white transition-colors hover:bg-royal-600"
+            >
               Next →
             </button>
           </div>
-          <a id="rsi-lb-link" href="/events/" class="text-xs font-bold text-royal-600 hover:underline">
+          <a id="rsi-lb-link" href="/events/" class="text-xs font-bold text-royal-300 hover:text-white hover:underline">
             Open Record →
           </a>
         </div>
@@ -196,9 +268,37 @@ const years = ['All Years', ...Array.from(new Set(GALLERY_ITEMS.map((i) => i.yea
     const yearSelect = document.getElementById('gallery-year-select');
     const cards = Array.from(document.querySelectorAll('[data-gal-card]'));
     const emptyMsg = document.getElementById('gallery-empty-msg');
+    const countLabel = document.getElementById('gallery-count-label');
 
     let currentCat = 'All';
     let currentYear = 'All Years';
+
+    const updateCatButtons = () => {
+      catBtns.forEach((b) => {
+        const active = (b.getAttribute('data-gal-cat') || 'All') === currentCat;
+        b.setAttribute('aria-pressed', active ? 'true' : 'false');
+        b.classList.toggle('bg-royal-600', active);
+        b.classList.toggle('text-white', active);
+        b.classList.toggle('shadow-xs', active);
+        b.classList.toggle('border', !active);
+        b.classList.toggle('border-border', !active);
+        b.classList.toggle('bg-surface-alt', !active);
+        b.classList.toggle('text-navy-900', !active);
+      });
+    };
+
+    const getVisibleIndices = () => {
+      const visible = [];
+      cards.forEach((card) => {
+        const c = card.getAttribute('data-gal-item-cat');
+        const y = card.getAttribute('data-gal-item-year');
+        const show = (currentCat === 'All' || c === currentCat) && (currentYear === 'All Years' || y === currentYear);
+        if (show) {
+          visible.push(Number(card.getAttribute('data-gal-idx') || '0'));
+        }
+      });
+      return visible;
+    };
 
     const applyFilters = () => {
       let visibleCount = 0;
@@ -212,21 +312,29 @@ const years = ['All Years', ...Array.from(new Set(GALLERY_ITEMS.map((i) => i.yea
       if (emptyMsg) {
         emptyMsg.classList.toggle('hidden', visibleCount > 0);
       }
+      if (countLabel) {
+        countLabel.textContent = `Showing ${visibleCount} item${visibleCount === 1 ? '' : 's'}`;
+      }
     };
+
+    // Hydrate initial filters from URL query params (e.g. ?category=Annual+Seminars&year=2026)
+    const params = new URLSearchParams(window.location.search);
+    const paramCat = params.get('category');
+    const paramYear = params.get('year');
+    if (paramCat && catBtns.some((b) => b.getAttribute('data-gal-cat') === paramCat)) {
+      currentCat = paramCat;
+      updateCatButtons();
+    }
+    if (paramYear && yearSelect && Array.from(yearSelect.options).some((o) => o.value === paramYear)) {
+      currentYear = paramYear;
+      yearSelect.value = paramYear;
+    }
+    applyFilters();
 
     catBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
         currentCat = btn.getAttribute('data-gal-cat') || 'All';
-        catBtns.forEach((b) => {
-          const active = b === btn;
-          b.classList.toggle('bg-royal-600', active);
-          b.classList.toggle('text-white', active);
-          b.classList.toggle('shadow-xs', active);
-          b.classList.toggle('border', !active);
-          b.classList.toggle('border-border', !active);
-          b.classList.toggle('bg-surface-alt', !active);
-          b.classList.toggle('text-navy-900', !active);
-        });
+        updateCatButtons();
         applyFilters();
       });
     });
@@ -238,24 +346,36 @@ const years = ['All Years', ...Array.from(new Set(GALLERY_ITEMS.map((i) => i.yea
       });
     }
 
-    // Lightbox logic
+    // Full-screen Lightbox logic
     const lb = document.getElementById('rsi-lightbox');
+    const lbStage = document.getElementById('rsi-lb-stage');
     const lbClose = document.getElementById('rsi-lb-close');
     const lbMeta = document.getElementById('rsi-lb-meta');
+    const lbCounter = document.getElementById('rsi-lb-counter');
     const lbTitle = document.getElementById('rsi-lb-title');
     const lbMedia = document.getElementById('rsi-lb-media');
     const lbCaption = document.getElementById('rsi-lb-caption');
     const lbConsent = document.getElementById('rsi-lb-consent');
     const lbLink = document.getElementById('rsi-lb-link');
-    const lbPrev = document.getElementById('rsi-lb-prev');
-    const lbNext = document.getElementById('rsi-lb-next');
-    let activeIdx = 0;
+    const prevBtns = [
+      document.getElementById('rsi-lb-prev'),
+      document.getElementById('rsi-lb-prev-float'),
+    ].filter(Boolean);
+    const nextBtns = [
+      document.getElementById('rsi-lb-next'),
+      document.getElementById('rsi-lb-next-float'),
+    ].filter(Boolean);
 
-    const renderLightbox = (idx) => {
-      activeIdx = (idx + items.length) % items.length;
-      const item = items[activeIdx];
+    let visibleList = getVisibleIndices();
+    let currentPos = 0;
+    let lastTrigger = null;
+
+    const renderLightbox = () => {
+      const itemIdx = visibleList[currentPos];
+      const item = items[itemIdx];
       if (!item) return;
       if (lbMeta) lbMeta.textContent = `${item.category} · ${item.year} · ${item.mediaType}`;
+      if (lbCounter) lbCounter.textContent = `${currentPos + 1} / ${visibleList.length}`;
       if (lbTitle) lbTitle.textContent = item.title;
       if (lbCaption) lbCaption.textContent = item.caption;
       if (lbConsent) lbConsent.textContent = item.consentNote;
@@ -269,14 +389,21 @@ const years = ['All Years', ...Array.from(new Set(GALLERY_ITEMS.map((i) => i.yea
           const img = document.createElement('img');
           img.src = item.imageUrl;
           img.alt = item.imageAlt || item.title;
-          img.className = 'max-h-full max-w-full rounded-lg object-contain';
+          img.className = 'max-h-[58vh] max-w-full rounded-lg object-contain shadow-2xl sm:max-h-[62vh]';
           lbMedia.appendChild(img);
         } else {
           const box = document.createElement('div');
-          box.innerHTML = `<p class="text-xs font-bold uppercase tracking-wider text-royal-200">${item.mediaType}</p><p class="mt-2 font-display text-xl font-bold">${item.title}</p><p class="mt-2 text-xs text-slate-200">Selected and optimised photos/flyers will be displayed here once curated from RSI’s archive.</p>`;
+          box.className = 'rounded-2xl border border-white/15 bg-gradient-to-br from-navy-900 to-royal-700 p-10 text-center text-white';
+          box.innerHTML = `<p class="text-xs font-bold uppercase tracking-wider text-royal-200">${item.mediaType}</p><p class="mt-2 font-display text-xl font-bold">${item.title}</p><p class="mt-2 max-w-md text-xs text-slate-200">Selected and optimised photos/flyers will be displayed here once curated from RSI’s archive.</p>`;
           lbMedia.appendChild(box);
         }
       }
+    };
+
+    const stepLb = (delta) => {
+      if (!visibleList.length) return;
+      currentPos = (currentPos + delta + visibleList.length) % visibleList.length;
+      renderLightbox();
     };
 
     const closeLb = () => {
@@ -284,12 +411,25 @@ const years = ['All Years', ...Array.from(new Set(GALLERY_ITEMS.map((i) => i.yea
       lb.classList.add('hidden');
       lb.classList.remove('flex');
       document.body.style.overflow = '';
+      if (lastTrigger && typeof lastTrigger.focus === 'function') {
+        lastTrigger.focus();
+      }
+      lastTrigger = null;
     };
 
     document.querySelectorAll('[data-lightbox-open]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const idx = Number(btn.getAttribute('data-lightbox-open') || '0');
-        renderLightbox(idx);
+        lastTrigger = btn;
+        visibleList = getVisibleIndices();
+        const pos = visibleList.indexOf(idx);
+        if (pos === -1) {
+          visibleList = items.map((_, i) => i);
+          currentPos = idx;
+        } else {
+          currentPos = pos;
+        }
+        renderLightbox();
         if (lb) {
           lb.classList.remove('hidden');
           lb.classList.add('flex');
@@ -300,13 +440,28 @@ const years = ['All Years', ...Array.from(new Set(GALLERY_ITEMS.map((i) => i.yea
     });
 
     lbClose?.addEventListener('click', closeLb);
-    lbPrev?.addEventListener('click', () => renderLightbox(activeIdx - 1));
-    lbNext?.addEventListener('click', () => renderLightbox(activeIdx + 1));
+    prevBtns.forEach((b) => b.addEventListener('click', () => stepLb(-1)));
+    nextBtns.forEach((b) => b.addEventListener('click', () => stepLb(1)));
     lb?.addEventListener('click', (e) => {
       if (e.target === lb) closeLb();
     });
+
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && lb && !lb.classList.contains('hidden')) closeLb();
+      if (!lb || lb.classList.contains('hidden')) return;
+      if (e.key === 'Escape') closeLb();
+      else if (e.key === 'ArrowLeft') stepLb(-1);
+      else if (e.key === 'ArrowRight') stepLb(1);
     });
+
+    let touchStartX = null;
+    lbStage?.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0]?.clientX ?? null;
+    }, { passive: true });
+    lbStage?.addEventListener('touchend', (e) => {
+      if (touchStartX === null) return;
+      const dx = (e.changedTouches[0]?.clientX ?? touchStartX) - touchStartX;
+      touchStartX = null;
+      if (Math.abs(dx) > 45) stepLb(dx < 0 ? 1 : -1);
+    }, { passive: true });
   })();
 </script>

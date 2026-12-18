@@ -34,6 +34,8 @@ export interface RsiEvent {
   flyerAlt?: string;
   imageUrl?: string;
   imageAlt?: string;
+  galleryFolder?: string;
+  archiveCategory?: string;
   archiveStatusNote: string;
   featuredOnHome: boolean;
 }
@@ -41,7 +43,7 @@ export interface RsiEvent {
 export const EVENTS: RsiEvent[] = [
   {
     slug: 'rsi-8th-edition-seminar-2026',
-    title: 'RSI 8th Edition Seminar — 2026',
+    title: 'RSI 8th Edition Seminar, 2026',
     edition: '8th Edition',
     theme: 'The Foundation of Greatness: Character, Faith, & Purpose',
     secondaryThemeNote: 'Associated session focus: “Purpose Over Pressure: Choosing Your Path Wisely”',
@@ -97,9 +99,11 @@ export const EVENTS: RsiEvent[] = [
     relatedProgrammeSlug: 'annual-rsi-seminars',
     flyerUrl: '/images/brand/rsi-8th-edition-flyer.jpg',
     flyerAlt:
-      'Official RSI 8th Edition Seminar flyer — The Foundation of Greatness: Character, Faith, & Purpose (Saturday, 8 August 2026, 9:00 AM, Lagos)',
+      'Official RSI 8th Edition Seminar, 2026 flyer — The Foundation of Greatness: Character, Faith, & Purpose (Saturday, 8 August 2026, 9:00 AM, Lagos)',
+    galleryFolder: '2026-8th-edition',
+    archiveCategory: 'Annual Seminars',
     archiveStatusNote:
-      'Official 8th Edition Seminar flyer is published in this archive. Individual speaker bio flyers for Mr. AbdulMojeed Miftahudeen, Hajia Rukoyyah Salaudeen, Mr. Abdulsalam Ridwan, and Mr. Sodiq Badmus, plus final name spelling verification for Mr. Mufutau Mojeed Adewunmi / Mr. Muftau Mojid Adegbumi, event photos, and post-event report are being finalised.',
+      'The official flyer and event highlight photographs for the RSI 8th Edition Seminar, 2026 are published in the Full Archive below. Individual speaker bio flyers for Mr. AbdulMojeed Miftahudeen, Hajia Rukoyyah Salaudeen, Mr. Abdulsalam Ridwan, and Mr. Sodiq Badmus, final name spelling verification for Mr. Mufutau Mojeed Adewunmi / Mr. Muftau Mojid Adegbumi, and the post-event report are being finalised.',
     featuredOnHome: true,
   },
   {

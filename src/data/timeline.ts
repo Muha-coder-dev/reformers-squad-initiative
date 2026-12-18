@@ -33,10 +33,10 @@ export const TIMELINE: TimelineMilestone[] = [
   },
   {
     dateLabel: '8 August 2026',
-    title: 'RSI 8th Edition Seminar',
+    title: 'RSI 8th Edition Seminar, 2026',
     category: 'Annual Flagship',
     description:
-      'Hosted the 8th Edition Seminar at M-Solution, Ajao Estate, Lagos for JSS3 outgoing students, chaired by Mr. Hamzah Thanni with guest speakers from education, social care, and software engineering.',
+      'Hosted the RSI 8th Edition Seminar, 2026 at M-Solution, Ajao Estate, Lagos for JSS3 outgoing students, chaired by Mr. Hamzah Thanni with guest speakers from education, social care, and software engineering.',
     status: 'Verified Milestone',
   },
   {

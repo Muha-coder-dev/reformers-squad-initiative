@@ -1,4 +1,6 @@
-export type GalleryCategory = 'Tutorials' | 'Seminars' | 'Virtual Outreach' | 'Excursions';
+import { getEventGalleryPhotos } from '@/lib/eventMedia';
+
+export type GalleryCategory = 'Tutorials' | 'Annual Seminars' | 'Virtual Outreach' | 'Excursions';
 
 export interface GalleryItem {
   id: string;
@@ -20,7 +22,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     id: 'gal-certificates-session',
     title: 'Students & Mentors — Certificate of Excellence Session',
     year: '2026',
-    category: 'Seminars',
+    category: 'Annual Seminars',
     mediaType: 'Photo Collection',
     caption:
       'RSI students proudly holding Certificates of Excellence alongside mentors, tutors, and facilitators.',
@@ -35,7 +37,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     id: 'gal-annual-seminar-2025',
     title: '2025 Annual RSI Seminar — Group & Certificates Moment',
     year: '2025',
-    category: 'Seminars',
+    category: 'Annual Seminars',
     mediaType: 'Photo Collection',
     caption:
       'Students, mentors, and facilitators pictured together with certificates following the 2025 Annual RSI Seminar.',
@@ -51,7 +53,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     id: 'gal-anniversary-presentation',
     title: 'RSI Anniversary & Certificate Presentation',
     year: '2023',
-    category: 'Seminars',
+    category: 'Annual Seminars',
     mediaType: 'Photo Collection',
     caption:
       'Students, facilitators, and community leaders gathered with Certificates of Participation in front of the Reformers Squad Initiative banner.',
@@ -65,20 +67,35 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: 'gal-8th-seminar-flyer',
-    title: 'RSI 8th Edition Seminar — Official Flyer',
+    title: 'RSI 8th Edition Seminar, 2026 — Official Flyer',
     year: '2026',
-    category: 'Seminars',
+    category: 'Annual Seminars',
     mediaType: 'Programme Flyer',
     caption:
       'Official flyer for the Saturday, 8 August 2026 seminar themed “The Foundation of Greatness: Character, Faith, & Purpose” (alongside session focus “Purpose Over Pressure: Choosing Your Path Wisely”).',
-    linkedLabel: 'View 8th Edition Seminar',
+    linkedLabel: 'View RSI 8th Edition Seminar, 2026',
     linkedHref: '/events/rsi-8th-edition-seminar-2026/',
     isPlaceholder: false,
     imageUrl: '/images/brand/rsi-8th-edition-flyer.jpg',
     imageAlt:
-      'Official RSI 8th Edition Seminar flyer — The Foundation of Greatness: Character, Faith, & Purpose',
-    consentNote: 'Approved official RSI 8th Edition Seminar flyer.',
+      'Official RSI 8th Edition Seminar, 2026 flyer — The Foundation of Greatness: Character, Faith, & Purpose',
+    consentNote: 'Approved official RSI 8th Edition Seminar, 2026 flyer.',
   },
+  ...getEventGalleryPhotos('2026-8th-edition', 'RSI 8th Edition Seminar, 2026').map((photo, idx) => ({
+    id: `gal-8th-seminar-photo-${idx + 1}`,
+    title: `RSI 8th Edition Seminar, 2026 — Highlight Photo ${idx + 1}`,
+    year: '2026',
+    category: 'Annual Seminars' as GalleryCategory,
+    mediaType: 'Photo Collection' as const,
+    caption:
+      'Captured during the RSI 8th Edition Seminar, 2026 (Saturday, 8 August 2026) in Ajao Estate, Lagos.',
+    linkedLabel: 'Full Event Archive',
+    linkedHref: '/events/rsi-8th-edition-seminar-2026/',
+    isPlaceholder: false,
+    imageUrl: photo.url,
+    imageAlt: photo.alt,
+    consentNote: 'Approved RSI 8th Edition Seminar, 2026 archive photograph.',
+  })),
   {
     id: 'gal-waec-2-graphics',
     title: 'WAEC Sensitisation 2.0 — Outreach & Session Highlights',

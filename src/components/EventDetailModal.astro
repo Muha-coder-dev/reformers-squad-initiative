@@ -163,7 +163,15 @@
       if (audienceEl) audienceEl.textContent = ev.audience || '';
       if (venueEl) venueEl.textContent = ev.venueOrPlatform || '';
       if (summaryEl) summaryEl.textContent = ev.summary || '';
-      if (noteEl) noteEl.textContent = ev.archiveStatusNote || '';
+      if (noteEl) {
+        if (ev.archiveStatusNote) {
+          noteEl.textContent = ev.archiveStatusNote;
+          noteEl.classList.remove('hidden');
+        } else {
+          noteEl.textContent = '';
+          noteEl.classList.add('hidden');
+        }
+      }
       if (linkEl) linkEl.setAttribute('href', `/events/${ev.slug}/`);
 
       if (themeBox && themeEl) {
@@ -243,6 +251,21 @@
         speakersEl.innerHTML = '';
         if (Array.isArray(ev.speakers) && ev.speakers.length > 0) {
           ev.speakers.forEach((sp, index) => {
+            const hasDetails = Boolean(sp.bio || sp.sessionFocus);
+            if (!hasDetails) {
+              const card = document.createElement('div');
+              card.className = 'rounded-xl border border-border bg-surface-alt p-3.5';
+              const name = document.createElement('p');
+              name.className = 'font-display text-sm font-bold text-navy-950';
+              name.textContent = sp.name;
+              const aff = document.createElement('p');
+              aff.className = 'text-xs font-medium text-royal-700';
+              aff.textContent = `${sp.role || 'Guest Speaker'} · ${sp.roleOrAffiliation || ''}`;
+              card.append(name, aff);
+              speakersEl.appendChild(card);
+              return;
+            }
+
             const details = document.createElement('details');
             details.className = 'group rounded-xl border border-border bg-surface-alt p-3.5 open:bg-white open:border-royal-300';
             if (index === 0 && sp.bio) details.open = true;
@@ -276,12 +299,6 @@
               pFocus.className = 'rounded-lg bg-royal-50 p-2.5 text-navy-900';
               pFocus.textContent = `Session Focus: ${sp.sessionFocus}`;
               body.appendChild(pFocus);
-            }
-            if (sp.bioPending) {
-              const pPend = document.createElement('p');
-              pPend.className = 'font-medium text-amber-800';
-              pPend.textContent = 'Full speaker biography flyer pending confirmation.';
-              body.appendChild(pPend);
             }
 
             details.append(summary, body);

@@ -36,7 +36,7 @@ export interface RsiEvent {
   imageAlt?: string;
   galleryFolder?: string;
   archiveCategory?: string;
-  archiveStatusNote: string;
+  archiveStatusNote?: string;
   featuredOnHome: boolean;
 }
 
@@ -55,7 +55,7 @@ export const EVENTS: RsiEvent[] = [
     venueOrPlatform: 'M-Solution, Plot 149, Ekundayo Babanji Close, Ajao Estate, Lagos',
     audience: 'JSS3 outgoing students',
     summary:
-      'The 8th Edition of RSI’s flagship annual seminar—themed “The Foundation of Greatness: Character, Faith, & Purpose”—convened outgoing JSS3 students in Lagos under the chairmanship of Mr. Hamzah Thanni, featuring Keynote Speaker Mr. AbdulMojeed Miftahudeen and four guest speakers.',
+      'The 8th Edition of RSI’s flagship annual seminar—themed “The Foundation of Greatness: Character, Faith, & Purpose”—convened outgoing JSS3 students in Lagos under the chairmanship of Mr. Hamzah Thanni, featuring Keynote Speaker Mr. Abdulmajeed Miftahudeen and three guest speakers.',
     topics: [
       'Topic 1: The Next Level Starts Now: Academic Excellence & Career Planning',
       'Topic 2: The Foundation of Greatness: Character, Faith & Purpose',
@@ -63,37 +63,27 @@ export const EVENTS: RsiEvent[] = [
     chairman: 'Mr. Hamzah Thanni',
     speakers: [
       {
-        name: 'Mr. AbdulMojeed Miftahudeen',
+        name: 'Mr. Abdulmajeed Miftahudeen',
         role: 'Keynote Speaker',
-        roleOrAffiliation: 'Keynote Speaker (as listed on official seminar flyer)',
-        bioPending: true,
-      },
-      {
-        name: 'Mr. Mufutau Mojeed Adewunmi / Mr. Muftau Mojid Adegbumi',
-        role: 'Guest Speaker',
         roleOrAffiliation: 'Audit Senior, Deloitte Nigeria',
         bio: "First-class graduate of Mathematics from the University of Ilorin (UNILORIN) and holds a Master's degree in Actuarial Science from the University of Lagos (UNILAG). Currently an Audit Senior at Deloitte Nigeria.",
         sessionFocus:
           'Spoke to outgoing JSS3 students transitioning into senior secondary school on navigating pressure and choosing their academic and career paths wisely (“Purpose Over Pressure: Choosing Your Path Wisely”).',
-        spellingNote: 'Verify exact name spelling against individual speaker flyer before final publish.',
       },
       {
         name: 'Hajia Rukoyyah Salaudeen',
         role: 'Guest Speaker',
         roleOrAffiliation: "Founder, Zenithal Int'l Sch",
-        bioPending: true,
       },
       {
         name: 'Mr. Abdulsalam Ridwan',
         role: 'Guest Speaker',
         roleOrAffiliation: 'Founder, AJON Care',
-        bioPending: true,
       },
       {
         name: 'Mr. Sodiq Badmus',
         role: 'Guest Speaker',
         roleOrAffiliation: 'Software Engr; Proximaforte',
-        bioPending: true,
       },
     ],
     relatedProgrammeSlug: 'annual-rsi-seminars',
@@ -102,8 +92,6 @@ export const EVENTS: RsiEvent[] = [
       'Official RSI 8th Edition Seminar, 2026 flyer — The Foundation of Greatness: Character, Faith, & Purpose (Saturday, 8 August 2026, 9:00 AM, Lagos)',
     galleryFolder: '2026-8th-edition',
     archiveCategory: 'Annual Seminars',
-    archiveStatusNote:
-      'The official flyer and event highlight photographs for the RSI 8th Edition Seminar, 2026 are published in the Full Archive below. Individual speaker bio flyers for Mr. AbdulMojeed Miftahudeen, Hajia Rukoyyah Salaudeen, Mr. Abdulsalam Ridwan, and Mr. Sodiq Badmus, final name spelling verification for Mr. Mufutau Mojeed Adewunmi / Mr. Muftau Mojid Adegbumi, and the post-event report are being finalised.',
     featuredOnHome: true,
   },
   {

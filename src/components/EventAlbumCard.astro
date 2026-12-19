@@ -1,0 +1,199 @@
+---
+import type { AlbumSlide } from '@/lib/eventMedia';
+
+interface Props {
+  id: string;
+  title: string;
+  year: string;
+  category: string;
+  caption?: string;
+  linkedLabel?: string;
+  linkedHref?: string;
+  slides: AlbumSlide[];
+  isPlaceholder?: boolean;
+  headingLevel?: 'h2' | 'h3';
+}
+
+const {
+  id,
+  title,
+  year,
+  category,
+  caption = '',
+  linkedLabel = '',
+  linkedHref = '',
+  slides,
+  isPlaceholder = false,
+  headingLevel = 'h2',
+} = Astro.props;
+
+const HeadingTag = headingLevel;
+const hasSlides = slides.length > 0 && !isPlaceholder;
+const hasMultiple = slides.length > 1;
+const firstSlide = hasSlides ? slides[0] : undefined;
+---
+
+<article
+  class="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-white shadow-xs transition-all hover:border-royal-300 hover:shadow-lg hover:shadow-navy-950/5"
+  data-album-card
+  data-album-id={id}
+  data-album-title={title}
+  data-album-year={year}
+  data-album-cat={category}
+  data-album-href={linkedHref}
+  data-album-link-label={linkedLabel}
+  data-album-slides={JSON.stringify(slides)}
+>
+  {
+    hasSlides && firstSlide ? (
+      <div
+        class:list={[
+          'relative aspect-[4/3] w-full overflow-hidden',
+          firstSlide.isFlyer ? 'bg-surface-alt' : 'bg-navy-950/5',
+        ]}
+        data-album-stage
+      >
+        <!-- Clickable Dual-Layer Crossfade Surface -->
+        <button
+          type="button"
+          data-album-open-lightbox
+          aria-label={`Inspect ${title}`}
+          class="relative block h-full w-full cursor-pointer overflow-hidden text-left focus:outline-none focus:ring-2 focus:ring-royal-500 focus:ring-inset"
+        >
+          <img
+            data-album-layer-a
+            src={firstSlide.url}
+            alt={firstSlide.alt || title}
+            loading="lazy"
+            decoding="async"
+            class:list={[
+              'absolute inset-0 h-full w-full opacity-100 transition-opacity duration-500 ease-out',
+              firstSlide.isFlyer
+                ? 'bg-surface-alt object-contain p-2'
+                : 'bg-navy-950/5 object-cover object-top',
+            ]}
+          />
+          <img
+            data-album-layer-b
+            src=""
+            alt=""
+            aria-hidden="true"
+            decoding="async"
+            class="pointer-events-none absolute inset-0 h-full w-full bg-navy-950/5 object-cover object-top opacity-0 transition-opacity duration-500 ease-out"
+          />
+        </button>
+
+        <!-- Clean Top-Left Year Pill -->
+        <span class="pointer-events-none absolute top-3 left-3 rounded-full bg-navy-950/75 px-3 py-1 text-[11px] font-bold tracking-wide text-white backdrop-blur-xs">
+          {year}
+        </span>
+
+        <!-- Overlaid Left / Right Manual Navigation Arrows -->
+        {hasMultiple && (
+          <>
+            <button
+              type="button"
+              data-album-prev
+              aria-label={`Previous photo in ${title}`}
+              class="absolute top-1/2 left-2.5 z-10 inline-flex h-9 w-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white/25 bg-navy-950/75 text-white shadow-md backdrop-blur-xs transition-all hover:scale-105 hover:bg-royal-600 focus:outline-none focus:ring-2 focus:ring-royal-400 sm:left-3 sm:h-10 sm:w-10"
+            >
+              <svg class="h-4 w-4 sm:h-5 sm:w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+              </svg>
+            </button>
+            <button
+              type="button"
+              data-album-next
+              aria-label={`Next photo in ${title}`}
+              class="absolute top-1/2 right-2.5 z-10 inline-flex h-9 w-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white/25 bg-navy-950/75 text-white shadow-md backdrop-blur-xs transition-all hover:scale-105 hover:bg-royal-600 focus:outline-none focus:ring-2 focus:ring-royal-400 sm:right-3 sm:h-10 sm:w-10"
+            >
+              <svg class="h-4 w-4 sm:h-5 sm:w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+          </>
+        )}
+
+        <!-- Subtle Expand Hint (Bottom-Left) -->
+        <span
+          class="pointer-events-none absolute bottom-3 left-3 inline-flex h-8 w-8 items-center justify-center rounded-full bg-navy-950/70 text-white shadow-xs backdrop-blur-xs transition-colors group-hover:bg-royal-600"
+          aria-hidden="true"
+        >
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+          </svg>
+        </span>
+
+        <!-- Subtle Counter Indicator (Bottom-Right) -->
+        {hasMultiple && (
+          <span
+            data-album-counter
+            aria-live="polite"
+            class="pointer-events-none absolute right-3 bottom-3 rounded-full bg-navy-950/80 px-3 py-1 text-[11px] font-bold tracking-wide text-white tabular-nums backdrop-blur-xs"
+          >
+            1 / {slides.length}
+          </span>
+        )}
+      </div>
+    ) : (
+      <div class="relative aspect-[4/3] w-full overflow-hidden bg-gradient-to-br from-navy-950 via-navy-800 to-royal-700 p-6 text-white">
+        <div class="flex h-full flex-col justify-between">
+          <div class="flex items-center justify-between">
+            <span class="rounded-full bg-royal-600/35 px-3 py-1 text-[11px] font-bold text-royal-200 uppercase">
+              {category}
+            </span>
+            <span class="text-xs font-bold text-slate-300">{year}</span>
+          </div>
+          <div>
+            <p class="font-display text-xl font-extrabold text-white">{title}</p>
+            <p class="mt-1.5 text-xs text-royal-200">Curated media upload pending</p>
+          </div>
+        </div>
+      </div>
+    )
+  }
+
+  <div class="flex flex-1 flex-col p-6">
+    <span class="self-start rounded-full bg-royal-50 px-3 py-0.5 text-[11px] font-bold tracking-wide text-royal-700 uppercase">
+      {category}
+    </span>
+
+    <HeadingTag class="mt-3 font-display text-xl font-extrabold text-navy-950 sm:text-2xl">
+      {title}
+    </HeadingTag>
+
+    {
+      caption && (
+        <p class="mt-2.5 flex-1 text-sm leading-6 text-ink-muted sm:text-[15px] sm:leading-7">
+          {caption}
+        </p>
+      )
+    }
+
+    <div class="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4">
+      {
+        linkedHref && linkedLabel ? (
+          <a href={linkedHref} class="text-xs font-bold text-royal-600 transition-colors hover:text-royal-700 hover:underline">
+            {linkedLabel} →
+          </a>
+        ) : (
+          <span class="text-xs font-medium text-ink-muted">
+            {hasMultiple ? `${slides.length} items` : hasSlides ? '1 item' : year}
+          </span>
+        )
+      }
+
+      {
+        hasSlides && (
+          <button
+            type="button"
+            data-album-open-lightbox
+            class="cursor-pointer rounded-full bg-surface-alt px-4 py-1.5 text-xs font-bold text-navy-950 transition-colors hover:bg-royal-600 hover:text-white"
+          >
+            Inspect
+          </button>
+        )
+      }
+    </div>
+  </div>
+</article>

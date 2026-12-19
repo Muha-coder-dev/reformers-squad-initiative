@@ -1,0 +1,342 @@
+---
+interface StoryMoment {
+  src: string;
+  alt: string;
+  caption: string;
+}
+
+const STORY_MOMENTS: StoryMoment[] = [
+  {
+    src: '/images/brand/rsi-hero-anniversary.jpg',
+    alt: 'Students, facilitators, and mentors presenting Certificates of Participation in front of the RSI banner',
+    caption: 'Anniversary certificate presentation with students and mentors',
+  },
+  {
+    src: '/images/brand/rsi-annual-seminar-2025.jpg',
+    alt: 'Students, mentors, and facilitators gathered with certificates at the 2025 Annual RSI Seminar',
+    caption: '2025 Annual RSI Seminar — celebrating student achievement',
+  },
+  {
+    src: '/images/brand/rsi-certificates-ssession.jpg',
+    alt: 'RSI students holding Certificates of Excellence alongside mentors and facilitators',
+    caption: 'Students holding Certificates of Excellence with facilitators',
+  },
+  {
+    src: '/images/events/2026-8th-edition/seminar-2026-2.jpg',
+    alt: 'Interactive mentorship session with JSS3 students at the RSI 8th Edition Seminar, 2026',
+    caption: 'Interactive session with JSS3 students at the 8th Edition Seminar',
+  },
+  {
+    src: '/images/events/2026-funfair/funfair-2026-6.jpg',
+    alt: 'RSI students and mentors smiling together by the Lagos waterfront during the 2026 Funfair',
+    caption: 'RSI 2026 Funfair & JSS3 Hangout by the Lagos waterfront',
+  },
+  {
+    src: '/images/events/2026-funfair/funfair-2026-9.jpg',
+    alt: 'Outdoor mentorship circle under the trees during the RSI 2026 Funfair',
+    caption: 'Outdoor mentorship circle during the RSI 2026 Funfair',
+  },
+];
+---
+
+<section
+  class="border-b border-border bg-surface-alt py-12 sm:py-16"
+  aria-labelledby="story-moments-heading"
+  data-story-carousel
+>
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <!-- Header Bar -->
+    <div class="mb-6 flex flex-col gap-4 sm:mb-8 sm:flex-row sm:items-end sm:justify-between">
+      <div>
+        <p class="text-xs font-semibold tracking-[0.14em] text-royal-600 uppercase">
+          Our Story in Moments
+        </p>
+        <h2
+          id="story-moments-heading"
+          class="mt-1.5 font-display text-2xl font-extrabold tracking-tight text-navy-950 sm:text-3xl"
+        >
+          Snapshots From RSI’s Journey
+        </h2>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <a
+          href="/gallery/"
+          class="text-xs font-semibold text-royal-600 transition-colors hover:text-royal-700 hover:underline sm:mr-2"
+        >
+          View Gallery →
+        </a>
+
+        <div class="hidden items-center gap-2 sm:flex">
+          <button
+            type="button"
+            data-story-prev
+            aria-label="Previous story moment"
+            class="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-border bg-white text-navy-950 shadow-xs transition-all hover:border-royal-500 hover:bg-royal-600 hover:text-white focus:outline-none focus:ring-2 focus:ring-royal-500"
+          >
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+            </svg>
+          </button>
+          <button
+            type="button"
+            data-story-next
+            aria-label="Next story moment"
+            class="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-border bg-white text-navy-950 shadow-xs transition-all hover:border-royal-500 hover:bg-royal-600 hover:text-white focus:outline-none focus:ring-2 focus:ring-royal-500"
+          >
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Horizontal Scroll-Snap Track -->
+    <div
+      data-story-track
+      class="no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth pb-2"
+      tabindex="0"
+      aria-label="RSI story photo carousel"
+    >
+      {
+        STORY_MOMENTS.map((moment, idx) => (
+          <figure
+            data-story-slide
+            class="group relative aspect-[16/10] w-[84%] shrink-0 snap-start overflow-hidden rounded-2xl border border-border bg-navy-950 shadow-sm sm:w-[calc(50%-0.5rem)] lg:w-[calc(33.333%-0.667rem)]"
+          >
+            <img
+              src={moment.src}
+              alt={moment.alt}
+              loading={idx < 3 ? 'eager' : 'lazy'}
+              decoding="async"
+              class="h-full w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-105"
+            />
+            <div
+              class="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-navy-950/90 via-navy-950/35 to-transparent"
+              aria-hidden="true"
+            />
+            <figcaption class="absolute inset-x-0 bottom-0 px-4 py-3.5 sm:px-5 sm:py-4">
+              <p class="truncate text-xs font-semibold text-white sm:text-sm">
+                {moment.caption}
+              </p>
+            </figcaption>
+          </figure>
+        ))
+      }
+    </div>
+
+    <!-- Pagination Dots -->
+    <div class="mt-5 flex items-center justify-center gap-2" role="group" aria-label="Story carousel slides">
+      {
+        STORY_MOMENTS.map((_, idx) => (
+          <button
+            type="button"
+            data-story-dot={idx}
+            aria-label={`Go to story moment ${idx + 1}`}
+            aria-current={idx === 0 ? 'true' : 'false'}
+            class:list={[
+              'h-2 cursor-pointer rounded-full transition-all duration-300',
+              idx === 0 ? 'w-6 bg-royal-600' : 'w-2 bg-navy-950/20 hover:bg-royal-400',
+            ]}
+          />
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  (() => {
+    const root = document.querySelector('[data-story-carousel]');
+    if (!root) return;
+
+    const track = root.querySelector('[data-story-track]');
+    const slides = Array.from(root.querySelectorAll('[data-story-slide]'));
+    const prevBtn = root.querySelector('[data-story-prev]');
+    const nextBtn = root.querySelector('[data-story-next]');
+    const dots = Array.from(root.querySelectorAll('[data-story-dot]'));
+    if (!track || slides.length <= 1) return;
+
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const INTERVAL_MS = 4500;
+    let isPaused = false;
+    let timerId = null;
+    let resumeTimeoutId = null;
+    let scrollTicking = false;
+
+    const getStepSize = () => {
+      const first = slides[0];
+      const second = slides[1];
+      if (!first) return track.clientWidth;
+      if (second) {
+        const diff = second.offsetLeft - first.offsetLeft;
+        if (diff > 0) return diff;
+      }
+      return first.getBoundingClientRect().width + 16;
+    };
+
+    const getMaxScroll = () => Math.max(0, track.scrollWidth - track.clientWidth);
+
+    const setActiveDot = (idx) => {
+      const safeIdx = Math.max(0, Math.min(slides.length - 1, idx));
+      dots.forEach((dot, i) => {
+        const active = i === safeIdx;
+        dot.setAttribute('aria-current', active ? 'true' : 'false');
+        dot.classList.toggle('w-6', active);
+        dot.classList.toggle('bg-royal-600', active);
+        dot.classList.toggle('w-2', !active);
+        dot.classList.toggle('bg-navy-950/20', !active);
+      });
+    };
+
+    const scrollToSlide = (idx) => {
+      const targetIdx = ((idx % slides.length) + slides.length) % slides.length;
+      const slide = slides[targetIdx];
+      if (!slide) return;
+      const maxScroll = getMaxScroll();
+      const targetLeft = Math.min(maxScroll, Math.max(0, slide.offsetLeft - slides[0].offsetLeft));
+      track.scrollTo({
+        left: targetLeft,
+        behavior: prefersReducedMotion ? 'auto' : 'smooth',
+      });
+      setActiveDot(targetIdx);
+    };
+
+    const advance = () => {
+      const maxScroll = getMaxScroll();
+      if (maxScroll <= 2) return;
+      if (track.scrollLeft >= maxScroll - 8) {
+        scrollToSlide(0);
+      } else {
+        const nextLeft = Math.min(maxScroll, track.scrollLeft + getStepSize());
+        track.scrollTo({
+          left: nextLeft,
+          behavior: prefersReducedMotion ? 'auto' : 'smooth',
+        });
+        const approxIdx = Math.round(nextLeft / Math.max(1, getStepSize()));
+        setActiveDot(approxIdx);
+      }
+    };
+
+    const stopTimer = () => {
+      if (timerId !== null) {
+        window.clearInterval(timerId);
+        timerId = null;
+      }
+    };
+
+    const startTimer = () => {
+      stopTimer();
+      if (prefersReducedMotion || isPaused || document.hidden) return;
+      timerId = window.setInterval(advance, INTERVAL_MS);
+    };
+
+    const pauseTemporarily = (delayMs = 3000) => {
+      stopTimer();
+      if (resumeTimeoutId !== null) window.clearTimeout(resumeTimeoutId);
+      resumeTimeoutId = window.setTimeout(() => {
+        isPaused = false;
+        startTimer();
+      }, delayMs);
+    };
+
+    prevBtn?.addEventListener('click', () => {
+      const step = getStepSize();
+      if (track.scrollLeft <= 8) {
+        scrollToSlide(slides.length - 1);
+      } else {
+        const targetLeft = Math.max(0, track.scrollLeft - step);
+        track.scrollTo({
+          left: targetLeft,
+          behavior: prefersReducedMotion ? 'auto' : 'smooth',
+        });
+        setActiveDot(Math.round(targetLeft / Math.max(1, step)));
+      }
+      isPaused = true;
+      pauseTemporarily(5000);
+    });
+
+    nextBtn?.addEventListener('click', () => {
+      advance();
+      isPaused = true;
+      pauseTemporarily(5000);
+    });
+
+    dots.forEach((dot) => {
+      dot.addEventListener('click', () => {
+        const idx = Number(dot.getAttribute('data-story-dot') || '0');
+        scrollToSlide(idx);
+        isPaused = true;
+        pauseTemporarily(5000);
+      });
+    });
+
+    track.addEventListener(
+      'scroll',
+      () => {
+        if (scrollTicking) return;
+        scrollTicking = true;
+        window.requestAnimationFrame(() => {
+          const step = Math.max(1, getStepSize());
+          const idx = Math.round(track.scrollLeft / step);
+          setActiveDot(idx);
+          scrollTicking = false;
+        });
+      },
+      { passive: true },
+    );
+
+    root.addEventListener('mouseenter', () => {
+      if (resumeTimeoutId !== null) window.clearTimeout(resumeTimeoutId);
+      isPaused = true;
+      stopTimer();
+    });
+    root.addEventListener('mouseleave', () => {
+      isPaused = false;
+      startTimer();
+    });
+    root.addEventListener('focusin', () => {
+      if (resumeTimeoutId !== null) window.clearTimeout(resumeTimeoutId);
+      isPaused = true;
+      stopTimer();
+    });
+    root.addEventListener('focusout', (e) => {
+      if (!root.contains(e.relatedTarget)) {
+        isPaused = false;
+        startTimer();
+      }
+    });
+    track.addEventListener(
+      'touchstart',
+      () => {
+        if (resumeTimeoutId !== null) window.clearTimeout(resumeTimeoutId);
+        isPaused = true;
+        stopTimer();
+      },
+      { passive: true },
+    );
+    track.addEventListener(
+      'touchend',
+      () => {
+        pauseTemporarily(4500);
+      },
+      { passive: true },
+    );
+    track.addEventListener('pointerdown', () => {
+      if (resumeTimeoutId !== null) window.clearTimeout(resumeTimeoutId);
+      isPaused = true;
+      stopTimer();
+    });
+    track.addEventListener('pointerup', () => {
+      pauseTemporarily(4500);
+    });
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) stopTimer();
+      else startTimer();
+    });
+
+    startTimer();
+  })();
+</script>

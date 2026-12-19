@@ -1,8 +1,11 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import EventAlbumCard from '@/components/EventAlbumCard.astro';
+import AlbumLightboxAndCarouselScript from '@/components/AlbumLightboxAndCarouselScript.astro';
 import EventCard from '@/components/EventCard.astro';
 import PageHero from '@/components/PageHero.astro';
 import { getEventsByProgramme } from '@/data/events';
+import { buildEventAlbumSlides, getEventGalleryPhotos } from '@/lib/eventMedia';
 import { PROGRAMMES } from '@/data/programmes';
 
 export function getStaticPaths() {
@@ -14,6 +17,14 @@ export function getStaticPaths() {
 
 const { programme } = Astro.props;
 const associatedEvents = getEventsByProgramme(programme.slug);
+const folderPhotos = getEventGalleryPhotos(programme.galleryFolder, programme.name);
+const albumSlides =
+  folderPhotos.length > 0
+    ? buildEventAlbumSlides({
+        eventTitle: programme.name,
+        folderName: programme.galleryFolder,
+      })
+    : [];
 ---
 
 <BaseLayout
@@ -37,14 +48,25 @@ const associatedEvents = getEventsByProgramme(programme.slug);
 
       <div class="grid gap-10 lg:grid-cols-12">
         <div class="space-y-8 lg:col-span-8">
+          <!-- Programme Cover Photo -->
+          <div class="overflow-hidden rounded-2xl border border-border bg-navy-950/5 shadow-xs">
+            <img
+              src={programme.imageUrl}
+              alt={programme.name}
+              loading="eager"
+              decoding="async"
+              class="aspect-[16/9] w-full object-cover object-top"
+            />
+          </div>
+
           <!-- Objectives -->
           <div class="rounded-2xl border border-border bg-white p-6 sm:p-8">
-            <h2 class="font-display text-xl font-bold text-navy-950">Objectives</h2>
-            <ul class="mt-4 space-y-3 text-sm leading-relaxed text-ink-muted">
+            <h2 class="font-display text-xl font-bold text-navy-950">What We Aim to Achieve</h2>
+            <ul class="mt-4 space-y-3 text-[15px] leading-relaxed text-ink-muted">
               {
                 programme.objectives.map((obj) => (
                   <li class="flex items-start gap-3">
-                    <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-royal-600" aria-hidden="true"></span>
+                    <span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-royal-600" aria-hidden="true"></span>
                     <span>{obj}</span>
                   </li>
                 ))
@@ -54,12 +76,12 @@ const associatedEvents = getEventsByProgramme(programme.slug);
 
           <!-- Core Activities -->
           <div class="rounded-2xl border border-border bg-white p-6 sm:p-8">
-            <h2 class="font-display text-xl font-bold text-navy-950">Key Activities</h2>
-            <ul class="mt-4 space-y-3 text-sm leading-relaxed text-ink-muted">
+            <h2 class="font-display text-xl font-bold text-navy-950">What Happens in Practice</h2>
+            <ul class="mt-4 space-y-3 text-[15px] leading-relaxed text-ink-muted">
               {
                 programme.activities.map((act) => (
                   <li class="flex items-start gap-3">
-                    <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-navy-900" aria-hidden="true"></span>
+                    <span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-navy-900" aria-hidden="true"></span>
                     <span>{act}</span>
                   </li>
                 ))
@@ -67,13 +89,10 @@ const associatedEvents = getEventsByProgramme(programme.slug);
             </ul>
           </div>
 
-          <!-- Reports & Media Archive Slot -->
+          <!-- Outcomes Note -->
           <div class="rounded-2xl border border-royal-200 bg-royal-50 p-6">
-            <h2 class="font-display text-lg font-bold text-navy-950">Reports, Outcomes &amp; Media</h2>
-            <p class="mt-2 text-sm leading-relaxed text-ink-muted">{programme.outcomesNote}</p>
-            <p class="mt-3 text-xs text-slate-500">
-              Programme flyers, photographs, and consent-approved testimonials will appear here as RSI’s Google Drive archive is integrated.
-            </p>
+            <h2 class="font-display text-lg font-bold text-navy-950">Progress So Far</h2>
+            <p class="mt-2 text-[15px] leading-relaxed text-ink-muted">{programme.outcomesNote}</p>
           </div>
         </div>
 
@@ -81,36 +100,59 @@ const associatedEvents = getEventsByProgramme(programme.slug);
         <aside class="space-y-6 lg:col-span-4">
           <div class="rounded-2xl border border-border bg-surface-alt p-6">
             <h2 class="font-display text-base font-bold text-navy-950">Programme Snapshot</h2>
-            <dl class="mt-4 space-y-3 text-sm">
+            <dl class="mt-4 space-y-3.5 text-sm">
               <div>
                 <dt class="text-xs font-bold text-royal-600 uppercase">Delivery Format</dt>
                 <dd class="mt-0.5 font-semibold text-navy-950">{programme.format}</dd>
               </div>
               <div>
-                <dt class="text-xs font-bold text-royal-600 uppercase">Intended Audience</dt>
+                <dt class="text-xs font-bold text-royal-600 uppercase">Location</dt>
+                <dd class="mt-0.5 font-semibold text-navy-950">{programme.location}</dd>
+              </div>
+              <div>
+                <dt class="text-xs font-bold text-royal-600 uppercase">Audience</dt>
                 <dd class="mt-0.5 text-ink-muted">{programme.audience}</dd>
               </div>
               <div>
-                <dt class="text-xs font-bold text-royal-600 uppercase">Programme Status</dt>
+                <dt class="text-xs font-bold text-royal-600 uppercase">Status</dt>
                 <dd class="mt-0.5 font-semibold text-navy-950">{programme.status}</dd>
               </div>
             </dl>
           </div>
 
           <div class="rounded-2xl bg-navy-950 p-6 text-white">
-            <h3 class="font-display text-lg font-bold">Support or Volunteer for This Programme</h3>
-            <p class="mt-2 text-xs leading-relaxed text-slate-300">
-              Educators, mentors, and community supporters can join or back this initiative directly.
+            <h3 class="font-display text-lg font-bold">Support or Volunteer</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-300">
+              Teachers, mentors, and supporters are always welcome to help run or back this programme.
             </p>
             <a
               href="/get-involved/"
-              class="mt-4 inline-flex rounded-full bg-royal-600 px-5 py-2.5 text-xs font-bold text-white hover:bg-royal-500"
+              class="mt-4 inline-flex rounded-full bg-royal-600 px-5 py-2.5 text-xs font-bold text-white transition-colors hover:bg-royal-500"
             >
               Get Involved →
             </a>
           </div>
         </aside>
       </div>
+
+      <!-- Optional Album Gallery (auto-appears when folder has photos) -->
+      {
+        albumSlides.length > 0 && (
+          <div class="mt-14 border-t border-border pt-12">
+            <h2 class="font-display text-2xl font-extrabold text-navy-950">Photo Album</h2>
+            <div class="mt-6 grid grid-cols-1 gap-8 md:grid-cols-2">
+              <EventAlbumCard
+                id={`programme-album-${programme.slug}`}
+                title={programme.name}
+                year="2026"
+                category={programme.category}
+                slides={albumSlides}
+                headingLevel="h3"
+              />
+            </div>
+          </div>
+        )
+      }
 
       <!-- Associated Events -->
       {
@@ -125,4 +167,6 @@ const associatedEvents = getEventsByProgramme(programme.slug);
       }
     </div>
   </section>
+
+  {albumSlides.length > 0 && <AlbumLightboxAndCarouselScript />}
 </BaseLayout>

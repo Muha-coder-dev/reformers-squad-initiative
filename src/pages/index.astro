@@ -6,6 +6,7 @@ import PeopleCarousel from '@/components/PeopleCarousel.astro';
 import ProgrammeCard from '@/components/ProgrammeCard.astro';
 import SectionHeading from '@/components/SectionHeading.astro';
 import { EVENTS } from '@/data/events';
+import { getHeroSlides } from '@/lib/eventMedia';
 import { FUTURE_AMBITION, VERIFIED_METRICS } from '@/data/impact';
 import { PEOPLE } from '@/data/people';
 import { PROGRAMMES } from '@/data/programmes';
@@ -51,37 +52,7 @@ const floatingImpactItems: FloatingImpactItem[] = [
   },
 ];
 
-interface HeroSlide {
-  src: string;
-  width: number;
-  height: number;
-  posClass: string;
-  caption: string;
-}
-
-const heroSlides: HeroSlide[] = [
-  {
-    src: '/images/brand/rsi-hero-anniversary.jpg',
-    width: 1280,
-    height: 717,
-    posClass: 'object-[50%_42%]',
-    caption: 'RSI Anniversary & Certificate Presentation',
-  },
-  {
-    src: '/images/brand/rsi-certificates-ssession.jpg',
-    width: 1008,
-    height: 756,
-    posClass: 'object-[50%_48%]',
-    caption: 'Certificate of Excellence & Mentorship Session',
-  },
-  {
-    src: '/images/brand/rsi-annual-seminar-2025.jpg',
-    width: 1280,
-    height: 960,
-    posClass: 'object-[50%_62%]',
-    caption: '2025 Annual RSI Seminar',
-  },
-];
+const heroSlides = getHeroSlides();
 ---
 
 <BaseLayout
@@ -99,17 +70,13 @@ const heroSlides: HeroSlide[] = [
               src={slide.src}
               alt=""
               aria-hidden="true"
-              width={slide.width}
-              height={slide.height}
               fetchpriority={idx === 0 ? 'high' : undefined}
-              loading={idx === 0 ? 'eager' : 'lazy'}
+              loading="eager"
               decoding="async"
               data-hero-slide={idx}
-              data-hero-caption={slide.caption}
               class:list={[
-                'rsi-hero-slide absolute inset-0 h-full w-full object-cover brightness-110 contrast-105 saturate-[1.05]',
-                slide.posClass,
-                idx === 0 ? 'opacity-100' : 'opacity-0',
+                'rsi-hero-slide absolute inset-0 h-full w-full object-cover object-[50%_28%] brightness-110 contrast-105 saturate-[1.05]',
+                idx === 0 ? 'z-[1] opacity-100' : 'z-0 opacity-0',
               ]}
             />
           ))
@@ -173,22 +140,22 @@ const heroSlides: HeroSlide[] = [
         >
           <div class="flex items-center gap-1.5" role="group" aria-label="Hero showcase slides">
             {
-              heroSlides.map((slide, idx) => (
+              heroSlides.map((_, idx) => (
                 <button
                   type="button"
                   data-hero-dot={idx}
-                  aria-label={`Show slide ${idx + 1}: ${slide.caption}`}
+                  aria-label={`Show slide ${idx + 1} of ${heroSlides.length}`}
                   aria-pressed={idx === 0 ? 'true' : 'false'}
                   class:list={[
-                    'h-2 rounded-full transition-all duration-300',
+                    'h-2 cursor-pointer rounded-full transition-all duration-300',
                     idx === 0 ? 'w-6 bg-royal-400' : 'w-2 bg-white/45 hover:bg-white/80',
                   ]}
                 />
               ))
             }
           </div>
-          <span class="text-xs font-medium text-slate-200" data-hero-label aria-live="off">
-            {heroSlides[0].caption}
+          <span class="text-xs font-semibold text-slate-200 tabular-nums" data-hero-label aria-live="off">
+            1 / {heroSlides.length}
           </span>
         </div>
 
@@ -202,15 +169,13 @@ const heroSlides: HeroSlide[] = [
               heroSlides.map((slide, idx) => (
                 <img
                   src={slide.src}
-                  alt={slide.caption}
-                  width={slide.width}
-                  height={slide.height}
-                  loading={idx === 0 ? 'eager' : 'lazy'}
+                  alt={slide.alt}
+                  loading="eager"
                   decoding="async"
                   data-hero-mobile-slide={idx}
                   class:list={[
                     'rsi-hero-slide absolute inset-0 brightness-110 contrast-105 saturate-[1.05]',
-                    idx === 0 ? 'opacity-100' : 'opacity-0',
+                    idx === 0 ? 'z-[1] opacity-100' : 'z-0 opacity-0',
                   ]}
                 />
               ))
@@ -228,16 +193,16 @@ const heroSlides: HeroSlide[] = [
             </button>
 
             <div class="min-w-0 flex-1 text-center">
-              <p class="truncate text-xs font-semibold text-slate-100" data-hero-label aria-live="off">
-                {heroSlides[0].caption}
+              <p class="text-xs font-semibold text-slate-100 tabular-nums" data-hero-label aria-live="off">
+                1 / {heroSlides.length}
               </p>
               <div class="mt-1.5 flex items-center justify-center gap-1.5" role="group" aria-label="Mobile hero slides">
                 {
-                  heroSlides.map((slide, idx) => (
+                  heroSlides.map((_, idx) => (
                     <button
                       type="button"
                       data-hero-dot={idx}
-                      aria-label={`Show slide ${idx + 1}: ${slide.caption}`}
+                      aria-label={`Show slide ${idx + 1} of ${heroSlides.length}`}
                       aria-pressed={idx === 0 ? 'true' : 'false'}
                       class:list={[
                         'h-2 rounded-full transition-all duration-300',
@@ -451,12 +416,12 @@ const heroSlides: HeroSlide[] = [
 
   <!-- 4. Featured Programmes (White Surface) -->
   <section class="border-b border-border bg-white py-20 sm:py-24">
-    <div class="reveal-up mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <div class="flex flex-wrap items-end justify-between gap-4">
         <SectionHeading
           eyebrow="What We Do"
           title="Featured Programmes & Activities"
-          description="Ongoing academic tutorials, exam readiness, annual seminars, and mentorship built to grow with our community."
+          description="Weekly tutorials, annual seminars, online exam prep, and faith-based mentorship supporting students in Lagos and beyond."
         />
         <a href="/programmes/" class="text-sm font-bold text-royal-600 hover:text-royal-700">
           View All {PROGRAMMES.length} Programmes →
@@ -464,7 +429,7 @@ const heroSlides: HeroSlide[] = [
       </div>
 
       <div class="mt-12 grid gap-6 md:grid-cols-2">
-        {featuredProgrammes.map((programme) => <ProgrammeCard programme={programme} />)}
+        {featuredProgrammes.map((programme, idx) => <ProgrammeCard programme={programme} index={idx} />)}
       </div>
     </div>
   </section>
@@ -646,6 +611,17 @@ const heroSlides: HeroSlide[] = [
     let timer = null;
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+    const preloadNext = (idx) => {
+      const nextIdx = (idx + 1) % slideCount;
+      const src =
+        desktopSlides[nextIdx]?.getAttribute('src') ||
+        mobileSlides[nextIdx]?.getAttribute('src');
+      if (src) {
+        const pre = new Image();
+        pre.src = src;
+      }
+    };
+
     const showSlide = (idx) => {
       current = ((idx % slideCount) + slideCount) % slideCount;
 
@@ -653,7 +629,9 @@ const heroSlides: HeroSlide[] = [
         group.forEach((img, i) => {
           const active = i === current;
           img.classList.toggle('opacity-100', active);
+          img.classList.toggle('z-[1]', active);
           img.classList.toggle('opacity-0', !active);
+          img.classList.toggle('z-0', !active);
         });
       });
 
@@ -667,15 +645,16 @@ const heroSlides: HeroSlide[] = [
         dot.classList.toggle('bg-white/45', !active);
       });
 
-      const caption = desktopSlides[current]?.getAttribute('data-hero-caption') || '';
       labelEls.forEach((el) => {
-        el.textContent = caption;
+        el.textContent = `${current + 1} / ${slideCount}`;
       });
+
+      preloadNext(current);
     };
 
     const startAuto = () => {
       if (prefersReduced || timer !== null) return;
-      timer = window.setInterval(() => showSlide(current + 1), 5500);
+      timer = window.setInterval(() => showSlide(current + 1), 4500);
     };
 
     const stopAuto = () => {

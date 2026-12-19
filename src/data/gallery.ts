@@ -32,23 +32,20 @@ export const GALLERY_ALBUMS: GalleryAlbum[] = [
     }),
   },
   {
-    id: 'album-funfair-2026',
-    title: 'RSI 2026 Funfair',
+    id: 'album-excursions-hangouts',
+    title: 'Educational Excursions & Student Hangouts',
     year: '2026',
     category: 'Excursions',
     caption:
-      'Community youth funfair, games, bonding, and outdoor fellowship organised by Reformers Squad Initiative.',
-    linkedLabel: 'Explore Excursions & Hangouts',
+      'Guided trips and informal hangouts that take learning beyond textbooks, exposing students to new places while building lasting friendships.',
+    linkedLabel: 'Explore Programme',
     linkedHref: '/programmes/educational-excursions-and-hangouts/',
     isPlaceholder: false,
     slides: buildEventAlbumSlides({
-      eventTitle: 'RSI 2026 Funfair',
-      flyerCandidates: [
-        '/images/events/2026-funfair/funfair-2026-flyer.jpg',
-        '/images/brand/funfair-2026-flyer.jpg',
-        '/images/events/2026-funfair/funfair-2026-1.jpg',
-      ],
-      folderName: '2026-funfair',
+      eventTitle: 'Educational Excursions & Student Hangouts',
+      folderName: 'Excursions-hangouts',
+      singleImageUrl: '/images/programmes/excursions-hangouts.jpg',
+      singleImageAlt: 'Students and mentors enjoying an RSI educational excursion and hangout',
     }),
   },
   {

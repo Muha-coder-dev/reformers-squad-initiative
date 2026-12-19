@@ -14,13 +14,43 @@ export interface AlbumSlide {
   isFlyer: boolean;
 }
 
+export interface HeroSlideItem {
+  src: string;
+  filename: string;
+  alt: string;
+}
+
 const PUBLIC_ROOT = path.join(process.cwd(), 'public');
+const HERO_IMG_ROOT = path.join(PUBLIC_ROOT, 'images', 'hero');
 const EVENTS_IMG_ROOT = path.join(PUBLIC_ROOT, 'images', 'events');
 const SUPPORTED_EXTS = new Set(['.webp', '.jpg', '.jpeg', '.png']);
 
 /**
+ * Discovers and naturally sorts all supported images inside `public/images/hero/`
+ * (e.g., `hero-1.jpg` through `hero-7.jpg`) in sequential order.
+ */
+export function getHeroSlides(): HeroSlideItem[] {
+  if (!fs.existsSync(HERO_IMG_ROOT)) {
+    return [];
+  }
+
+  const files = fs
+    .readdirSync(HERO_IMG_ROOT, { withFileTypes: true })
+    .filter((entry) => entry.isFile())
+    .map((entry) => entry.name)
+    .filter((name) => SUPPORTED_EXTS.has(path.extname(name).toLowerCase()))
+    .sort((a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' }));
+
+  return files.map((filename) => ({
+    src: `/images/hero/${filename}`,
+    filename,
+    alt: 'Reformers Squad Initiative community highlight',
+  }));
+}
+
+/**
  * Resolves the first existing asset from a list of public-relative URLs
- * (e.g. `['/images/events/2026-funfair/funfair-2026-flyer.jpg']`) at build time.
+ * (e.g. `['/images/brand/rsi-8th-edition-flyer.jpg']`) at build time.
  * Returns `undefined` when absent so templates never render broken 404 images.
  */
 export function resolveOptionalAsset(publicRelativePaths: string[]): string | undefined {

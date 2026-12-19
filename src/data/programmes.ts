@@ -1,4 +1,4 @@
-export type DeliveryFormat = 'Physical' | 'Virtual' | 'Hybrid';
+export type DeliveryFormat = 'Physical' | 'Virtual' | 'Physical & Virtual';
 
 export interface Programme {
   slug: string;
@@ -7,6 +7,9 @@ export interface Programme {
   category: string;
   status: 'Ongoing Programme' | 'Annual Flagship' | 'Periodic Activity';
   format: DeliveryFormat;
+  location: string;
+  imageUrl: string;
+  galleryFolder?: string;
   audience: string;
   summary: string;
   overview: string;
@@ -20,191 +23,177 @@ export interface Programme {
 export const PROGRAMMES: Programme[] = [
   {
     slug: 'rsi-jss3-tutorial',
-    name: 'RSI JSS3 Tutorial',
-    shortTitle: 'JSS3 Tutorial',
+    name: 'RSI JSS3 Tutorial & BECE Readiness',
+    shortTitle: 'JSS3 & BECE',
     category: 'Academic Foundation',
     status: 'Ongoing Programme',
     format: 'Physical',
-    audience: 'Junior Secondary School 3 (JSS3) students',
+    location: 'Lagos, Nigeria',
+    imageUrl: '/images/programmes/jss3-bece-tutorial.jpg',
+    audience: 'JSS3 students preparing for BECE',
     summary:
-      'RSI’s founding academic programme, launched on May 8, 2018 in Oshodi, Lagos with approximately 20 students to build strong academic and moral foundations.',
+      'Our founding programme, started on May 8, 2018 in Oshodi with about 20 students. We teach JSS3 students core subjects and prepare them practically for their BECE exams with confidence.',
     overview:
-      'The RSI JSS3 Tutorial is where Reformers Squad Initiative began. Designed to address declining academic focus and support holistic youth growth, it brings students together for structured academic coaching paired with character and spiritual encouragement.',
+      'The JSS3 Tutorial is where RSI began in 2018. Every week, tutors walk JSS3 students through core subjects, past BECE questions, and steady study habits—while encouraging good character and confidence along the way.',
     objectives: [
-      'Strengthen core academic understanding for JSS3 students preparing to transition to senior secondary school.',
-      'Instill discipline, confidence, and study consistency in young learners.',
-      'Foster spiritual uprightness and positive peer community within Oshodi and surrounding areas.',
+      'Help JSS3 students understand core subjects clearly before senior secondary school.',
+      'Give students practical BECE preparation through revision and timed practice.',
+      'Build steady study habits, discipline, and positive friendships.',
     ],
     activities: [
-      'Guided subject tutorials led by committed tutors and mentors',
-      'Study habit coaching and continuous assessment practice',
-      'Character and value-based student discussions',
+      'Classroom lessons in core junior secondary subjects',
+      'BECE past-question practice and exam tips',
+      'Short mentorship talks on focus, honesty, and good character',
     ],
     relatedEventSlugs: ['inaugural-rsi-jss3-tutorial-2018'],
     outcomesNote:
-      'Started with approximately 20 students in May 2018 and anchored RSI’s ongoing community growth. Detailed cohort records are being compiled.',
-    featuredOnHome: true,
-  },
-  {
-    slug: 'bece-preparation',
-    name: 'BECE Preparation',
-    shortTitle: 'BECE Preparation',
-    category: 'Examination Readiness',
-    status: 'Ongoing Programme',
-    format: 'Physical',
-    audience: 'JSS3 candidates preparing for the Basic Education Certificate Examination (BECE)',
-    summary:
-      'Focused academic readiness and examination orientation helping JSS3 students approach BECE with clarity, preparation, and confidence.',
-    overview:
-      'Transitioning through BECE is a critical milestone for junior secondary students. RSI’s BECE Preparation activities complement classroom tutorials with practical exam readiness, revision guidance, and confidence building.',
-    objectives: [
-      'Equip JSS3 candidates with practical exam strategies and revision structure.',
-      'Reduce examination anxiety through guided practice and mentorship.',
-      'Encourage integrity and diligence in academic assessments.',
-    ],
-    activities: [
-      'Targeted BECE subject revision sessions',
-      'Past-question walkthroughs and time-management practice',
-      'Pre-examination orientation and encouragement',
-    ],
-    relatedEventSlugs: ['rsi-8th-edition-seminar-2026'],
-    outcomesNote:
-      'Integrated alongside RSI’s JSS3 tutorials and annual seminar engagements. Formal outcome archives are being documented.',
-    featuredOnHome: true,
-  },
-  {
-    slug: 'waec-sensitisation-seminars',
-    name: 'WAEC Sensitisation Seminars',
-    shortTitle: 'WAEC Sensitisation',
-    category: 'Virtual Examination Outreach',
-    status: 'Ongoing Programme',
-    format: 'Virtual',
-    audience: 'Senior secondary school students preparing for WAEC examinations',
-    summary:
-      'Virtual sensitisation series equipping WAEC candidates across communities with subject strategies, CBT orientation, and exam-day confidence.',
-    overview:
-      'Through its virtual WAEC Sensitisation series (including editions 1.0 and 2.0), RSI expands beyond Oshodi to reach senior secondary students online with practical, actionable examination preparation.',
-    objectives: [
-      'Provide accessible, high-impact WAEC preparation strategies regardless of student location.',
-      'Orient students on Computer-Based Testing (CBT) workflows and exam expectations.',
-      'Build examination confidence, time management, and effective revision habits.',
-    ],
-    activities: [
-      'Mathematics and English Language strategy sessions',
-      'CBT orientation and digital exam readiness',
-      'Time management, revision techniques, and examination confidence talks',
-    ],
-    relatedEventSlugs: ['waec-sensitisation-2-0', 'waec-sensitisation-1-0'],
-    outcomesNote:
-      'WAEC Sensitisation 2.0 recorded 134 registered participants and 70 live participants.',
+      'Started with about 20 students in May 2018 and remains the backbone of our work in Oshodi, Lagos.',
     featuredOnHome: true,
   },
   {
     slug: 'annual-rsi-seminars',
     name: 'Annual RSI Seminars',
     shortTitle: 'Annual Seminars',
-    category: 'Flagship Gatherings',
+    category: 'Annual Flagship',
     status: 'Annual Flagship',
     format: 'Physical',
-    audience: 'JSS3 outgoing students, youths, parents, and community guests',
+    location: 'Lagos, Nigeria',
+    imageUrl: '/images/programmes/annual-seminars.jpg',
+    audience: 'JSS3 outgoing students, youths, and parents',
     summary:
-      'Signature annual gatherings bringing together speakers, mentors, and students—now in its 8th Edition in 2026—to inspire excellence and leadership.',
+      'Our yearly physical seminar bringing students, parents, and guest speakers together to talk about academics, character, and life after secondary school. Now in its 8th edition as of 2026.',
     overview:
-      'RSI’s Annual Seminars create a welcoming forum where outgoing junior secondary students and young people hear directly from accomplished professionals, educators, and community leaders.',
+      'Once a year, we gather outgoing JSS3 students, parents, teachers, and invited professionals under one roof. Speakers share honest stories and practical advice about academics, faith, career choices, and growing up well.',
     objectives: [
-      'Broaden students’ horizons as they transition into new academic stages.',
-      'Connect young learners with credible Muslim professionals and role models.',
-      'Reinforce RSI’s core dual commitment to academic excellence and spiritual uprightness.',
+      'Prepare students mentally for senior secondary school and the choices ahead.',
+      'Introduce young people to relatable Muslim professionals and community leaders.',
+      'Give parents and students a shared space to learn and ask real questions.',
     ],
     activities: [
-      'Key speaker sessions and real-world career insights',
-      'Mentorship dialogues and interactive Q&A with facilitators',
-      'Community engagement with parents, patrons, and educators',
+      'Talks from guest speakers and educators',
+      'Open Q&A sessions with students and parents',
+      'Certificate and award presentations celebrating student effort',
     ],
-    relatedEventSlugs: ['rsi-8th-edition-seminar-2026'],
+    relatedEventSlugs: ['rsi-8th-edition-seminar-2026', 'rsi-annual-seminar-2025'],
     outcomesNote:
-      'The 8th Edition Seminar took place on Saturday, 8 August 2026 in Ajao Estate, Lagos. Earlier seminar archives are being collated.',
+      'Reached its 8th edition on Saturday, 8 August 2026 at M-Solution, Ajao Estate, Lagos.',
     featuredOnHome: true,
   },
   {
-    slug: 'educational-excursions-and-hangouts',
-    name: 'Educational Excursions & Student Hangouts',
-    shortTitle: 'Excursions & Hangouts',
-    category: 'Experiential Learning',
-    status: 'Periodic Activity',
-    format: 'Physical',
-    audience: 'RSI students and youth participants',
+    slug: 'waec-sensitisation-seminars',
+    name: 'WAEC Sensitisation & Webinars',
+    shortTitle: 'WAEC Webinars',
+    category: 'Virtual Outreach',
+    status: 'Ongoing Programme',
+    format: 'Virtual',
+    location: 'Online',
+    imageUrl: '/images/programmes/waec-webinars.jpg',
+    audience: 'Senior secondary school students (WAEC candidates)',
     summary:
-      'Guided educational outings and wholesome student hangouts designed to inspire curiosity, teamwork, and healthy peer bonding outside the classroom.',
+      'Online exam prep sessions and webinars where educators walk senior secondary students through subject strategies, CBT tips, and how to stay calm and focused on exam day.',
     overview:
-      'Learning thrives beyond textbooks. RSI organises educational excursions and structured student hangouts that broaden students’ exposure while nurturing friendships grounded in shared values.',
+      'Our online sessions allow students outside Oshodi—and anywhere with a phone—to join experienced tutors before major exams. We focus on what actually helps on exam day: smart revision, subject strategies, CBT readiness, and calm preparation.',
     objectives: [
-      'Expose students to inspiring educational, civic, and cultural environments.',
-      'Build camaraderie, social confidence, and teamwork in a supervised setting.',
-      'Reinforce positive youth community culture.',
+      'Share practical WAEC and exam strategies with students beyond Lagos.',
+      'Familiarise candidates with Computer-Based Testing (CBT) and exam rules.',
+      'Help students plan their revision time and manage exam nerves.',
     ],
     activities: [
-      'Supervised educational site visits and learning tours',
-      'Structured student hangouts, team games, and reflective discussions',
-      'Peer mentoring moments led by RSI volunteers',
+      'Mathematics and English Language strategy talks',
+      'CBT orientation and exam-day walkthroughs',
+      'Live Q&A sessions with tutors and past high-performing students',
+    ],
+    relatedEventSlugs: ['waec-sensitisation-2-0', 'waec-sensitisation-1-0'],
+    outcomesNote:
+      'WAEC Sensitisation 2.0 recorded 134 registered participants and 70 live attendees.',
+    featuredOnHome: true,
+  },
+  {
+    slug: 'spiritual-upliftment',
+    name: 'Spiritual Upliftment',
+    shortTitle: 'Spiritual Upliftment',
+    category: 'Faith & Character',
+    status: 'Ongoing Programme',
+    format: 'Physical & Virtual',
+    location: 'Lagos & Online',
+    imageUrl: '/images/programmes/spiritual-upliftment.jpg',
+    audience: 'Secondary school students and youths',
+    summary:
+      'Dedicated sessions focused on faith, good character, and moral discipline. We help young Muslims stay grounded in their values while chasing academic and personal success.',
+    overview:
+      'Academic grades matter, but character carries a person further. Through reminders, reflections, and open conversations, we help young Muslims balance school, friendships, and daily life while holding firmly to their faith and values.',
+    objectives: [
+      'Encourage consistency in prayer, honesty, and respect for parents and elders.',
+      'Give youths a welcoming place to ask honest questions about faith and daily pressures.',
+      'Connect Islamic values with discipline, kindness, and academic effort.',
+    ],
+    activities: [
+      'In-person and online reminders on faith and everyday character',
+      'Small-group discussions on peer pressure and moral choices',
+      'Ramadan and seasonal youth reflections',
     ],
     relatedEventSlugs: [],
     outcomesNote:
-      'Specific excursion locations, dates, and photo archives are being compiled in the RSI media archive.',
-    featuredOnHome: false,
+      'Woven into our tutorials, seminars, and online sessions so students grow in both knowledge and character.',
+    featuredOnHome: true,
   },
   {
     slug: 'mentorship-and-career-guidance',
     name: 'Mentorship & Career Guidance',
     shortTitle: 'Mentorship & Career',
-    category: 'Guidance & Advisory',
+    category: 'Personal Growth',
     status: 'Ongoing Programme',
-    format: 'Hybrid',
-    audience: 'Junior and senior secondary students and emerging young leaders',
+    format: 'Physical & Virtual',
+    location: 'Lagos & Online',
+    imageUrl: '/images/programmes/mentorship-career.jpg',
+    audience: 'Secondary school students and young graduates',
     summary:
-      'Structured guidance connecting young students with mentors and professionals to help them navigate academic pathways and future careers.',
+      'Honest, practical guidance from older students and professionals. We help young people make smart choices about their subjects, career paths, and personal growth.',
     overview:
-      'Many capable young people lack clear guidance when choosing subject combinations, career tracks, or next academic steps. RSI bridges this gap through purposeful mentorship across physical and virtual touchpoints.',
+      'Choosing between Science, Art, and Commercial classes—or figuring out what to study after secondary school—can feel overwhelming. We connect students with older graduates and working professionals who share clear, realistic advice.',
     objectives: [
-      'Help students make informed academic and career decisions early.',
-      'Connect youth with ethical, accomplished role models across diverse fields.',
-      'Support personal growth alongside academic achievement.',
+      'Help students choose suitable subject combinations and career paths.',
+      'Pair younger students with approachable mentors from university and industry.',
+      'Support personal growth, time management, and confidence building.',
     ],
     activities: [
-      'Career insight dialogues with invited professionals',
-      'Academic pathway orientation for transitioning students',
-      'Ongoing mentor check-ins and guidance sessions',
+      'One-on-one and group conversations with professionals and undergraduates',
+      'Subject-choice and tertiary admission guidance talks',
+      'Ongoing check-ins through RSI mentors and alumni',
     ],
     relatedEventSlugs: ['rsi-8th-edition-seminar-2026'],
     outcomesNote:
-      'Supported by RSI’s patrons, mentors, and guest speakers. Formal mentorship tracking records are being organised.',
+      'Supported by RSI executives, alumni, patrons, and invited seminar speakers across engineering, health, finance, and education.',
     featuredOnHome: false,
   },
   {
-    slug: 'youth-leadership-and-development',
-    name: 'Youth Leadership & Development',
-    shortTitle: 'Youth Leadership',
-    category: 'Leadership & Character',
-    status: 'Ongoing Programme',
-    format: 'Hybrid',
-    audience: 'Dedicated Muslim youths and student participants',
+    slug: 'educational-excursions-and-hangouts',
+    name: 'Educational Excursions & Student Hangouts',
+    shortTitle: 'Excursions & Hangouts',
+    category: 'Exposure & Bonding',
+    status: 'Periodic Activity',
+    format: 'Physical',
+    location: 'Lagos, Nigeria',
+    imageUrl: '/images/programmes/excursions-hangouts.jpg',
+    galleryFolder: 'Excursions-hangouts',
+    audience: 'RSI students and youths',
     summary:
-      'Cultivating responsibility, character, service, and leadership readiness so young people become positive role models for younger generations.',
+      'Guided trips and informal hangouts that take learning beyond textbooks, exposing students to new places while building lasting friendships.',
     overview:
-      'Aligned directly with RSI’s vision, this pillar focuses on shaping minds and building leaders who carry integrity, excellence, and service into every facet of society.',
+      'Not every lesson happens in a classroom. Our excursions and student hangouts give young people a safe, enjoyable chance to explore new environments, talk freely with mentors, and build healthy friendships outside school walls.',
     objectives: [
-      'Develop communication, teamwork, and civic responsibility among youths.',
-      'Encourage spiritual uprightness as an anchor for ethical leadership.',
-      'Prepare older participants to mentor and inspire younger cohorts.',
+      'Expose students to new learning spots and civic places across Lagos.',
+      'Create relaxed, supervised spaces for games, conversation, and bonding.',
+      'Strengthen the sense of community between students and RSI tutors.',
     ],
     activities: [
-      'Leadership reflections and character development workshops',
-      'Community service and peer-support opportunities',
-      'Youth participation in organising seminars and tutorials',
+      'Guided visits and educational day trips',
+      'Outdoor student hangouts, team games, and group discussions',
+      'Informal mentorship moments with volunteers',
     ],
     relatedEventSlugs: [],
     outcomesNote:
-      'Core to RSI’s 2018–2026 mission; programme documentation and alumni leadership stories are currently being collected.',
+      'Run periodically around major school breaks and after key tutorial cohorts.',
     featuredOnHome: false,
   },
 ];

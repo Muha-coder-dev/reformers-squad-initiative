@@ -1,6 +1,6 @@
 ---
 import type { RsiEvent } from '@/data/events';
-import { getEventGalleryPhotos } from '@/lib/eventMedia';
+import { buildEventAlbumSlides } from '@/lib/eventMedia';
 
 interface Props {
   event: RsiEvent;
@@ -8,7 +8,15 @@ interface Props {
 
 const { event } = Astro.props;
 const yearLabel = event.isoDate.slice(0, 4);
-const photoCount = getEventGalleryPhotos(event.galleryFolder, event.title).length;
+const albumSlides = buildEventAlbumSlides({
+  eventTitle: event.title,
+  flyerCandidates: event.flyerUrl ? [event.flyerUrl] : [],
+  folderName: event.galleryFolder,
+  containAll: Boolean(event.containGallerySlides),
+});
+const photoCount = event.flyerUrl
+  ? albumSlides.filter((s) => s.url !== event.flyerUrl).length
+  : albumSlides.length;
 const locationPill =
   event.format === 'Virtual'
     ? 'Online'
@@ -19,11 +27,14 @@ const locationPill =
 const modalPayload = JSON.stringify({
   slug: event.slug,
   title: event.title,
+  subtitle: event.subtitle || '',
   edition: event.edition,
   theme: event.theme || '',
   secondaryThemeNote: event.secondaryThemeNote || '',
   dateDisplay: event.dateDisplay,
   time: event.time || '',
+  schedules: event.schedules || [],
+  enquiries: event.enquiries || [],
   status: event.status,
   format: event.format,
   venueOrPlatform: event.venueOrPlatform,
@@ -31,6 +42,7 @@ const modalPayload = JSON.stringify({
   summary: event.summary,
   topics: event.topics || [],
   chairman: event.chairman || '',
+  hosts: event.hosts || [],
   speakers: event.speakers || [],
   verifiedAttendance: event.verifiedAttendance || [],
   flyerUrl: event.flyerUrl || '',
@@ -54,8 +66,6 @@ const modalPayload = JSON.stringify({
           <img
             src={event.flyerUrl}
             alt={event.flyerAlt || event.title}
-            width="1026"
-            height="1280"
             loading="lazy"
             decoding="async"
             class="max-h-72 w-auto max-w-full object-contain"
@@ -103,6 +113,12 @@ const modalPayload = JSON.stringify({
     </h3>
 
     {
+      event.subtitle && (
+        <p class="mt-1 text-sm font-medium text-royal-700">{event.subtitle}</p>
+      )
+    }
+
+    {
       event.theme && (
         <p class="mt-2.5 rounded-xl border border-royal-200/80 bg-royal-50 px-3.5 py-2 text-xs font-bold text-royal-700">
           Theme: “{event.theme}”
@@ -122,11 +138,36 @@ const modalPayload = JSON.stringify({
         <dt class="font-bold text-navy-950">Venue:</dt>
         <dd>{event.venueOrPlatform}</dd>
       </div>
+      {
+        event.schedules && event.schedules.length > 0 && (
+          <div class="flex gap-2">
+            <dt class="shrink-0 font-bold text-navy-950">Schedule:</dt>
+            <dd class="space-y-0.5">
+              {event.schedules.map((line) => (
+                <span class="block">{line}</span>
+              ))}
+            </dd>
+          </div>
+        )
+      }
     </dl>
 
     <p class="mt-3.5 flex-1 text-[15px] leading-7 text-slate-600">
       {event.summary}
     </p>
+
+    {
+      event.highlights && event.highlights.length > 0 && (
+        <div class="mt-4 flex flex-wrap items-center gap-1.5">
+          <span class="mr-1 text-[11px] font-bold tracking-wide text-navy-950 uppercase">Featuring:</span>
+          {event.highlights.map((item) => (
+            <span class="rounded-full border border-royal-200 bg-royal-50 px-2.5 py-0.5 text-[11px] font-semibold text-royal-700">
+              {item}
+            </span>
+          ))}
+        </div>
+      )
+    }
 
     {
       event.verifiedAttendance && event.verifiedAttendance.length > 0 && (

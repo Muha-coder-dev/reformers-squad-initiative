@@ -125,11 +125,11 @@
 
     const applySlideFraming = (imgEl, slide) => {
       if (!imgEl || !slide) return;
-      imgEl.classList.remove('object-contain', 'p-2', 'bg-surface-alt', 'object-cover', 'object-top', 'bg-navy-950/5');
+      imgEl.classList.remove('object-contain', 'p-2', 'bg-surface-alt', 'object-cover', 'object-center', 'object-top', 'bg-navy-950/5');
       if (slide.isFlyer) {
         imgEl.classList.add('object-contain', 'p-2', 'bg-surface-alt');
       } else {
-        imgEl.classList.add('object-cover', 'object-top', 'bg-navy-950/5');
+        imgEl.classList.add('object-cover', 'object-center', 'bg-navy-950/5');
       }
     };
 

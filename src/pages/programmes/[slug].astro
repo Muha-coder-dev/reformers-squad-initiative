@@ -16,6 +16,8 @@ export function getStaticPaths() {
 }
 
 const { programme } = Astro.props;
+const imageFit = programme.imageFit ?? 'cover';
+const imagePosition = programme.imagePosition ?? 'object-center';
 const associatedEvents = getEventsByProgramme(programme.slug);
 const folderPhotos = getEventGalleryPhotos(programme.galleryFolder, programme.name);
 const albumSlides =
@@ -49,14 +51,37 @@ const albumSlides =
       <div class="grid gap-10 lg:grid-cols-12">
         <div class="space-y-8 lg:col-span-8">
           <!-- Programme Cover Photo -->
-          <div class="overflow-hidden rounded-2xl border border-border bg-navy-950/5 shadow-xs">
-            <img
-              src={programme.imageUrl}
-              alt={programme.name}
-              loading="eager"
-              decoding="async"
-              class="aspect-[16/9] w-full object-cover object-top"
-            />
+          <div class="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-border bg-navy-950/10 shadow-xs">
+            {
+              imageFit === 'contain' ? (
+                <>
+                  <img
+                    src={programme.imageUrl}
+                    alt=""
+                    aria-hidden="true"
+                    loading="eager"
+                    decoding="async"
+                    class="pointer-events-none absolute inset-0 h-full w-full scale-110 object-cover object-center blur-xl brightness-75 saturate-110"
+                  />
+                  <div aria-hidden="true" class="pointer-events-none absolute inset-0 bg-navy-950/20" />
+                  <img
+                    src={programme.imageUrl}
+                    alt={programme.name}
+                    loading="eager"
+                    decoding="async"
+                    class:list={['relative z-[1] h-full w-full object-contain', imagePosition]}
+                  />
+                </>
+              ) : (
+                <img
+                  src={programme.imageUrl}
+                  alt={programme.name}
+                  loading="eager"
+                  decoding="async"
+                  class:list={['h-full w-full object-cover', imagePosition]}
+                />
+              )
+            }
           </div>
 
           <!-- Objectives -->

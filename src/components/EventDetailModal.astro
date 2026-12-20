@@ -63,6 +63,14 @@
           <dt class="font-bold tracking-wide text-royal-600 uppercase">Venue / Platform</dt>
           <dd id="rsi-event-modal-venue" class="mt-1 text-ink-muted"></dd>
         </div>
+        <div id="rsi-event-modal-schedules-wrap" class="hidden sm:col-span-2">
+          <dt class="font-bold tracking-wide text-royal-600 uppercase">Class Schedules</dt>
+          <dd id="rsi-event-modal-schedules" class="mt-1 space-y-0.5 font-medium text-navy-950"></dd>
+        </div>
+        <div id="rsi-event-modal-enquiries-wrap" class="hidden sm:col-span-2">
+          <dt class="font-bold tracking-wide text-royal-600 uppercase">Enquiries</dt>
+          <dd id="rsi-event-modal-enquiries" class="mt-1 text-ink-muted"></dd>
+        </div>
       </dl>
 
       <p id="rsi-event-modal-summary" class="text-sm leading-relaxed text-ink-muted"></p>
@@ -80,6 +88,11 @@
       <div id="rsi-event-modal-chairman-wrap" class="hidden rounded-xl bg-navy-950 p-4 text-white">
         <p class="text-[11px] font-bold tracking-wider text-royal-400 uppercase">Chairman of the Occasion</p>
         <p id="rsi-event-modal-chairman" class="mt-1 font-display text-base font-bold"></p>
+      </div>
+
+      <div id="rsi-event-modal-hosts-wrap" class="hidden">
+        <p class="text-xs font-bold tracking-wider text-royal-600 uppercase">Hosts &amp; Moderator</p>
+        <div id="rsi-event-modal-hosts" class="mt-2 grid gap-2.5 sm:grid-cols-3"></div>
       </div>
 
       <div id="rsi-event-modal-speakers-wrap" class="hidden">
@@ -128,6 +141,10 @@
     const dateEl = document.getElementById('rsi-event-modal-date');
     const audienceEl = document.getElementById('rsi-event-modal-audience');
     const venueEl = document.getElementById('rsi-event-modal-venue');
+    const schedulesWrap = document.getElementById('rsi-event-modal-schedules-wrap');
+    const schedulesEl = document.getElementById('rsi-event-modal-schedules');
+    const enquiriesWrap = document.getElementById('rsi-event-modal-enquiries-wrap');
+    const enquiriesEl = document.getElementById('rsi-event-modal-enquiries');
     const summaryEl = document.getElementById('rsi-event-modal-summary');
     const statsWrap = document.getElementById('rsi-event-modal-stats-wrap');
     const statsEl = document.getElementById('rsi-event-modal-stats');
@@ -135,6 +152,8 @@
     const topicsEl = document.getElementById('rsi-event-modal-topics');
     const chairWrap = document.getElementById('rsi-event-modal-chairman-wrap');
     const chairEl = document.getElementById('rsi-event-modal-chairman');
+    const hostsWrap = document.getElementById('rsi-event-modal-hosts-wrap');
+    const hostsEl = document.getElementById('rsi-event-modal-hosts');
     const speakersWrap = document.getElementById('rsi-event-modal-speakers-wrap');
     const speakersEl = document.getElementById('rsi-event-modal-speakers');
     const noteEl = document.getElementById('rsi-event-modal-note');
@@ -162,6 +181,28 @@
       if (dateEl) dateEl.textContent = ev.time ? `${ev.dateDisplay} · ${ev.time}` : ev.dateDisplay || '';
       if (audienceEl) audienceEl.textContent = ev.audience || '';
       if (venueEl) venueEl.textContent = ev.venueOrPlatform || '';
+      if (schedulesWrap && schedulesEl) {
+        schedulesEl.innerHTML = '';
+        if (Array.isArray(ev.schedules) && ev.schedules.length > 0) {
+          ev.schedules.forEach((line) => {
+            const p = document.createElement('p');
+            p.textContent = line;
+            schedulesEl.appendChild(p);
+          });
+          schedulesWrap.classList.remove('hidden');
+        } else {
+          schedulesWrap.classList.add('hidden');
+        }
+      }
+      if (enquiriesWrap && enquiriesEl) {
+        if (Array.isArray(ev.enquiries) && ev.enquiries.length > 0) {
+          enquiriesEl.textContent = ev.enquiries.join(' · ');
+          enquiriesWrap.classList.remove('hidden');
+        } else {
+          enquiriesEl.textContent = '';
+          enquiriesWrap.classList.add('hidden');
+        }
+      }
       if (summaryEl) summaryEl.textContent = ev.summary || '';
       if (noteEl) {
         if (ev.archiveStatusNote) {
@@ -244,6 +285,33 @@
           chairWrap.classList.remove('hidden');
         } else {
           chairWrap.classList.add('hidden');
+        }
+      }
+
+      if (hostsWrap && hostsEl) {
+        hostsEl.innerHTML = '';
+        if (Array.isArray(ev.hosts) && ev.hosts.length > 0) {
+          ev.hosts.forEach((h) => {
+            const box = document.createElement('div');
+            box.className = 'rounded-xl bg-navy-950 p-3 text-white';
+            const role = document.createElement('p');
+            role.className = 'text-[10px] font-bold uppercase tracking-wider text-royal-400';
+            role.textContent = h.role || '';
+            const name = document.createElement('p');
+            name.className = 'mt-0.5 font-display text-sm font-bold';
+            name.textContent = h.name || '';
+            box.append(role, name);
+            if (h.affiliation) {
+              const aff = document.createElement('p');
+              aff.className = 'mt-0.5 text-[11px] text-slate-300';
+              aff.textContent = h.affiliation;
+              box.appendChild(aff);
+            }
+            hostsEl.appendChild(box);
+          });
+          hostsWrap.classList.remove('hidden');
+        } else {
+          hostsWrap.classList.add('hidden');
         }
       }
 

@@ -5,7 +5,7 @@ import EventAlbumCard from '@/components/EventAlbumCard.astro';
 import AlbumLightboxAndCarouselScript from '@/components/AlbumLightboxAndCarouselScript.astro';
 import { GALLERY_ALBUMS } from '@/data/gallery';
 
-const categories = ['All', 'Annual Seminars', 'Excursions', 'Virtual Outreach', 'Tutorials'];
+const categories = ['All', 'Annual Seminars', 'Excursions', 'JSS3 Tutorials', 'WAEC Sensitisation'];
 const years = ['All Years', ...Array.from(new Set(GALLERY_ALBUMS.map((a) => a.year)))];
 const publishedAlbums = GALLERY_ALBUMS.filter((a) => !a.isPlaceholder && a.slides.length > 0).length;
 const totalMediaItems = GALLERY_ALBUMS.reduce((sum, a) => sum + a.slides.length, 0);

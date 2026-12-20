@@ -99,6 +99,7 @@ export interface BuildAlbumOptions {
   singleImageUrl?: string;
   singleImageAlt?: string;
   singleIsFlyer?: boolean;
+  containAll?: boolean;
 }
 
 /**
@@ -114,6 +115,7 @@ export function buildEventAlbumSlides(options: BuildAlbumOptions): AlbumSlide[] 
     singleImageUrl,
     singleImageAlt,
     singleIsFlyer = false,
+    containAll = false,
   } = options;
 
   const slides: AlbumSlide[] = [];
@@ -137,7 +139,7 @@ export function buildEventAlbumSlides(options: BuildAlbumOptions): AlbumSlide[] 
       slides.push({
         url: photo.url,
         alt: eventTitle,
-        isFlyer: false,
+        isFlyer: containAll,
       });
     }
   }

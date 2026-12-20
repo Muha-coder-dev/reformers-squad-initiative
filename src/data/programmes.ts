@@ -9,6 +9,8 @@ export interface Programme {
   format: DeliveryFormat;
   location: string;
   imageUrl: string;
+  imagePosition?: string;
+  imageFit?: 'cover' | 'contain';
   galleryFolder?: string;
   audience: string;
   summary: string;
@@ -30,6 +32,7 @@ export const PROGRAMMES: Programme[] = [
     format: 'Physical',
     location: 'Lagos, Nigeria',
     imageUrl: '/images/programmes/jss3-bece-tutorial.jpg',
+    imagePosition: 'object-center',
     audience: 'JSS3 students preparing for BECE',
     summary:
       'Our founding programme, started on May 8, 2018 in Oshodi with about 20 students. We teach JSS3 students core subjects and prepare them practically for their BECE exams with confidence.',
@@ -45,7 +48,7 @@ export const PROGRAMMES: Programme[] = [
       'BECE past-question practice and exam tips',
       'Short mentorship talks on focus, honesty, and good character',
     ],
-    relatedEventSlugs: ['inaugural-rsi-jss3-tutorial-2018'],
+    relatedEventSlugs: ['rsi-8th-edition-jss3-tutorial-2026', 'inaugural-rsi-jss3-tutorial-2018'],
     outcomesNote:
       'Started with about 20 students in May 2018 and remains the backbone of our work in Oshodi, Lagos.',
     featuredOnHome: true,
@@ -59,6 +62,7 @@ export const PROGRAMMES: Programme[] = [
     format: 'Physical',
     location: 'Lagos, Nigeria',
     imageUrl: '/images/programmes/annual-seminars.jpg',
+    imagePosition: 'object-center',
     audience: 'JSS3 outgoing students, youths, and parents',
     summary:
       'Our yearly physical seminar bringing students, parents, and guest speakers together to talk about academics, character, and life after secondary school. Now in its 8th edition as of 2026.',
@@ -88,6 +92,8 @@ export const PROGRAMMES: Programme[] = [
     format: 'Virtual',
     location: 'Online',
     imageUrl: '/images/programmes/waec-webinars.jpg',
+    imageFit: 'contain',
+    imagePosition: 'object-center',
     audience: 'Senior secondary school students (WAEC candidates)',
     summary:
       'Online exam prep sessions and webinars where educators walk senior secondary students through subject strategies, CBT tips, and how to stay calm and focused on exam day.',
@@ -117,6 +123,8 @@ export const PROGRAMMES: Programme[] = [
     format: 'Physical & Virtual',
     location: 'Lagos & Online',
     imageUrl: '/images/programmes/spiritual-upliftment.jpg',
+    imageFit: 'contain',
+    imagePosition: 'object-[50%_60%]',
     audience: 'Secondary school students and youths',
     summary:
       'Dedicated sessions focused on faith, good character, and moral discipline. We help young Muslims stay grounded in their values while chasing academic and personal success.',
@@ -146,6 +154,7 @@ export const PROGRAMMES: Programme[] = [
     format: 'Physical & Virtual',
     location: 'Lagos & Online',
     imageUrl: '/images/programmes/mentorship-career.jpg',
+    imagePosition: 'object-center',
     audience: 'Secondary school students and young graduates',
     summary:
       'Honest, practical guidance from older students and professionals. We help young people make smart choices about their subjects, career paths, and personal growth.',
@@ -175,6 +184,7 @@ export const PROGRAMMES: Programme[] = [
     format: 'Physical',
     location: 'Lagos, Nigeria',
     imageUrl: '/images/programmes/excursions-hangouts.jpg',
+    imagePosition: 'object-[50%_65%]',
     galleryFolder: 'Excursions-hangouts',
     audience: 'RSI students and youths',
     summary:

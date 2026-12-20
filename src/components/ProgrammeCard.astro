@@ -7,6 +7,8 @@ interface Props {
 }
 
 const { programme, index = 0 } = Astro.props;
+const imageFit = programme.imageFit ?? 'cover';
+const imagePosition = programme.imagePosition ?? 'object-center';
 
 const formatStyles: Record<Programme['format'], string> = {
   Physical: 'bg-royal-50 text-royal-700 border-royal-200',
@@ -24,19 +26,48 @@ const formatStyles: Record<Programme['format'], string> = {
   <article
     class="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-white shadow-xs transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-royal-400/60 hover:shadow-xl hover:shadow-navy-950/10"
   >
-    <!-- Cover Photo Frame -->
+    <!-- Cover Photo Frame (balanced 4:3 with per-card fit & focal point) -->
     <a
       href={`/programmes/${programme.slug}/`}
-      class="relative block aspect-[16/9] w-full overflow-hidden bg-navy-950/5"
+      class="relative block aspect-[4/3] w-full overflow-hidden bg-navy-950/10"
       aria-label={`View ${programme.name}`}
     >
-      <img
-        src={programme.imageUrl}
-        alt={programme.name}
-        loading="lazy"
-        decoding="async"
-        class="h-full w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-105"
-      />
+      {
+        imageFit === 'contain' ? (
+          <>
+            <img
+              src={programme.imageUrl}
+              alt=""
+              aria-hidden="true"
+              loading="lazy"
+              decoding="async"
+              class="pointer-events-none absolute inset-0 h-full w-full scale-110 object-cover object-center blur-xl brightness-75 saturate-110"
+            />
+            <div aria-hidden="true" class="pointer-events-none absolute inset-0 bg-navy-950/20" />
+            <img
+              src={programme.imageUrl}
+              alt={programme.name}
+              loading="lazy"
+              decoding="async"
+              class:list={[
+                'relative z-[1] h-full w-full object-contain transition-transform duration-500 ease-out group-hover:scale-[1.03]',
+                imagePosition,
+              ]}
+            />
+          </>
+        ) : (
+          <img
+            src={programme.imageUrl}
+            alt={programme.name}
+            loading="lazy"
+            decoding="async"
+            class:list={[
+              'h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105',
+              imagePosition,
+            ]}
+          />
+        )
+      }
     </a>
 
     <div class="flex flex-1 flex-col p-6">

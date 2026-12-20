@@ -70,7 +70,7 @@ const firstSlide = hasSlides ? slides[0] : undefined;
               'absolute inset-0 h-full w-full opacity-100 transition-opacity duration-500 ease-out',
               firstSlide.isFlyer
                 ? 'bg-surface-alt object-contain p-2'
-                : 'bg-navy-950/5 object-cover object-top',
+                : 'bg-navy-950/5 object-cover object-center',
             ]}
           />
           <img
@@ -79,7 +79,7 @@ const firstSlide = hasSlides ? slides[0] : undefined;
             alt=""
             aria-hidden="true"
             decoding="async"
-            class="pointer-events-none absolute inset-0 h-full w-full bg-navy-950/5 object-cover object-top opacity-0 transition-opacity duration-500 ease-out"
+            class="pointer-events-none absolute inset-0 h-full w-full bg-navy-950/5 object-cover object-center opacity-0 transition-opacity duration-500 ease-out"
           />
         </button>
 

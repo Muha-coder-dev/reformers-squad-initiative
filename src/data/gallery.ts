@@ -1,6 +1,6 @@
 import { buildEventAlbumSlides, type AlbumSlide } from '@/lib/eventMedia';
 
-export type GalleryCategory = 'Tutorials' | 'Annual Seminars' | 'Virtual Outreach' | 'Excursions';
+export type GalleryCategory = 'JSS3 Tutorials' | 'Annual Seminars' | 'WAEC Sensitisation' | 'Excursions';
 
 export interface GalleryAlbum {
   id: string;
@@ -32,20 +32,52 @@ export const GALLERY_ALBUMS: GalleryAlbum[] = [
     }),
   },
   {
-    id: 'album-excursions-hangouts',
-    title: 'Educational Excursions & Student Hangouts',
+    id: 'album-jss3-hangout-2026',
+    title: 'JSS3 Hangout 2026',
     year: '2026',
     category: 'Excursions',
     caption:
-      'Guided trips and informal hangouts that take learning beyond textbooks, exposing students to new places while building lasting friendships.',
-    linkedLabel: 'Explore Programme',
-    linkedHref: '/programmes/educational-excursions-and-hangouts/',
+      'Saturday, 1 August 2026 · Games, Interactive Session, Mini Tour, and Snack & Drink — converging at Ajumomi Central Mosque, Oshodi, Lagos.',
+    linkedLabel: 'Full Event Details',
+    linkedHref: '/events/jss3-hangout-2026/',
     isPlaceholder: false,
     slides: buildEventAlbumSlides({
-      eventTitle: 'Educational Excursions & Student Hangouts',
-      folderName: 'Excursions-hangouts',
-      singleImageUrl: '/images/programmes/excursions-hangouts.jpg',
-      singleImageAlt: 'Students and mentors enjoying an RSI educational excursion and hangout',
+      eventTitle: 'JSS3 Hangout 2026',
+      flyerCandidates: ['/images/events/2026-funfair/funfair-2026-1.jpg'],
+      folderName: '2026-funfair',
+    }),
+  },
+  {
+    id: 'album-8th-tutorial-2026',
+    title: 'RSI 8th Edition JSS3 Tutorial, 2026',
+    year: '2026',
+    category: 'JSS3 Tutorials',
+    caption:
+      '8th Edition of Free Tutorial Class for JSS3 Muslim Students — RRS Gold School, Mafoluku, Oshodi, Lagos (opens Thursday, 16 April 2026).',
+    linkedLabel: 'Full Event Details',
+    linkedHref: '/events/rsi-8th-edition-jss3-tutorial-2026/',
+    isPlaceholder: false,
+    slides: buildEventAlbumSlides({
+      eventTitle: 'RSI 8th Edition JSS3 Tutorial, 2026',
+      flyerCandidates: ['/images/events/2026-8th-edition-tutorial/tutorial-2026-flyer.jpg'],
+      folderName: '2026-8th-edition-tutorial',
+    }),
+  },
+  {
+    id: 'album-waec-2',
+    title: 'WAEC Sensitisation Seminar 2.0 (2026)',
+    year: '2026',
+    category: 'WAEC Sensitisation',
+    caption:
+      'Saturday, 25 April 2026 · “The A1 Mindset: From Preparation to Distinction” — virtual Google Meet session with 134 registrations and 70 live participants.',
+    linkedLabel: 'Full Event Details',
+    linkedHref: '/events/waec-sensitisation-2-0/',
+    isPlaceholder: false,
+    slides: buildEventAlbumSlides({
+      eventTitle: 'WAEC Sensitisation Seminar 2.0 (2026)',
+      flyerCandidates: ['/images/events/2026-waec-sensitisation/waec-2026-flyer.jpg'],
+      folderName: '2026-waec-sensitisation',
+      containAll: true,
     }),
   },
   {
@@ -99,22 +131,10 @@ export const GALLERY_ALBUMS: GalleryAlbum[] = [
     }),
   },
   {
-    id: 'album-waec-2',
-    title: 'WAEC Sensitisation 2.0',
-    year: '2025',
-    category: 'Virtual Outreach',
-    caption:
-      'Virtual outreach covering Mathematics, English, CBT orientation, and revision techniques (134 registered, 70 live).',
-    linkedLabel: 'View WAEC Sensitisation 2.0',
-    linkedHref: '/events/waec-sensitisation-2-0/',
-    isPlaceholder: true,
-    slides: [],
-  },
-  {
     id: 'album-waec-1',
     title: 'WAEC Sensitisation 1.0',
     year: '2024',
-    category: 'Virtual Outreach',
+    category: 'WAEC Sensitisation',
     caption:
       'Archival graphics and documentation from RSI’s inaugural virtual WAEC Sensitisation outreach.',
     linkedLabel: 'View WAEC Sensitisation 1.0',
@@ -126,7 +146,7 @@ export const GALLERY_ALBUMS: GalleryAlbum[] = [
     id: 'album-2018-tutorial-roots',
     title: '2018 Oshodi JSS3 Tutorial',
     year: '2018',
-    category: 'Tutorials',
+    category: 'JSS3 Tutorials',
     caption:
       'Early records from RSI’s inaugural May 8, 2018 JSS3 Tutorial in Oshodi, Lagos (~20 students).',
     linkedLabel: 'View Founding Cohort',

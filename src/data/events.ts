@@ -8,22 +8,34 @@ export interface EventSpeaker {
   spellingNote?: string;
 }
 
+export interface EventHost {
+  role: string;
+  name: string;
+  affiliation?: string;
+}
+
 export interface RsiEvent {
   slug: string;
   title: string;
+  subtitle?: string;
   edition: string;
   theme?: string;
   secondaryThemeNote?: string;
   dateDisplay: string;
   isoDate: string;
   time?: string;
+  schedules?: string[];
+  enquiries?: string[];
   status: 'upcoming' | 'past';
   format: 'Physical' | 'Virtual';
   venueOrPlatform: string;
   audience: string;
   summary: string;
+  topicsHeading?: string;
   topics?: string[];
+  highlights?: string[];
   chairman?: string;
+  hosts?: EventHost[];
   speakers?: EventSpeaker[];
   verifiedAttendance?: {
     label: string;
@@ -36,6 +48,7 @@ export interface RsiEvent {
   imageAlt?: string;
   galleryFolder?: string;
   archiveCategory?: string;
+  containGallerySlides?: boolean;
   archiveStatusNote?: string;
   featuredOnHome: boolean;
 }
@@ -95,6 +108,132 @@ export const EVENTS: RsiEvent[] = [
     featuredOnHome: true,
   },
   {
+    slug: 'jss3-hangout-2026',
+    title: 'JSS3 Hangout 2026',
+    edition: 'Community & Youth Engagement',
+    dateDisplay: 'Saturday, 1 August 2026',
+    isoDate: '2026-08-01',
+    time: '9:00 AM Prompt',
+    status: 'past',
+    format: 'Physical',
+    venueOrPlatform: 'Ajumomi Central Mosque, Opposite Igbeyinadun, Oshodi, Lagos',
+    audience: 'JSS3 students & RSI youths',
+    summary:
+      'An outdoor youth hangout for JSS3 students featuring games, an interactive session, a mini tour, and snacks & drinks—bringing learning, mentorship, and bonding beyond the classroom.',
+    topicsHeading: 'Featuring & Highlights',
+    topics: ['Games', 'Interactive Session', 'Mini Tour', 'Snack & Drink'],
+    highlights: ['Games', 'Interactive Session', 'Mini Tour', 'Snack & Drink'],
+    relatedProgrammeSlug: 'educational-excursions-and-hangouts',
+    flyerUrl: '/images/events/2026-funfair/funfair-2026-1.jpg',
+    flyerAlt:
+      'JSS3 Hangout 2026 — Saturday, 1 August 2026, 9:00 AM Prompt, Ajumomi Central Mosque, Opposite Igbeyinadun, Oshodi, Lagos',
+    galleryFolder: '2026-funfair',
+    archiveCategory: 'Excursions',
+    featuredOnHome: false,
+  },
+  {
+    slug: 'waec-sensitisation-2-0',
+    title: 'WAEC Sensitisation Seminar 2.0 (2026)',
+    edition: 'Virtual Examination Outreach',
+    theme: 'The A1 Mindset: From Preparation to Distinction',
+    dateDisplay: 'Saturday, 25 April 2026',
+    isoDate: '2026-04-25',
+    time: '10:00 AM Prompt',
+    status: 'past',
+    format: 'Virtual',
+    venueOrPlatform: 'Virtual (Google Meet Live)',
+    audience: 'Senior secondary school WAEC candidates',
+    summary:
+      'A live virtual WAEC sensitisation seminar themed “The A1 Mindset: From Preparation to Distinction,” recording 134 registrations and 70 live participants across Mathematics, English Language strategies, CBT orientation, and exam confidence.',
+    topics: [
+      'Mathematics strategies',
+      'English Language strategies',
+      'CBT orientation',
+      'Examination confidence',
+      'Time management',
+      'Revision techniques',
+    ],
+    hosts: [
+      { role: 'Chief Host', name: 'Olatunde Zayyad', affiliation: 'President' },
+      { role: 'Co-Host', name: 'Muhammad Salisu', affiliation: 'Chairman, Planning Committee' },
+      { role: 'Moderator', name: 'Muhammad Gbadegesin' },
+    ],
+    speakers: [
+      {
+        name: 'Ayodeji Ogunrotimi',
+        role: 'Speaker 1',
+        roleOrAffiliation: 'Guest Speaker',
+      },
+      {
+        name: 'Bada Azeez Akinola',
+        role: 'Speaker 2',
+        roleOrAffiliation: 'Guest Speaker',
+      },
+      {
+        name: 'Mufutau Mojeed Adewunmi',
+        role: 'Speaker 3',
+        roleOrAffiliation: 'Guest Speaker',
+      },
+    ],
+    verifiedAttendance: [
+      { label: 'Registered Participants', value: '134' },
+      { label: 'Live Participants', value: '70' },
+    ],
+    relatedProgrammeSlug: 'waec-sensitisation-seminars',
+    flyerUrl: '/images/events/2026-waec-sensitisation/waec-2026-flyer.jpg',
+    flyerAlt:
+      'WAEC Sensitisation Seminar 2.0 (2026) — The A1 Mindset: From Preparation to Distinction (Saturday, 25 April 2026, 10:00 AM Prompt, Google Meet Live)',
+    galleryFolder: '2026-waec-sensitisation',
+    archiveCategory: 'WAEC Sensitisation',
+    containGallerySlides: true,
+    featuredOnHome: true,
+  },
+  {
+    slug: 'rsi-8th-edition-jss3-tutorial-2026',
+    title: 'RSI 8th Edition JSS3 Tutorial, 2026',
+    subtitle: '8th Edition of Free Tutorial Class for JSS3 Muslim Students',
+    edition: 'Academic Foundation',
+    dateDisplay: 'Opens Thursday, 16 April 2026',
+    isoDate: '2026-04-16',
+    schedules: [
+      'Thursdays & Fridays: 4:30 PM – 6:30 PM',
+      'Saturdays & Sundays: 10:00 AM – 2:00 PM',
+    ],
+    status: 'past',
+    format: 'Physical',
+    venueOrPlatform: 'RRS Gold School, Baderin Street, Opposite Dosunmu Street, Mafoluku, Oshodi, Lagos',
+    audience: 'JSS3 Muslim students',
+    summary:
+      'The 8th Edition of RSI’s free tutorial class for JSS3 Muslim students in Oshodi—combining structured academic lessons with career counseling, lectures & Hifz, quizzes and games, pre-BECE preparation, excursions, and a Pre-SS1 Seminar.',
+    topicsHeading: 'Key Activities & Featuring',
+    topics: [
+      'Class sessions',
+      'Career counseling',
+      'Excursion',
+      'Lecture & Hifz',
+      'Quiz and Game',
+      'Pre-BECE exam',
+      'Pre-SS1 Seminar',
+    ],
+    highlights: [
+      'Class sessions',
+      'Career counseling',
+      'Excursion',
+      'Lecture & Hifz',
+      'Quiz and Game',
+      'Pre-BECE exam',
+      'Pre-SS1 Seminar',
+    ],
+    enquiries: ['08127822799', '09082790124', '08075215082'],
+    relatedProgrammeSlug: 'rsi-jss3-tutorial',
+    flyerUrl: '/images/events/2026-8th-edition-tutorial/tutorial-2026-flyer.jpg',
+    flyerAlt:
+      'RSI 8th Edition JSS3 Tutorial, 2026 — 8th Edition of Free Tutorial Class for JSS3 Muslim Students',
+    galleryFolder: '2026-8th-edition-tutorial',
+    archiveCategory: 'JSS3 Tutorials',
+    featuredOnHome: false,
+  },
+  {
     slug: 'rsi-annual-seminar-2025',
     title: 'RSI Annual Seminar — 2025',
     edition: '2025 Annual Edition',
@@ -112,35 +251,6 @@ export const EVENTS: RsiEvent[] = [
     archiveStatusNote:
       'Exact event date, venue address, speaker list, flyer, and post-event report for the 2025 Annual Seminar are currently being compiled from RSI records.',
     featuredOnHome: false,
-  },
-  {
-    slug: 'waec-sensitisation-2-0',
-    title: 'WAEC Sensitisation 2.0',
-    edition: 'Edition 2.0',
-    dateDisplay: 'Date pending archival confirmation',
-    isoDate: '2025-01-01',
-    status: 'past',
-    format: 'Virtual',
-    venueOrPlatform: 'Virtual Online Session',
-    audience: 'Senior secondary school WAEC candidates',
-    summary:
-      'A high-engagement virtual sensitisation seminar equipping WAEC candidates with practical academic strategies, CBT orientation, and exam confidence.',
-    topics: [
-      'Mathematics strategies',
-      'English Language strategies',
-      'CBT orientation',
-      'Examination confidence',
-      'Time management',
-      'Revision techniques',
-    ],
-    verifiedAttendance: [
-      { label: 'Registered Participants', value: '134' },
-      { label: 'Live Participants', value: '70' },
-    ],
-    relatedProgrammeSlug: 'waec-sensitisation-seminars',
-    archiveStatusNote:
-      'Exact event date, speaker roster, flyer, and session recording/report links are pending archival confirmation.',
-    featuredOnHome: true,
   },
   {
     slug: 'waec-sensitisation-1-0',
